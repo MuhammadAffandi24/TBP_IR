@@ -1,0 +1,100 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+===== FETCH =====
+[i] 96 artikel dipilih. Memeriksa judul & redirect...
+[i] config/snapshot_dates.json dibuat dengan 12 tanggal default.
+[i] 96 artikel x 12 tanggal = 1152 pasangan; 0 sudah diambil, 1152 tersisa (perkiraan 22 menit).
+  ... 25/1152 pasangan, 22 revisi unik
+  ... 50/1152 pasangan, 47 revisi unik
+  ... 75/1152 pasangan, 72 revisi unik
+  ... 100/1152 pasangan, 94 revisi unik
+  ... 125/1152 pasangan, 117 revisi unik
+  ... 150/1152 pasangan, 142 revisi unik
+  ... 175/1152 pasangan, 163 revisi unik
+  ... 200/1152 pasangan, 183 revisi unik
+  ... 225/1152 pasangan, 201 revisi unik
+  ... 250/1152 pasangan, 223 revisi unik
+  ... 275/1152 pasangan, 242 revisi unik
+  ... 300/1152 pasangan, 265 revisi unik
+  ... 325/1152 pasangan, 284 revisi unik
+  ... 350/1152 pasangan, 295 revisi unik
+  ... 375/1152 pasangan, 319 revisi unik
+  ... 400/1152 pasangan, 337 revisi unik
+  ... 425/1152 pasangan, 359 revisi unik
+  ... 450/1152 pasangan, 384 revisi unik
+  ... 475/1152 pasangan, 406 revisi unik
+  ... 500/1152 pasangan, 427 revisi unik
+  ... 525/1152 pasangan, 452 revisi unik
+  ... 550/1152 pasangan, 471 revisi unik
+  ... 575/1152 pasangan, 492 revisi unik
+  ... 600/1152 pasangan, 508 revisi unik
+  ... 625/1152 pasangan, 525 revisi unik
+  ... 650/1152 pasangan, 549 revisi unik
+  ... 675/1152 pasangan, 574 revisi unik
+  ... 700/1152 pasangan, 599 revisi unik
+  ... 725/1152 pasangan, 619 revisi unik
+  ... 750/1152 pasangan, 641 revisi unik
+  ... 775/1152 pasangan, 666 revisi unik
+  ... 800/1152 pasangan, 689 revisi unik
+  ... 825/1152 pasangan, 709 revisi unik
+  ... 850/1152 pasangan, 732 revisi unik
+  ... 875/1152 pasangan, 757 revisi unik
+  ... 900/1152 pasangan, 782 revisi unik
+  ... 925/1152 pasangan, 806 revisi unik
+  ... 950/1152 pasangan, 821 revisi unik
+  ... 975/1152 pasangan, 833 revisi unik
+  ... 1000/1152 pasangan, 851 revisi unik
+  ... 1025/1152 pasangan, 868 revisi unik
+  ... 1050/1152 pasangan, 887 revisi unik
+  ... 1075/1152 pasangan, 911 revisi unik
+  ... 1100/1152 pasangan, 931 revisi unik
+  ... 1125/1152 pasangan, 946 revisi unik
+  ... 1150/1152 pasangan, 954 revisi unik
+[OK] Fetch selesai: 956 revisi unik di data/raw/snapshots.jsonl
+
+===== CLEAN =====
+[OK] 948 snapshot dipakai, 3 dibuang (pendek/redirect), 5 kandidat vandal -> data/raw/vandal_candidates.jsonl (bahan red-team)
+
+===== VALIDITY =====
+[OK] 948 dokumen dari 96 artikel -> data/processed/docs.jsonl
+     Catatan: pilih as_of klaim gold di rentang [valid_from, exact_valid_to) agar fakta pasti sesuai revisi.
+
+===== PARSE =====
+[OK] 8103 passage (4324 teks unik) -> data/processed/passages.jsonl
+[OK] 38749 fakta infobox -> data/processed/facts.csv
+[!] 11 artikel tanpa infobox terdeteksi (cek nama templatnya): ['Bali United F.C.', 'Bhayangkara Presisi Lampung FC', 'Daftar pelatih tim nasional sepak bola Indonesia', 'Liga Super (Indonesia)', 'Marc Klok', 'Nadeo Argawinata', 'PSBS Biak', 'PSIM Yogyakarta', 'PSS Sleman', 'Peter Withe'] ...
+     Teks yang sama di beberapa revisi tetap disimpan karena masa berlakunya berbeda.
+
+===== REGISTER =====
+[OK] Source register: 948 dokumen -> data/source_register.csv
+
+===== INDEX =====
+[i] Membangun BM25 untuk 8103 passage...
+[i] Membuat embedding dengan intfloat/multilingual-e5-base (GPU disarankan)...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11035.31it/s]
+Batches:   0%|          | 0/254 [00:00<?, ?it/s]Batches:   0%|          | 1/254 [00:02<10:41,  2.54s/it]Batches:   1%|          | 2/254 [00:02<05:21,  1.28s/it]Batches:   1%|          | 3/254 [00:03<03:39,  1.15it/s]Batches:   2%|▏         | 4/254 [00:03<02:50,  1.46it/s]Batches:   2%|▏         | 5/254 [00:04<02:38,  1.57it/s]Batches:   2%|▏         | 6/254 [00:04<02:18,  1.79it/s]Batches:   3%|▎         | 7/254 [00:05<02:06,  1.96it/s]Batches:   3%|▎         | 8/254 [00:05<01:57,  2.10it/s]Batches:   4%|▎         | 9/254 [00:05<01:51,  2.20it/s]Batches:   4%|▍         | 10/254 [00:06<01:47,  2.28it/s]Batches:   4%|▍         | 11/254 [00:06<01:44,  2.33it/s]Batches:   5%|▍         | 12/254 [00:07<01:41,  2.37it/s]Batches:   5%|▌         | 13/254 [00:07<01:40,  2.40it/s]Batches:   6%|▌         | 14/254 [00:07<01:39,  2.42it/s]Batches:   6%|▌         | 15/254 [00:08<01:38,  2.43it/s]Batches:   6%|▋         | 16/254 [00:08<01:37,  2.44it/s]Batches:   7%|▋         | 17/254 [00:09<01:36,  2.45it/s]Batches:   7%|▋         | 18/254 [00:09<01:36,  2.45it/s]Batches:   7%|▋         | 19/254 [00:09<01:35,  2.45it/s]Batches:   8%|▊         | 20/254 [00:10<01:35,  2.45it/s]Batches:   8%|▊         | 21/254 [00:10<01:35,  2.45it/s]Batches:   9%|▊         | 22/254 [00:11<01:34,  2.45it/s]Batches:   9%|▉         | 23/254 [00:11<01:34,  2.45it/s]Batches:   9%|▉         | 24/254 [00:11<01:33,  2.45it/s]Batches:  10%|▉         | 25/254 [00:12<01:33,  2.45it/s]Batches:  10%|█         | 26/254 [00:12<01:33,  2.45it/s]Batches:  11%|█         | 27/254 [00:13<01:32,  2.45it/s]Batches:  11%|█         | 28/254 [00:13<01:32,  2.45it/s]Batches:  11%|█▏        | 29/254 [00:14<01:32,  2.44it/s]Batches:  12%|█▏        | 30/254 [00:14<01:31,  2.44it/s]Batches:  12%|█▏        | 31/254 [00:14<01:31,  2.44it/s]Batches:  13%|█▎        | 32/254 [00:15<01:31,  2.44it/s]Batches:  13%|█▎        | 33/254 [00:15<01:30,  2.44it/s]Batches:  13%|█▎        | 34/254 [00:16<01:30,  2.43it/s]Batches:  14%|█▍        | 35/254 [00:16<01:28,  2.48it/s]Batches:  14%|█▍        | 36/254 [00:16<01:28,  2.46it/s]Batches:  15%|█▍        | 37/254 [00:17<01:28,  2.45it/s]Batches:  15%|█▍        | 38/254 [00:17<01:28,  2.45it/s]Batches:  15%|█▌        | 39/254 [00:18<01:28,  2.44it/s]Batches:  16%|█▌        | 40/254 [00:18<01:27,  2.44it/s]Batches:  16%|█▌        | 41/254 [00:18<01:27,  2.43it/s]Batches:  17%|█▋        | 42/254 [00:19<01:27,  2.43it/s]Batches:  17%|█▋        | 43/254 [00:19<01:27,  2.42it/s]Batches:  17%|█▋        | 44/254 [00:20<01:26,  2.42it/s]Batches:  18%|█▊        | 45/254 [00:20<01:26,  2.41it/s]Batches:  18%|█▊        | 46/254 [00:21<01:26,  2.41it/s]Batches:  19%|█▊        | 47/254 [00:21<01:26,  2.41it/s]Batches:  19%|█▉        | 48/254 [00:21<01:25,  2.40it/s]Batches:  19%|█▉        | 49/254 [00:22<01:25,  2.40it/s]Batches:  20%|█▉        | 50/254 [00:22<01:25,  2.39it/s]Batches:  20%|██        | 51/254 [00:23<01:25,  2.39it/s]Batches:  20%|██        | 52/254 [00:23<01:24,  2.39it/s]Batches:  21%|██        | 53/254 [00:23<01:24,  2.39it/s]Batches:  21%|██▏       | 54/254 [00:24<01:23,  2.39it/s]Batches:  22%|██▏       | 55/254 [00:24<01:23,  2.39it/s]Batches:  22%|██▏       | 56/254 [00:25<01:23,  2.38it/s]Batches:  22%|██▏       | 57/254 [00:25<01:22,  2.38it/s]Batches:  23%|██▎       | 58/254 [00:26<01:22,  2.37it/s]Batches:  23%|██▎       | 59/254 [00:26<01:22,  2.37it/s]Batches:  24%|██▎       | 60/254 [00:26<01:22,  2.36it/s]Batches:  24%|██▍       | 61/254 [00:27<01:21,  2.36it/s]Batches:  24%|██▍       | 62/254 [00:27<01:21,  2.36it/s]Batches:  25%|██▍       | 63/254 [00:28<01:20,  2.38it/s]Batches:  25%|██▌       | 64/254 [00:28<01:19,  2.38it/s]Batches:  26%|██▌       | 65/254 [00:29<01:19,  2.37it/s]Batches:  26%|██▌       | 66/254 [00:29<01:19,  2.35it/s]Batches:  26%|██▋       | 67/254 [00:29<01:19,  2.36it/s]Batches:  27%|██▋       | 68/254 [00:30<01:19,  2.35it/s]Batches:  27%|██▋       | 69/254 [00:30<01:18,  2.35it/s]Batches:  28%|██▊       | 70/254 [00:31<01:18,  2.35it/s]Batches:  28%|██▊       | 71/254 [00:31<01:18,  2.34it/s]Batches:  28%|██▊       | 72/254 [00:32<01:17,  2.34it/s]Batches:  29%|██▊       | 73/254 [00:32<01:17,  2.34it/s]Batches:  29%|██▉       | 74/254 [00:32<01:17,  2.33it/s]Batches:  30%|██▉       | 75/254 [00:33<01:17,  2.32it/s]Batches:  30%|██▉       | 76/254 [00:33<01:16,  2.31it/s]Batches:  30%|███       | 77/254 [00:34<01:16,  2.32it/s]Batches:  31%|███       | 78/254 [00:34<01:15,  2.34it/s]Batches:  31%|███       | 79/254 [00:35<01:15,  2.33it/s]Batches:  31%|███▏      | 80/254 [00:35<01:14,  2.33it/s]Batches:  32%|███▏      | 81/254 [00:35<01:14,  2.31it/s]Batches:  32%|███▏      | 82/254 [00:36<01:14,  2.31it/s]Batches:  33%|███▎      | 83/254 [00:36<01:14,  2.31it/s]Batches:  33%|███▎      | 84/254 [00:37<01:13,  2.30it/s]Batches:  33%|███▎      | 85/254 [00:37<01:13,  2.30it/s]Batches:  34%|███▍      | 86/254 [00:38<01:13,  2.29it/s]Batches:  34%|███▍      | 87/254 [00:38<01:11,  2.32it/s]Batches:  35%|███▍      | 88/254 [00:38<01:11,  2.31it/s]Batches:  35%|███▌      | 89/254 [00:39<01:11,  2.31it/s]Batches:  35%|███▌      | 90/254 [00:39<01:08,  2.39it/s]Batches:  36%|███▌      | 91/254 [00:40<01:08,  2.39it/s]Batches:  36%|███▌      | 92/254 [00:40<01:04,  2.50it/s]Batches:  37%|███▋      | 93/254 [00:40<01:02,  2.57it/s]Batches:  37%|███▋      | 94/254 [00:41<01:01,  2.60it/s]Batches:  37%|███▋      | 95/254 [00:41<01:00,  2.61it/s]Batches:  38%|███▊      | 96/254 [00:42<00:59,  2.64it/s]Batches:  38%|███▊      | 97/254 [00:42<00:58,  2.67it/s]Batches:  39%|███▊      | 98/254 [00:42<00:57,  2.73it/s]Batches:  39%|███▉      | 99/254 [00:43<00:56,  2.77it/s]Batches:  39%|███▉      | 100/254 [00:43<00:56,  2.71it/s]Batches:  40%|███▉      | 101/254 [00:43<00:55,  2.76it/s]Batches:  40%|████      | 102/254 [00:44<00:55,  2.76it/s]Batches:  41%|████      | 103/254 [00:44<00:54,  2.79it/s]Batches:  41%|████      | 104/254 [00:44<00:53,  2.83it/s]Batches:  41%|████▏     | 105/254 [00:45<00:53,  2.81it/s]Batches:  42%|████▏     | 106/254 [00:45<00:52,  2.83it/s]Batches:  42%|████▏     | 107/254 [00:45<00:50,  2.90it/s]Batches:  43%|████▎     | 108/254 [00:46<00:50,  2.89it/s]Batches:  43%|████▎     | 109/254 [00:46<00:49,  2.95it/s]Batches:  43%|████▎     | 110/254 [00:46<00:49,  2.93it/s]Batches:  44%|████▎     | 111/254 [00:47<00:47,  2.99it/s]Batches:  44%|████▍     | 112/254 [00:47<00:46,  3.06it/s]Batches:  44%|████▍     | 113/254 [00:47<00:45,  3.09it/s]Batches:  45%|████▍     | 114/254 [00:48<00:45,  3.08it/s]Batches:  45%|████▌     | 115/254 [00:48<00:44,  3.10it/s]Batches:  46%|████▌     | 116/254 [00:48<00:48,  2.83it/s]Batches:  46%|████▌     | 117/254 [00:49<00:46,  2.92it/s]Batches:  46%|████▋     | 118/254 [00:49<00:45,  3.00it/s]Batches:  47%|████▋     | 119/254 [00:49<00:43,  3.13it/s]Batches:  47%|████▋     | 120/254 [00:50<00:42,  3.19it/s]Batches:  48%|████▊     | 121/254 [00:50<00:41,  3.24it/s]Batches:  48%|████▊     | 122/254 [00:50<00:40,  3.23it/s]Batches:  48%|████▊     | 123/254 [00:51<00:39,  3.34it/s]Batches:  49%|████▉     | 124/254 [00:51<00:39,  3.32it/s]Batches:  49%|████▉     | 125/254 [00:51<00:38,  3.37it/s]Batches:  50%|████▉     | 126/254 [00:51<00:38,  3.36it/s]Batches:  50%|█████     | 127/254 [00:52<00:37,  3.37it/s]Batches:  50%|█████     | 128/254 [00:52<00:36,  3.47it/s]Batches:  51%|█████     | 129/254 [00:52<00:35,  3.55it/s]Batches:  51%|█████     | 130/254 [00:53<00:34,  3.60it/s]Batches:  52%|█████▏    | 131/254 [00:53<00:33,  3.72it/s]Batches:  52%|█████▏    | 132/254 [00:53<00:34,  3.53it/s]Batches:  52%|█████▏    | 133/254 [00:53<00:35,  3.45it/s]Batches:  53%|█████▎    | 134/254 [00:54<00:32,  3.68it/s]Batches:  53%|█████▎    | 135/254 [00:54<00:31,  3.80it/s]Batches:  54%|█████▎    | 136/254 [00:54<00:33,  3.57it/s]Batches:  54%|█████▍    | 137/254 [00:54<00:31,  3.75it/s]Batches:  54%|█████▍    | 138/254 [00:55<00:29,  3.91it/s]Batches:  55%|█████▍    | 139/254 [00:55<00:28,  4.02it/s]Batches:  55%|█████▌    | 140/254 [00:55<00:27,  4.11it/s]Batches:  56%|█████▌    | 141/254 [00:55<00:27,  4.18it/s]Batches:  56%|█████▌    | 142/254 [00:56<00:25,  4.32it/s]Batches:  56%|█████▋    | 143/254 [00:56<00:25,  4.27it/s]Batches:  57%|█████▋    | 144/254 [00:56<00:25,  4.24it/s]Batches:  57%|█████▋    | 145/254 [00:56<00:25,  4.23it/s]Batches:  57%|█████▋    | 146/254 [00:56<00:24,  4.36it/s]Batches:  58%|█████▊    | 147/254 [00:57<00:24,  4.45it/s]Batches:  58%|█████▊    | 148/254 [00:57<00:23,  4.57it/s]Batches:  59%|█████▊    | 149/254 [00:57<00:24,  4.31it/s]Batches:  59%|█████▉    | 150/254 [00:57<00:24,  4.28it/s]Batches:  59%|█████▉    | 151/254 [00:58<00:23,  4.42it/s]Batches:  60%|█████▉    | 152/254 [00:58<00:22,  4.49it/s]Batches:  60%|██████    | 153/254 [00:58<00:22,  4.57it/s]Batches:  61%|██████    | 154/254 [00:58<00:22,  4.40it/s]Batches:  61%|██████    | 155/254 [00:58<00:20,  4.90it/s]Batches:  61%|██████▏   | 156/254 [00:59<00:20,  4.88it/s]Batches:  62%|██████▏   | 157/254 [00:59<00:19,  4.99it/s]Batches:  62%|██████▏   | 158/254 [00:59<00:18,  5.10it/s]Batches:  63%|██████▎   | 159/254 [00:59<00:18,  5.22it/s]Batches:  63%|██████▎   | 160/254 [00:59<00:17,  5.24it/s]Batches:  63%|██████▎   | 161/254 [01:00<00:16,  5.56it/s]Batches:  64%|██████▍   | 162/254 [01:00<00:17,  5.33it/s]Batches:  64%|██████▍   | 163/254 [01:00<00:17,  5.15it/s]Batches:  65%|██████▍   | 164/254 [01:00<00:16,  5.50it/s]Batches:  65%|██████▍   | 165/254 [01:00<00:16,  5.39it/s]Batches:  65%|██████▌   | 166/254 [01:00<00:16,  5.46it/s]Batches:  66%|██████▌   | 167/254 [01:01<00:15,  5.44it/s]Batches:  66%|██████▌   | 168/254 [01:01<00:15,  5.40it/s]Batches:  67%|██████▋   | 169/254 [01:01<00:15,  5.49it/s]Batches:  67%|██████▋   | 170/254 [01:01<00:15,  5.51it/s]Batches:  67%|██████▋   | 171/254 [01:01<00:14,  5.75it/s]Batches:  68%|██████▊   | 172/254 [01:02<00:13,  5.90it/s]Batches:  68%|██████▊   | 173/254 [01:02<00:13,  5.81it/s]Batches:  69%|██████▊   | 174/254 [01:02<00:13,  6.09it/s]Batches:  69%|██████▉   | 175/254 [01:02<00:12,  6.17it/s]Batches:  69%|██████▉   | 176/254 [01:02<00:12,  6.09it/s]Batches:  70%|██████▉   | 177/254 [01:02<00:11,  6.42it/s]Batches:  70%|███████   | 178/254 [01:02<00:11,  6.66it/s]Batches:  70%|███████   | 179/254 [01:03<00:11,  6.41it/s]Batches:  71%|███████   | 180/254 [01:03<00:11,  6.54it/s]Batches:  71%|███████▏  | 181/254 [01:03<00:10,  6.65it/s]Batches:  72%|███████▏  | 182/254 [01:03<00:10,  6.60it/s]Batches:  72%|███████▏  | 183/254 [01:03<00:10,  6.47it/s]Batches:  72%|███████▏  | 184/254 [01:03<00:10,  6.42it/s]Batches:  73%|███████▎  | 185/254 [01:04<00:10,  6.49it/s]Batches:  73%|███████▎  | 186/254 [01:04<00:10,  6.61it/s]Batches:  74%|███████▎  | 187/254 [01:04<00:10,  6.66it/s]Batches:  74%|███████▍  | 188/254 [01:04<00:09,  7.02it/s]Batches:  74%|███████▍  | 189/254 [01:04<00:09,  7.00it/s]Batches:  75%|███████▍  | 190/254 [01:04<00:08,  7.11it/s]Batches:  75%|███████▌  | 191/254 [01:04<00:08,  7.56it/s]Batches:  76%|███████▌  | 192/254 [01:04<00:08,  7.47it/s]Batches:  76%|███████▌  | 193/254 [01:05<00:07,  7.85it/s]Batches:  76%|███████▋  | 194/254 [01:05<00:07,  7.77it/s]Batches:  77%|███████▋  | 195/254 [01:05<00:07,  7.73it/s]Batches:  77%|███████▋  | 196/254 [01:05<00:07,  8.11it/s]Batches:  78%|███████▊  | 197/254 [01:05<00:06,  8.44it/s]Batches:  78%|███████▊  | 198/254 [01:05<00:06,  8.31it/s]Batches:  78%|███████▊  | 199/254 [01:05<00:06,  8.66it/s]Batches:  79%|███████▊  | 200/254 [01:05<00:06,  8.78it/s]Batches:  79%|███████▉  | 201/254 [01:06<00:05,  8.98it/s]Batches:  80%|███████▉  | 202/254 [01:06<00:05,  9.06it/s]Batches:  80%|███████▉  | 203/254 [01:06<00:05,  9.21it/s]Batches:  80%|████████  | 204/254 [01:06<00:05,  9.23it/s]Batches:  81%|████████  | 205/254 [01:06<00:05,  9.06it/s]Batches:  81%|████████▏ | 207/254 [01:06<00:04,  9.42it/s]Batches:  82%|████████▏ | 208/254 [01:06<00:04,  9.50it/s]Batches:  82%|████████▏ | 209/254 [01:06<00:04,  9.62it/s]Batches:  83%|████████▎ | 210/254 [01:06<00:04,  9.65it/s]Batches:  83%|████████▎ | 211/254 [01:07<00:04,  9.63it/s]Batches:  84%|████████▍ | 213/254 [01:07<00:03, 10.38it/s]Batches:  85%|████████▍ | 215/254 [01:07<00:03, 10.79it/s]Batches:  85%|████████▌ | 217/254 [01:07<00:03, 10.74it/s]Batches:  86%|████████▌ | 219/254 [01:07<00:03, 10.84it/s]Batches:  87%|████████▋ | 221/254 [01:07<00:02, 11.16it/s]Batches:  88%|████████▊ | 223/254 [01:08<00:02, 11.66it/s]Batches:  89%|████████▊ | 225/254 [01:08<00:02, 12.33it/s]Batches:  89%|████████▉ | 227/254 [01:08<00:02, 12.99it/s]Batches:  90%|█████████ | 229/254 [01:08<00:01, 13.47it/s]Batches:  91%|█████████ | 231/254 [01:08<00:01, 13.55it/s]Batches:  92%|█████████▏| 233/254 [01:08<00:01, 13.98it/s]Batches:  93%|█████████▎| 235/254 [01:08<00:01, 14.17it/s]Batches:  93%|█████████▎| 237/254 [01:09<00:01, 14.70it/s]Batches:  94%|█████████▍| 239/254 [01:09<00:00, 15.85it/s]Batches:  95%|█████████▍| 241/254 [01:09<00:00, 16.52it/s]Batches:  96%|█████████▌| 243/254 [01:09<00:00, 16.99it/s]Batches:  97%|█████████▋| 246/254 [01:09<00:00, 18.31it/s]Batches:  98%|█████████▊| 248/254 [01:09<00:00, 18.20it/s]Batches:  99%|█████████▉| 251/254 [01:09<00:00, 19.79it/s]Batches: 100%|██████████| 254/254 [01:09<00:00,  3.64it/s]
+[OK] Index BM25 + FAISS (8103 passage) -> data/index; manifest -> data/manifests/index_manifest.json
+
+===== NEARDUP =====
+[OK] 495 pasangan duplikat/near-dup lintas artikel -> data/manifests/near_dup_report.csv
+     Cek manual, isi kolom 'keputusan' (simpan/buang), dan laporkan jumlahnya.
+     Passage identik antar revisi artikel yang sama sengaja tidak dihitung (versi berbeda).
+
+===== MANIFEST =====
+[OK] Manifest 12 file -> data/manifests/corpus_manifest.json
+
+Revisi mentah   : 956
+Snapshot bersih : 948
+Dokumen         : 948 (target >= 300)
+Artikel         : 96
+Passage         : 8103
+Error fetch     : 0 (dicoba ulang saat fetch dijalankan lagi)
+Per entity_type : klub=242, musim=40, pelatih=93, pemain=511, timnas=62
+
+Kunci corpus dengan Git (jalankan di terminal):
+  git add config/ data/source_register.csv data/manifests/
+  git commit -m "Corpus v1: snapshot Wikipedia terkunci"
+  git tag corpus-v1
+File besar (data/raw, data/processed, data/index) simpan di Google Drive/DVC;
+hash-nya sudah tercatat di corpus_manifest.json dan index_manifest.json.
+Mulai sekarang JANGAN menjalankan fetch lagi untuk eksperimen.

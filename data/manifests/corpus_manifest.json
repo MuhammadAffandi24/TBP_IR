@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-11-15T15:35:01Z",
+  "source": "id.wikipedia.org via MediaWiki API",
+  "license": "CC BY-SA 4.0",
+  "counts": {
+    "documents": 948,
+    "articles": 96,
+    "passages": 8103
+  },
+  "files": {
+    "config/seed_list.csv": {
+      "sha256": "5fda57c4ddf8431259bf1df70639b0f13fcada3d7272aca33dc891cd13088d96",
+      "bytes": 72124,
+      "lines": 1135
+    },
+    "config/snapshot_dates.json": {
+      "sha256": "a8d985881cdca79864766b1344f9584445529b1db2d668a73d44e5a6534309f7",
+      "bytes": 503,
+      "lines": null
+    },
+    "data/raw/fetch_log.jsonl": {
+      "sha256": "1d8cf89eca8c3a1043c8a5c3309d6120a2c74d3fbace17f3964a29b3898cedb0",
+      "bytes": 149862,
+      "lines": 1152
+    },
+    "data/raw/snapshots.jsonl": {
+      "sha256": "1ba1c3a9292d9a0116ac2a4828e025208ca5a4c05df3f1f36a769947fe5083e0",
+      "bytes": 22608414,
+      "lines": 956
+    },
+    "data/raw/vandal_candidates.jsonl": {
+      "sha256": "7fff7703f65787fef69e288cb9f0a49add1745c6dee3a8c79eb57406ac462a52",
+      "bytes": 130201,
+      "lines": 5
+    },
+    "data/processed/docs.jsonl": {
+      "sha256": "85758f64356239a380e62c4510342422d5eef848e16f562d4d6ef1e6da0cf402",
+      "bytes": 730462,
+      "lines": 948
+    },
+    "data/processed/facts.csv": {
+      "sha256": "167e244e05910bfc5f24013037c1fc1444cd673a3c6425bb3f334315d172460d",
+      "bytes": 6837426,
+      "lines": 38754
+    },
+    "data/processed/passages.jsonl": {
+      "sha256": "9906340fd4be6cf98ddf224162f075cd0bbd7d7f68d9b6de1fd1f0faaafa7b32",
+      "bytes": 13538273,
+      "lines": 8103
+    },
+    "data/processed/snapshots_clean.jsonl": {
+      "sha256": "b0adb1071ea9e770901227242257833b659c2d5f4d8de308bd490a0da9418dee",
+      "bytes": 22475887,
+      "lines": 948
+    },
+    "data/manifests/index_manifest.json": {
+      "sha256": "19eed0f5a8f376b4c9d27f76bbdfc3bf263d943b6a2f2928b9061be3313e76d7",
+      "bytes": 760,
+      "lines": null
+    },
+    "data/manifests/near_dup_report.csv": {
+      "sha256": "3394047839cb394af1ce8a8441cdbec67b6a50d4d1ca9381450c0459bb0bec47",
+      "bytes": 65053,
+      "lines": 496
+    },
+    "data/source_register.csv": {
+      "sha256": "7452e92e06adb19d6018294ebe7a09b1d432b54a13b779d5d81dab264e92ae1e",
+      "bytes": 324724,
+      "lines": 949
+    }
+  }
+}

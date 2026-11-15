@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-11-15T15:35:00Z",
+  "dense_backend": "faiss.IndexFlatIP",
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "embedding_prefix": "passage: ",
+  "chunking": "section_v1",
+  "chunk_words": 300,
+  "n_passages": 8103,
+  "dim": 768,
+  "bm25_tokenizer": "regex \\w+ lowercase",
+  "passages_sha256": "9906340fd4be6cf98ddf224162f075cd0bbd7d7f68d9b6de1fd1f0faaafa7b32",
+  "files": {
+    "bm25.pkl": "649c745ce8ea85e0f019508fee916f01f95b3c261431ee6a8ba84c844b3b5886",
+    "embeddings.npy": "61d1fba98a5ca32d43c5de7b57d3229e6ad7de9a275bf47b8faf68a821f6fb54",
+    "passage_ids.json": "0414a4805c90c90b548a89fe4cd7819687350f397ffc40d4c724c5bf3866f947",
+    "dense.faiss": "c3899583058d1c14b33717c0787a1d3e4b70264116136f64a72dd28f615b16ed"
+  }
+}

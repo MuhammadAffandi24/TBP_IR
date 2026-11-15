@@ -1,0 +1,17 @@
+{
+  "dates": [
+    "2021-01-01T00:00:00Z",
+    "2021-07-01T00:00:00Z",
+    "2022-01-01T00:00:00Z",
+    "2022-07-01T00:00:00Z",
+    "2023-01-01T00:00:00Z",
+    "2023-07-01T00:00:00Z",
+    "2024-01-01T00:00:00Z",
+    "2024-07-01T00:00:00Z",
+    "2025-01-01T00:00:00Z",
+    "2025-07-01T00:00:00Z",
+    "2026-01-01T00:00:00Z",
+    "2026-07-01T00:00:00Z"
+  ],
+  "note": "1 Jan & 1 Jul tiap tahun. Tambahkan tanggal penting (format YYYY-MM-DDTHH:MM:SSZ), misalnya sehari sebelum/sesudah pergantian pelatih."
+}
