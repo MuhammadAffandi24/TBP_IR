@@ -2,7 +2,12 @@
 
 Repositori ini berisi pipeline pengambilan dan penyiapan corpus untuk **BolaCek**, sistem cek fakta klaim sepak bola Indonesia yang menjawab **SUPPORTED / REFUTED / NOT_ENOUGH_EVIDENCE** berdasarkan versi artikel Wikipedia yang berlaku pada tanggal klaim (Use Case C: *Temporal Fact-Checking*, TBP Frontier LLM Research & Engineering).
 
-Corpus diambil dari **Wikipedia Bahasa Indonesia** melalui MediaWiki API. Setiap artikel diambil pada beberapa titik waktu (2021–2026), sehingga sistem bisa memakai versi artikel yang benar untuk tanggal tertentu.
+Corpus memakai dua sumber:
+
+1. **Wikipedia Bahasa Indonesia** (sumber utama, teks): sudah diambil di corpus v1.
+2. **Wikidata** (sumber kedua, fakta terstruktur bertanggal): direncanakan untuk corpus v2. Lihat bagian [Sumber kedua: Wikidata](#sumber-kedua-wikidata-corpus-v2).
+
+Setiap artikel/item diambil pada beberapa titik waktu (2021–2026), sehingga sistem bisa memakai versi yang benar untuk tanggal tertentu. Dua sumber dipakai karena use case C meminta *cross-reference* dan penanganan sumber yang bertentangan.
 
 ---
 
@@ -10,13 +15,53 @@ Corpus diambil dari **Wikipedia Bahasa Indonesia** melalui MediaWiki API. Setiap
 
 | Item | Isi |
 | --- | --- |
-| Sumber | id.wikipedia.org via MediaWiki API (tanpa akun, tanpa API key) |
-| Lisensi data | CC BY-SA 4.0 (atribusi: judul artikel + URL revisi di `source_register.csv`) |
+| Sumber | id.wikipedia.org via MediaWiki API (v1) + wikidata.org via Wikibase API (v2, rencana); tanpa akun, tanpa API key |
+| Lisensi data | Wikipedia: CC BY-SA 4.0 (atribusi: judul artikel + URL revisi di `source_register.csv`); Wikidata: CC0 |
 | Definisi dokumen | **1 dokumen = 1 snapshot revisi dari 1 artikel pada 1 titik waktu** |
 | Artikel | 96 artikel terpilih: pemain, klub, pelatih, timnas, musim liga |
 | Titik waktu | 1 Januari dan 1 Juli setiap tahun, 2021–2026 (12 tanggal) |
 | Target minimum TBP | ≥ 300 dokumen |
 | Hasil | Isi dari `python bolacek_corpus.py status`: **___ dokumen, ___ artikel, ___ passage** |
+
+---
+
+## Sumber kedua: Wikidata (corpus v2)
+
+> **Status: rencana.** Data Wikidata belum diambil dan belum masuk ke `data/`. Corpus v1 (Wikipedia saja) tetap terkunci; Wikidata ditambahkan sebagai corpus v2.
+
+### Alasan
+
+- Use case C meminta *cross-reference*, **dua sumber yang bertentangan**, dan evidence for/against. Dengan Wikipedia saja, konflik hanya bisa muncul antar-revisi atau antar-artikel dari sumber yang sama.
+- Wikidata berlisensi **CC0**, bisa diakses lewat API tanpa akun, dan **menyimpan riwayat revisi**, sehingga logika masa berlaku corpus v1 bisa dipakai lagi.
+- Fakta Wikidata punya kualifikasi waktu (`P580` waktu mulai, `P582` waktu berakhir), cocok untuk klaim temporal.
+
+### Hasil pengecekan awal (November 2026)
+
+- **94 dari 96 artikel** di `seed_list.csv` punya item Wikidata. Yang tidak ditemukan: *Daftar pelatih tim nasional sepak bola Indonesia* (artikel daftar) dan *Liga 1 (Indonesia)*.
+- Data **pelatih timnas** lengkap dan bertanggal. Contoh `P286` (pelatih kepala) Timnas Indonesia: Shin Tae-yong 2020-01-01 s.d. 2025-01-06, Patrick Kluivert 2025-01-08 s.d. 2025-10-16, John Herdman mulai 2026-01.
+- Data **klub pemain** (`P54`) sering tidak lengkap atau tanpa tanggal: 49 dari 52 pemain punya `P54`, tetapi hanya 37 yang punya tanggal mulai/akhir. Contoh: Asnawi Mangkualam hanya tercatat di PSM Makassar dan Port F.C. tanpa tanggal, sedangkan Wikipedia juga mencatat Persiba Balikpapan.
+- Ketidaksinkronan ini justru menjadi bahan alami untuk kasus **sumber bertentangan** dan **NOT_ENOUGH_EVIDENCE**.
+
+Peran masing-masing: **Wikipedia = sumber utama (teks)**, **Wikidata = sumber kedua (fakta terstruktur)**.
+
+### Rencana pengambilan
+
+- Snapshot memakai **12 tanggal yang sama** dengan Wikipedia (`config/snapshot_dates.json`): untuk setiap item, ambil revisi terakhir sebelum tiap tanggal. Revisi yang sama di beberapa tanggal disimpan sekali.
+- Mengambil versi terbaru saja **tidak dipakai**, karena membocorkan informasi masa depan (misalnya tanggal berakhirnya masa jabatan pelatih sudah terlihat pada klaim dengan `as_of` sebelum pergantian).
+- Wikidata punya **dua jenis waktu**, dan keduanya dipakai:
+  - **Waktu revisi** (`valid_from` / `valid_to`): apa yang sudah tercatat pada `as_of`. Ini filter anti-bocor, sama seperti Wikipedia.
+  - **Waktu fakta** (`fact_start` / `fact_end` dari `P580` / `P582`): apakah fakta berlaku pada `as_of`.
+- Setiap statement diubah menjadi kalimat (verbalisasi), misalnya *"Shin Tae-yong adalah pelatih kepala Tim nasional sepak bola Indonesia sejak 2020-01-01 hingga 2025-01-06."*, lalu masuk ke `passages.jsonl` dengan field `source = wikidata`. Statement aslinya juga disimpan sebagai tabel untuk tool lookup fakta.
+
+### Penanganan sumber yang bertentangan (usulan)
+
+| Jenis | Contoh | Penanganan |
+| --- | --- | --- |
+| Beda format | "Januari 2025" vs `2025-01-08`; "Port F.C." vs "Port FC" | Normalisasi tanggal/nama/alias, lalu dianggap sepakat |
+| Satu sumber belum diperbarui | Revisi Wikidata lebih lama dan belum mencatat pergantian pelatih | Pakai sumber dengan revisi lebih baru (tetap ≤ `as_of`) |
+| Konflik sungguhan | Kedua sumber baru diperbarui tetapi isinya berbeda | **NOT_ENOUGH_EVIDENCE** + `conflict: true`, kedua bukti ditampilkan |
+
+Sumber yang tidak menyebut sebuah fakta **tidak** dianggap membantah. Kebijakan ini akan dibandingkan di data dev dengan alternatif lain (selalu NEE, prioritas sumber tetap), dan label gold untuk kasus konflik memakai aturan yang sama.
 
 ---
 
@@ -219,5 +264,7 @@ File besar (`data/raw`, `data/processed`, `data/index`) disimpan di luar Git (mi
 ## Lisensi dan atribusi
 
 Teks artikel berasal dari Wikipedia Bahasa Indonesia dan berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Atribusi per dokumen (judul, revision ID, URL revisi) tercatat di `data/source_register.csv`. Turunan data yang dipublikasikan harus memakai lisensi yang sama.
+
+Data Wikidata (corpus v2) berlisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Atribusi tidak wajib, tetapi QID dan revision ID tetap dicatat untuk keperluan reproducibility.
 
 Referensi teknis: [MediaWiki API: Revisions](https://www.mediawiki.org/wiki/API:Revisions) · [MediaWiki API: Categorymembers](https://www.mediawiki.org/wiki/API:Categorymembers)
