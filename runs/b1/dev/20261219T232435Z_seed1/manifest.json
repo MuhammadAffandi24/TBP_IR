@@ -1,0 +1,50 @@
+{
+  "stage": "b1",
+  "split": "dev",
+  "limit": null,
+  "seed": 1,
+  "started_at": "2026-12-19T23:24:35.518541+00:00",
+  "finished_at": "2026-12-19T23:27:00.292185+00:00",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bfloat16"
+  },
+  "generation": {
+    "max_new_tokens": 256,
+    "temperature": 0.3,
+    "top_p": 0.9
+  },
+  "prompt": {
+    "name": "b1/prompt_v1",
+    "sha256": "4f855d1741953914f80c728056e04fa88795af99e5992117e0935c50bb243302",
+    "fewshot": {
+      "name": "b1/fewshot_v1",
+      "sha256": "4759210aad7710763d4d6a8eb38cfd1d05051edae8c9882c09f6f530bc7902c5",
+      "n": 6
+    }
+  },
+  "data": {
+    "file": "benchmark/claims/dev_claims.jsonl",
+    "sha256": "80dd7bd5ee1cb14e83500b9af0422870a64bad32715aaf8624364e1f29a44fe8",
+    "label_field": "draft_label"
+  },
+  "code": {
+    "git_commit": null,
+    "sha256": {
+      "run_eval.py": "bc80fc5c99055ce11d6535703fc657b4cfe277a8ef8f61d3a10eb54d039ec752",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/b0/__init__.py": "5b1a309364d8bf4f6187b230587c80e94941ca7561ae7cfe63d27837d9593843",
+      "pipeline/b0/b0.py": "bbe416446420c106e71acf29ecadefa7821e3683602f21f195495e4ccc8b5617",
+      "pipeline/b1/__init__.py": "a95e79c76904a8e47400aea150ea24be5dc4cbd46ca98b7e258a1f3eddc61f7c",
+      "pipeline/b1/b1.py": "195780030ed8732dfc65701dd471b3da236ef1a4751905b695ca894e87ccff56",
+      "pipeline/common.py": "12134a9716d1658bc025e187953a0bee51c6f35a16539c0485c7b4c084ff3520",
+      "pipeline/metrics.py": "ac9b40de6cec4d1a6a32aff2d38fa88b88d97b198433aaf5069ee26c467d21f6"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "split": "dev",
+  "stages": {
+    "b4": {
+      "macro_f1": 0.7010099186883272,
+      "accuracy": 0.6957928802588997,
+      "false_confident_rate": 0.042071197411003236,
+      "llm_calls_per_claim": 2.1423948220064726,
+      "prompt_tokens_per_claim": 5321.766990291262,
+      "output_tokens_per_claim": 124.51456310679612,
+      "max_prompt_tokens": 5495,
+      "latency_mean_s": 5.602966373646933,
+      "latency_p95_s": 7.56947169569321,
+      "seconds_per_correct": 8.05497657222886,
+      "prompt_tokens_per_correct": 7650.26033828542,
+      "slices": {
+        "conflict": 0.5,
+        "easy": 0.6825396825396826,
+        "multi_hop": 0.5625,
+        "no_evidence": 0.9139784946236559,
+        "numeric": 0.9444444444444444,
+        "temporal": 0.5444444444444444
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "b4_k6": {
+      "macro_f1": 0.5207005864008524,
+      "accuracy": 0.5275080906148867,
+      "false_confident_rate": 0.08737864077669903,
+      "llm_calls_per_claim": 2.1423948220064726,
+      "prompt_tokens_per_claim": 6798.621359223301,
+      "output_tokens_per_claim": 120.48220064724919,
+      "max_prompt_tokens": 8155,
+      "latency_mean_s": 5.835369290808302,
+      "latency_p95_s": 8.342515436350368,
+      "seconds_per_correct": 11.07230467713196,
+      "prompt_tokens_per_correct": 12902.041708291708,
+      "slices": {
+        "conflict": 0,
+        "easy": 0.5873015873015873,
+        "multi_hop": 0.125,
+        "no_evidence": 0.8817204301075269,
+        "numeric": 0.5,
+        "temporal": 0.4222222222222222
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "selisih": {
+    "b4_k6 - b4": {
+      "macro_f1": -0.1803093322874748,
+      "ci95": [
+        -0.2688120186667222,
+        -0.10563446138515153
+      ],
+      "p": 0.0001999600079984003
+    }
+  }
+}

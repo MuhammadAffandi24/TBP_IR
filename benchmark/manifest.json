@@ -1,0 +1,117 @@
+{
+  "version": "test-v1.0",
+  "locked_at": "2026-12-19T23:30:20+00:00",
+  "guideline_version": {
+    "annotation": "v0.2",
+    "adjudication": "v0.3"
+  },
+  "counts": {
+    "claims": 110,
+    "label": {
+      "REFUTED": 49,
+      "SUPPORTED": 36,
+      "NOT_ENOUGH_EVIDENCE": 25
+    },
+    "slice": {
+      "conflict": {
+        "REFUTED": 12
+      },
+      "easy": {
+        "SUPPORTED": 10,
+        "REFUTED": 10
+      },
+      "multi_hop": {
+        "REFUTED": 7,
+        "SUPPORTED": 8
+      },
+      "no_evidence": {
+        "NOT_ENOUGH_EVIDENCE": 25
+      },
+      "numeric": {
+        "REFUTED": 7,
+        "SUPPORTED": 5
+      },
+      "temporal": {
+        "SUPPORTED": 13,
+        "REFUTED": 13,
+        "NOT_ENOUGH_EVIDENCE": 7
+      }
+    },
+    "entity_type": {
+      "pemain": 59,
+      "pelatih": 7,
+      "klub": 13,
+      "musim": 17,
+      "timnas": 14
+    },
+    "conflict_true": 0,
+    "answerable": 85,
+    "adjudicated_labels": 7,
+    "draft_label_equals_final": 98
+  },
+  "agreement": {
+    "note": "Dihitung dari anotasi asli, sebelum adjudikasi.",
+    "label": {
+      "n": 110,
+      "agreed": 103,
+      "cohen_kappa": 0.9029
+    },
+    "relevance": {
+      "n": 1574,
+      "agreed": 1484,
+      "cohen_kappa": 0.8261,
+      "weighted_kappa_quadratic": 0.9388
+    },
+    "conflict": {
+      "n": 110,
+      "agreed": 104
+    }
+  },
+  "qrels": {
+    "fixed": {
+      "passages_in_index": 11967,
+      "relevant_2": 162,
+      "relevant_1": 0,
+      "claims_without_relevant_2": [],
+      "quotes_not_found": []
+    },
+    "heading": {
+      "passages_in_index": 15449,
+      "relevant_2": 162,
+      "relevant_1": 1,
+      "claims_without_relevant_2": [],
+      "quotes_not_found": []
+    },
+    "hierarchical": {
+      "passages_in_index": 24538,
+      "relevant_2": 163,
+      "relevant_1": 1,
+      "claims_without_relevant_2": [],
+      "quotes_not_found": []
+    }
+  },
+  "warnings": [
+    "BC-0067: 1 kutipan dibuang karena potongannya bernilai 0"
+  ],
+  "sha256": {
+    "benchmark/test.jsonl": "00d48744c032872596f3daadf6c343900c14b77414a36e9bba8e6e088885b18e",
+    "benchmark/disagreement_log.csv": "26086b6085ada330b209546767eb1a6d023bc35fa378883dcd17238eb396a300",
+    "benchmark/annotations/B.jsonl": "ffa00af696d036b264a1ca5ca3dd8dd78a4f58eb0b4cb89efdba24386a7fccc2",
+    "benchmark/annotations/C.jsonl": "add79c2423323d8032725df6e3598b9a462cbaf474a119a1633b62d7bddc9ca9",
+    "benchmark/qrels/fixed_test.tsv": "ca11605a72483002915f5e7f53e6d1474793558225e66ac12dec0b58c676961b",
+    "benchmark/qrels/heading_test.tsv": "d9b07acf71f5daaa064b8d38bde48b7a420e6d8fa3629ab85509cb7c6fc0af6f",
+    "benchmark/qrels/hierarchical_test.tsv": "87c89455cc0ef39b6a9c15c30afa305b6f454af174f88c95a9e1acde2947c02f",
+    "benchmark/qrels/heading_pool_test.tsv": "d26d538f8ca282588fbdcd4fcf25b28326dee42e0dae444fcbb27d6825b56281",
+    "benchmark/qrels/unanswerable_test.txt": "26d7ea4a771819a630140e55226e1b7e50cd40de3eaae82be7e2b649e2b65520"
+  },
+  "inputs_sha256": {
+    "benchmark/claims/test_claims.jsonl": "68bceeaa9550b6be6da036b55c2627d0fca97f3e022a3ab985174b4721514356",
+    "benchmark/claims/pools.jsonl": "14d2c8ef38d3892492d3899f12e466a22717500d00cbacf947a97e87a8877640",
+    "benchmark/adjudication.json": "d56c13a4fa52b33cee49b658d7c30e5348abba222055fec7aaf272bea05c013a",
+    "benchmark/annotation_guideline.md": "f328c97cc509e0baeb773f2479dc609ebb380218f0fb7721739d6a7b778bec91",
+    "benchmark/untuk_annotator/annotator_B_Affan/lembar_B.xlsx": "6c93797b4b1c17c496afdef90a40f4b9cee8604d81b5f69046711b63cee86e1e",
+    "benchmark/untuk_annotator/annotator_C_Tio/lembar_C.xlsx": "f564106398a304b8495d533041c720d23f8e2c4923e77079e85db9e41177b965",
+    "benchmark/merge.py": "b6119951fdd6cd211a5a71790a83ad66d78b87bfd9384ffaa0baa898bed8aa3e",
+    "data/manifests/corpus_v2_manifest.json": "9e8185b623a5e4fa2d83acb7cfc1047f600afa41513d015baebcbf61f2671af4"
+  }
+}

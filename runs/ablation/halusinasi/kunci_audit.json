@@ -1,0 +1,255 @@
+{
+ "seed_urutan": 2027,
+ "kunci": {
+  "H01": {
+   "audit_id": "b6-BC-0036",
+   "stage": "b6",
+   "claim_id": "BC-0036"
+  },
+  "H02": {
+   "audit_id": "b6-BC-0048",
+   "stage": "b6",
+   "claim_id": "BC-0048"
+  },
+  "H03": {
+   "audit_id": "b6-BC-0013",
+   "stage": "b6",
+   "claim_id": "BC-0013"
+  },
+  "H04": {
+   "audit_id": "b6-BC-0061",
+   "stage": "b6",
+   "claim_id": "BC-0061"
+  },
+  "H05": {
+   "audit_id": "b5-BC-0009",
+   "stage": "b5",
+   "claim_id": "BC-0009"
+  },
+  "H06": {
+   "audit_id": "b6-BC-0091",
+   "stage": "b6",
+   "claim_id": "BC-0091"
+  },
+  "H07": {
+   "audit_id": "b6-BC-0110",
+   "stage": "b6",
+   "claim_id": "BC-0110"
+  },
+  "H08": {
+   "audit_id": "b5-BC-0011",
+   "stage": "b5",
+   "claim_id": "BC-0011"
+  },
+  "H09": {
+   "audit_id": "b5-BC-0008",
+   "stage": "b5",
+   "claim_id": "BC-0008"
+  },
+  "H10": {
+   "audit_id": "b5-BC-0058",
+   "stage": "b5",
+   "claim_id": "BC-0058"
+  },
+  "H11": {
+   "audit_id": "b6-BC-0011",
+   "stage": "b6",
+   "claim_id": "BC-0011"
+  },
+  "H12": {
+   "audit_id": "b5-BC-0074",
+   "stage": "b5",
+   "claim_id": "BC-0074"
+  },
+  "H13": {
+   "audit_id": "b6-BC-0040",
+   "stage": "b6",
+   "claim_id": "BC-0040"
+  },
+  "H14": {
+   "audit_id": "b6-BC-0108",
+   "stage": "b6",
+   "claim_id": "BC-0108"
+  },
+  "H15": {
+   "audit_id": "b6-BC-0078",
+   "stage": "b6",
+   "claim_id": "BC-0078"
+  },
+  "H16": {
+   "audit_id": "b6-BC-0066",
+   "stage": "b6",
+   "claim_id": "BC-0066"
+  },
+  "H17": {
+   "audit_id": "b6-BC-0057",
+   "stage": "b6",
+   "claim_id": "BC-0057"
+  },
+  "H18": {
+   "audit_id": "b5-BC-0067",
+   "stage": "b5",
+   "claim_id": "BC-0067"
+  },
+  "H19": {
+   "audit_id": "b5-BC-0063",
+   "stage": "b5",
+   "claim_id": "BC-0063"
+  },
+  "H20": {
+   "audit_id": "b5-BC-0102",
+   "stage": "b5",
+   "claim_id": "BC-0102"
+  },
+  "H21": {
+   "audit_id": "b6-BC-0063",
+   "stage": "b6",
+   "claim_id": "BC-0063"
+  },
+  "H22": {
+   "audit_id": "b5-BC-0059",
+   "stage": "b5",
+   "claim_id": "BC-0059"
+  },
+  "H23": {
+   "audit_id": "b6-BC-0101",
+   "stage": "b6",
+   "claim_id": "BC-0101"
+  },
+  "H24": {
+   "audit_id": "b5-BC-0048",
+   "stage": "b5",
+   "claim_id": "BC-0048"
+  },
+  "H25": {
+   "audit_id": "b5-BC-0075",
+   "stage": "b5",
+   "claim_id": "BC-0075"
+  },
+  "H26": {
+   "audit_id": "b5-BC-0066",
+   "stage": "b5",
+   "claim_id": "BC-0066"
+  },
+  "H27": {
+   "audit_id": "b6-BC-0026",
+   "stage": "b6",
+   "claim_id": "BC-0026"
+  },
+  "H28": {
+   "audit_id": "b6-BC-0084",
+   "stage": "b6",
+   "claim_id": "BC-0084"
+  },
+  "H29": {
+   "audit_id": "b6-BC-0004",
+   "stage": "b6",
+   "claim_id": "BC-0004"
+  },
+  "H30": {
+   "audit_id": "b5-BC-0103",
+   "stage": "b5",
+   "claim_id": "BC-0103"
+  },
+  "H31": {
+   "audit_id": "b5-BC-0050",
+   "stage": "b5",
+   "claim_id": "BC-0050"
+  },
+  "H32": {
+   "audit_id": "b6-BC-0055",
+   "stage": "b6",
+   "claim_id": "BC-0055"
+  },
+  "H33": {
+   "audit_id": "b5-BC-0091",
+   "stage": "b5",
+   "claim_id": "BC-0091"
+  },
+  "H34": {
+   "audit_id": "b5-BC-0097",
+   "stage": "b5",
+   "claim_id": "BC-0097"
+  },
+  "H35": {
+   "audit_id": "b5-BC-0014",
+   "stage": "b5",
+   "claim_id": "BC-0014"
+  },
+  "H36": {
+   "audit_id": "b5-BC-0082",
+   "stage": "b5",
+   "claim_id": "BC-0082"
+  },
+  "H37": {
+   "audit_id": "b5-BC-0080",
+   "stage": "b5",
+   "claim_id": "BC-0080"
+  },
+  "H38": {
+   "audit_id": "b6-BC-0073",
+   "stage": "b6",
+   "claim_id": "BC-0073"
+  },
+  "H39": {
+   "audit_id": "b5-BC-0101",
+   "stage": "b5",
+   "claim_id": "BC-0101"
+  },
+  "H40": {
+   "audit_id": "b6-BC-0086",
+   "stage": "b6",
+   "claim_id": "BC-0086"
+  },
+  "H41": {
+   "audit_id": "b6-BC-0082",
+   "stage": "b6",
+   "claim_id": "BC-0082"
+  },
+  "H42": {
+   "audit_id": "b5-BC-0061",
+   "stage": "b5",
+   "claim_id": "BC-0061"
+  },
+  "H43": {
+   "audit_id": "b6-BC-0074",
+   "stage": "b6",
+   "claim_id": "BC-0074"
+  },
+  "H44": {
+   "audit_id": "b6-BC-0003",
+   "stage": "b6",
+   "claim_id": "BC-0003"
+  },
+  "H45": {
+   "audit_id": "b5-BC-0092",
+   "stage": "b5",
+   "claim_id": "BC-0092"
+  },
+  "H46": {
+   "audit_id": "b6-BC-0076",
+   "stage": "b6",
+   "claim_id": "BC-0076"
+  },
+  "H47": {
+   "audit_id": "b5-BC-0004",
+   "stage": "b5",
+   "claim_id": "BC-0004"
+  },
+  "H48": {
+   "audit_id": "b5-BC-0037",
+   "stage": "b5",
+   "claim_id": "BC-0037"
+  },
+  "H49": {
+   "audit_id": "b6-BC-0015",
+   "stage": "b6",
+   "claim_id": "BC-0015"
+  },
+  "H50": {
+   "audit_id": "b5-BC-0044",
+   "stage": "b5",
+   "claim_id": "BC-0044"
+  }
+ }
+}

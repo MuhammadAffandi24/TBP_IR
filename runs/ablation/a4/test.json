@@ -1,0 +1,107 @@
+{
+  "split": "test",
+  "seeds": {
+    "b4": [
+      1,
+      2,
+      3
+    ],
+    "b5": [
+      1,
+      2,
+      3
+    ]
+  },
+  "macro_f1": {
+    "b4": 0.4972017365461886,
+    "b5": 0.7862945385580958
+  },
+  "selisih_b5_b4": {
+    "macro_f1": 0.28909280201190724,
+    "ci95": [
+      0.18310310418487208,
+      0.39017608713521107
+    ],
+    "p": 0.0001999600079984003
+  },
+  "jenis_di_latih": [
+    "easy",
+    "multi_hop",
+    "numeric",
+    "past_club",
+    "temporal_club",
+    "temporal_coach",
+    "unmentioned_club"
+  ],
+  "ood": {
+    "b4": {
+      "ada_di_latih": {
+        "n": 76,
+        "accuracy": 0.4956140350877193
+      },
+      "tidak_ada_di_latih": {
+        "n": 34,
+        "accuracy": 0.5196078431372549
+      }
+    },
+    "b5": {
+      "ada_di_latih": {
+        "n": 76,
+        "accuracy": 0.7543859649122807
+      },
+      "tidak_ada_di_latih": {
+        "n": 34,
+        "accuracy": 0.8529411764705882
+      }
+    }
+  },
+  "ditolak_cek_per_run": {
+    "b4": {
+      "nilai_klaim tidak ada di klaim": 28.333333333333332,
+      "kutipan dan nilai_bukti tidak ada di bukti": 1.0
+    },
+    "b5": {
+      "nilai_klaim tidak ada di klaim": 0.6666666666666666
+    }
+  },
+  "latency_mean_s": {
+    "b4": 5.666725465831361,
+    "b5": 8.452404447661793
+  },
+  "latihan": {
+    "updates": 166,
+    "train_loss_awal": 0.16892926911532413,
+    "train_loss_akhir": 0.005017825964657163,
+    "val_history": [
+      {
+        "update": 0,
+        "val_loss": 0.46836989059705625
+      },
+      {
+        "update": 40,
+        "val_loss": 0.01457987872498217
+      },
+      {
+        "update": 80,
+        "val_loss": 0.007258421486788145
+      },
+      {
+        "update": 120,
+        "val_loss": 0.004200061564352547
+      },
+      {
+        "update": 160,
+        "val_loss": 0.0041716493876875075
+      },
+      {
+        "update": 166,
+        "val_loss": 0.004250380125339151
+      }
+    ],
+    "best_val_loss": 0.0041716493876875075,
+    "vram_puncak_gib": 8.643664360046387,
+    "detik_per_contoh": 4.104951854082744,
+    "mulai": "2026-12-20T04:15:13.685073+00:00",
+    "selesai": "2026-12-20T05:52:53.866687+00:00"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rows": 1500,
+  "split": {
+    "train": 1324,
+    "val": 176
+  },
+  "label": {
+    "train": {
+      "REFUTED": 432,
+      "NOT_ENOUGH_EVIDENCE": 451,
+      "SUPPORTED": 441
+    },
+    "val": {
+      "NOT_ENOUGH_EVIDENCE": 49,
+      "REFUTED": 68,
+      "SUPPORTED": 59
+    }
+  },
+  "kind_label": {
+    "numeric/REFUTED/asli": 135,
+    "past_club/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 67,
+    "unmentioned_club/NOT_ENOUGH_EVIDENCE/asli": 300,
+    "temporal_club/REFUTED/asli": 193,
+    "numeric/SUPPORTED/asli": 90,
+    "easy/SUPPORTED/asli": 64,
+    "temporal_club/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 54,
+    "easy/REFUTED/asli": 120,
+    "numeric/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 26,
+    "past_club/SUPPORTED/asli": 191,
+    "temporal_club/SUPPORTED/asli": 120,
+    "multi_hop/SUPPORTED/asli": 13,
+    "temporal_coach/SUPPORTED/asli": 22,
+    "easy/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 38,
+    "temporal_coach/REFUTED/asli": 37,
+    "temporal_coach/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 8,
+    "multi_hop/REFUTED/asli": 15,
+    "attribute_missing/NOT_ENOUGH_EVIDENCE/asli": 2,
+    "multi_hop/NOT_ENOUGH_EVIDENCE/bukti_kunci_dibuang": 1,
+    "absent_subject/NOT_ENOUGH_EVIDENCE/asli": 4
+  },
+  "dropped": {}
+}

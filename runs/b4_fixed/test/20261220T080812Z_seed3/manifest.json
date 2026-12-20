@@ -1,0 +1,106 @@
+{
+  "stage": "b4_fixed",
+  "split": "test",
+  "limit": null,
+  "seed": 3,
+  "started_at": "2026-12-20T08:08:12.243003+00:00",
+  "finished_at": "2026-12-20T08:17:08.158916+00:00",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bfloat16"
+  },
+  "generation": {
+    "max_new_tokens": 256,
+    "temperature": 0.3,
+    "top_p": 0.9
+  },
+  "prompt": {
+    "name": "b4/prompt_verifier_v2",
+    "sha256": "476d16931757566442e0605e2fa0a5ba0489efae92dd387fcf00f2a501421181",
+    "fewshot": {
+      "name": "b4/fewshot_verifier_v1",
+      "sha256": "f704e462bd4a2202ac6aec3d97f432a341f7bd6ea504d7c5f56c990821e265d5",
+      "n": 6
+    },
+    "retrieval": {
+      "backend": "qdrant",
+      "collection": "bolacek_fixed_hybrid_fields",
+      "points": 11967,
+      "exact": true,
+      "filter": "valid_from <= as_of < valid_to",
+      "index": {
+        "variant": "fixed",
+        "fields": true,
+        "embeddings_sha256": "da4dbf8542944655721fb322c50b007cef9b1c6d4fd019cb4a5452a223d1ab3b",
+        "reembedded": 889
+      },
+      "embedding": {
+        "model": "intfloat/multilingual-e5-base",
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+      },
+      "mode": "hybrid",
+      "depth": 50,
+      "bm25": {
+        "k1": 1.5,
+        "b": 0.75,
+        "tokenizer": "\\w+ lowercase"
+      },
+      "fusion": {
+        "method": "rrf",
+        "k": 60
+      },
+      "reranker": {
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "pool": 20,
+        "max_tokens": 1024
+      },
+      "top_k": 3
+    },
+    "prompts": {
+      "b4/prompt_planner_v1": "35bb287388f8e637737227cddb647e17320fce84e0a0a4935989a0d7cfbef4e7",
+      "b4/prompt_bridge_v1": "0e6f113cf01cbced8925ce4d81e5cd784815267beb71dac9364d1940971d3afd",
+      "b4/fewshot_planner_v1": "ac4688c35947edf6d46994c786e54a3cb3167c1a9c74aa4da509614ce4130a49"
+    },
+    "max_queries": 3,
+    "min_score": 4.0,
+    "adaptive": false
+  },
+  "data": {
+    "file": "benchmark/test_blind.jsonl",
+    "sha256": "b6feaa417a05a985d013861f422d8f2e784f20cf7ab82e7a577f8e89167daaa6",
+    "label_field": null
+  },
+  "code": {
+    "git_commit": null,
+    "sha256": {
+      "run_eval.py": "03cd59e44fb0606243bad1133756788ec9f62a92eee856415ae8f8877a712225",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/b0/__init__.py": "5b1a309364d8bf4f6187b230587c80e94941ca7561ae7cfe63d27837d9593843",
+      "pipeline/b0/b0.py": "bbe416446420c106e71acf29ecadefa7821e3683602f21f195495e4ccc8b5617",
+      "pipeline/b1/__init__.py": "a95e79c76904a8e47400aea150ea24be5dc4cbd46ca98b7e258a1f3eddc61f7c",
+      "pipeline/b1/b1.py": "195780030ed8732dfc65701dd471b3da236ef1a4751905b695ca894e87ccff56",
+      "pipeline/b2/__init__.py": "173fb9fcf41cfe1885fb5a7dc7705dbc6375bb98563507c5437cfaf90b9ab72b",
+      "pipeline/b2/b2.py": "1282b28eb0fcd24e14d7417079e2c10c14d9ae74262c968316096d7b68161296",
+      "pipeline/b3/__init__.py": "87ab74b7960deee81800ff973962d6e323ed6e8193c63cca8af82f613d7216bf",
+      "pipeline/b3/b3.py": "8f0796e718ddb76702a47ce522f45c234355b36403d06dac2966b96259e0a283",
+      "pipeline/b3/chunking.py": "211556716892629a8cd4bafe3f7aea0b59d7211247e41b554fda241b7a194226",
+      "pipeline/b3/fields.py": "6bff7f945a64932bda80a29b8bb642f6e839b532753109992baafc25be021922",
+      "pipeline/b3/hybrid.py": "dcd15e7ed50ddfcaf4e504613b2a981418460ea513237ae728c2b36ada8d6bad",
+      "pipeline/b4/__init__.py": "03305804c263b95d50d4d0feaeda7c9240dde5cc8ad9a100708908778cc7124b",
+      "pipeline/b4/b4.py": "344d88d7b65a11c50319d57f3c9cf3add5ff1100bee20c990600239fffe6e06d",
+      "pipeline/b5/__init__.py": "962b77b02f24ebd441f911efbf9c65390b73aea857c5f7a23e40b7d14109e584",
+      "pipeline/b5/b5.py": "d9bac0b8f17bd58d3553c71a18fb5d2150a971e9fd196b975993dac6bf2d571c",
+      "pipeline/common.py": "cee975a155934df30d3bdad7b14b577cbd438c75bba7857efe604a5d20051087",
+      "pipeline/metrics.py": "6d182dbf0f6bcc7371f8859bc07cb073702899da376cbcfb8b6f0bb4fd04adec",
+      "pipeline/registry.py": "aa33293f28641bf78615409428549dc57bb7bc6dca6acaa8c22b7fac6d72f0d6",
+      "pipeline/retrieval.py": "e7092b398f39c1efa14f8af68777b5b4e459c1135440cfccffd437e4940006fd"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

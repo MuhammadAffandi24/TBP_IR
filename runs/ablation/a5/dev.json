@@ -1,0 +1,191 @@
+{
+  "split": "dev",
+  "pembanding_tanpa_tool": "b5 (pengganti b6_notools)",
+  "ringkasan": {
+    "b6": {
+      "macro_f1": 0.8082477260108161,
+      "accuracy": 0.8090614886731391,
+      "false_confident_rate": 0.08414239482200647,
+      "llm_calls_per_claim": 3.0,
+      "prompt_tokens_per_claim": 8203.297734627831,
+      "output_tokens_per_claim": 177.19417475728156,
+      "max_prompt_tokens": 6615,
+      "latency_mean_s": 11.352863561926398,
+      "latency_p95_s": 13.843226827331819,
+      "seconds_per_correct": 14.046974256349015,
+      "prompt_tokens_per_correct": 10149.828733555534,
+      "slices": {
+        "conflict": 0.5,
+        "easy": 0.9365079365079365,
+        "multi_hop": 0.6458333333333334,
+        "no_evidence": 0.9354838709677419,
+        "numeric": 0.4444444444444444,
+        "temporal": 0.788888888888889
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "tanpa_tool": {
+      "macro_f1": 0.8160084736209472,
+      "accuracy": 0.8155339805825242,
+      "false_confident_rate": 0.11003236245954692,
+      "llm_calls_per_claim": 2.1423948220064726,
+      "prompt_tokens_per_claim": 5321.766990291262,
+      "output_tokens_per_claim": 101.7831715210356,
+      "max_prompt_tokens": 5495,
+      "latency_mean_s": 8.368761644072993,
+      "latency_p95_s": 10.246112708322471,
+      "seconds_per_correct": 10.261695825470458,
+      "prompt_tokens_per_correct": 6525.5,
+      "slices": {
+        "conflict": 0,
+        "easy": 0.9523809523809523,
+        "multi_hop": 0.7083333333333334,
+        "no_evidence": 0.9354838709677419,
+        "numeric": 0.5555555555555556,
+        "temporal": 0.7777777777777778
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "selisih_b6_tanpa_tool": {
+    "macro_f1": -0.007760747610131125,
+    "ci95": [
+      -0.07399262617027724,
+      0.056578433215566104
+    ],
+    "p": 0.75624875024995
+  },
+  "selisih_b6_b5": {
+    "macro_f1": -0.007760747610131125,
+    "ci95": [
+      -0.07399262617027724,
+      0.056578433215566104
+    ],
+    "p": 0.75624875024995
+  },
+  "tool": {
+    "putaran_agen_per_klaim": 2.0,
+    "tool_call_terbaca": 1,
+    "permintaan_per_klaim": 1.6828478964401294,
+    "panggilan_dijalankan_per_klaim": 1.6699029126213591,
+    "argumen_lolos_guard": 0.9923145071982281,
+    "unsafe_per_klaim": 0.0,
+    "budget_per_klaim": 0.0,
+    "fallback": 0,
+    "tool_sesuai_jenis": 0.9773462783171522,
+    "kolom_riwayat_tepat": 1,
+    "entitas_riwayat_ditemukan": 0.9311683341534088,
+    "bukti_relevan_terambil": 0.8009259259259259,
+    "memakai_garis_waktu": 0.5792880258899676,
+    "bukti_luar_as_of_dibuang": 0.0,
+    "konflik_garis_waktu": 6,
+    "konflik_benar_tanpa_guard": 3,
+    "macro_f1_guard_mati": 0.8082477260108161,
+    "macro_f1_guard_aktif": 0.7814853296695184,
+    "status_guard_total": {
+      "ok": 516,
+      "invalid": 4
+    },
+    "per_jenis": {
+      "absent_subject": {
+        "klaim": 1,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 0.0
+      },
+      "attribute_missing": {
+        "klaim": 11,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0909090909090908,
+        "riwayat_kolom_per_klaim": 0.09090909090909091
+      },
+      "conflict": {
+        "klaim": 2,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 0.6666666666666666,
+        "riwayat_kolom_per_klaim": 1.3333333333333333
+      },
+      "easy": {
+        "klaim": 7,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.1428571428571428,
+        "riwayat_kolom_per_klaim": 0.2857142857142857
+      },
+      "foot_side": {
+        "klaim": 6,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 0.0
+      },
+      "multi_hop": {
+        "klaim": 16,
+        "tool_sesuai": 0.8541666666666666,
+        "cari_bukti_per_klaim": 1.1458333333333333,
+        "riwayat_kolom_per_klaim": 0.7083333333333334
+      },
+      "numeric": {
+        "klaim": 6,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 0.1111111111111111
+      },
+      "past_club": {
+        "klaim": 8,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 1.0
+      },
+      "season_ongoing": {
+        "klaim": 3,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.3333333333333333,
+        "riwayat_kolom_per_klaim": 0.0
+      },
+      "season_winner": {
+        "klaim": 4,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 0.08333333333333333
+      },
+      "temporal_club": {
+        "klaim": 8,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 1.0
+      },
+      "temporal_coach": {
+        "klaim": 15,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 0.8,
+        "riwayat_kolom_per_klaim": 1.1555555555555554
+      },
+      "unmentioned_club": {
+        "klaim": 16,
+        "tool_sesuai": 1.0,
+        "cari_bukti_per_klaim": 1.0,
+        "riwayat_kolom_per_klaim": 1.0
+      }
+    }
+  },
+  "bukti_relevan_terambil_tanpa_tool": 0.9629629629629629,
+  "as_of_violations": {
+    "b6": [
+      0,
+      0,
+      0
+    ],
+    "tanpa_tool": [
+      0,
+      0,
+      0
+    ]
+  }
+}

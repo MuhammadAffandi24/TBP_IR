@@ -1,0 +1,43 @@
+{
+  "stage": "b0",
+  "split": "latihan",
+  "limit": null,
+  "seed": 1,
+  "started_at": "2026-12-19T23:13:50.873571+00:00",
+  "finished_at": "2026-12-19T23:14:10.244322+00:00",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bfloat16"
+  },
+  "generation": {
+    "max_new_tokens": 256,
+    "temperature": 0.3,
+    "top_p": 0.9
+  },
+  "prompt": {
+    "name": "b0/prompt_v1",
+    "sha256": "aab36e17ad4c0b6c00b44c3d0178421bcd6bbee36fe0e493e333832fab00a392"
+  },
+  "data": {
+    "file": "benchmark/claims/latihan_claims.jsonl",
+    "sha256": "3d05c249f7944d18ca02090d484b8c1a557e2c3451e4b58ddc40fc79f47c3f99",
+    "label_field": "draft_label"
+  },
+  "code": {
+    "git_commit": null,
+    "sha256": {
+      "run_eval.py": "5bc625e2b9a6482eaecc1ae7944204fd19f943fba622152a39ad7182614e1a58",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/b0/__init__.py": "5b1a309364d8bf4f6187b230587c80e94941ca7561ae7cfe63d27837d9593843",
+      "pipeline/b0/b0.py": "861e93b03c42d500d511d5ba3c8533169612f103b90f3212d2e5d4c4635917e0",
+      "pipeline/common.py": "fe41ac1e113e9db4ca5d78fe44661f4dbadbd35cb1fa21ea7c19648a96bfce63",
+      "pipeline/metrics.py": "c34a3c9f0b32f8ba7390faadf948f8af6a8ad07be949395db2ec48f2a0e2840e"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

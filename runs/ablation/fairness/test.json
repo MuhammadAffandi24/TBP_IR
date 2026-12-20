@@ -1,0 +1,1384 @@
+{
+  "split": "test",
+  "seeds": {
+    "b0": [
+      1,
+      2,
+      3
+    ],
+    "b1": [
+      1,
+      2,
+      3
+    ],
+    "b2": [
+      1,
+      2,
+      3
+    ],
+    "b3": [
+      1,
+      2,
+      3
+    ],
+    "b4": [
+      1,
+      2,
+      3
+    ],
+    "b5": [
+      1,
+      2,
+      3
+    ],
+    "b6": [
+      1,
+      2,
+      3
+    ]
+  },
+  "tanpa_kelompok": 17,
+  "min_n": 10,
+  "dimensi": {
+    "popularitas": {
+      "kelompok": {
+        "populer": {
+          "b0": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.44642857142857145,
+            "macro_f1": 0.3653022063989703
+          },
+          "b1": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.20238095238095238,
+            "macro_f1": 0.19933239298564376
+          },
+          "b2": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.43452380952380953,
+            "macro_f1": 0.45032267402109233
+          },
+          "b3": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.5357142857142857,
+            "macro_f1": 0.4981640789824933
+          },
+          "b4": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.375,
+            "macro_f1": 0.3835229266263749
+          },
+          "b5": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.8154761904761905,
+            "macro_f1": 0.7940057285600758
+          },
+          "b6": {
+            "n": 56,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 14,
+              "REFUTED": 32,
+              "NOT_ENOUGH_EVIDENCE": 10
+            },
+            "accuracy": 0.7976190476190476,
+            "macro_f1": 0.7805887315465859
+          }
+        },
+        "kurang_populer": {
+          "b0": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.4057971014492754,
+            "macro_f1": 0.33609106942440276
+          },
+          "b1": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.4492753623188406,
+            "macro_f1": 0.38214545077290174
+          },
+          "b2": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.5652173913043478,
+            "macro_f1": 0.5400717703349283
+          },
+          "b3": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.7681159420289855,
+            "macro_f1": 0.7373790496855512
+          },
+          "b4": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.7101449275362319,
+            "macro_f1": 0.6957057676871918
+          },
+          "b5": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.782608695652174,
+            "macro_f1": 0.7833710407239819
+          },
+          "b6": {
+            "n": 23,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 7,
+              "NOT_ENOUGH_EVIDENCE": 8,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.7536231884057971,
+            "macro_f1": 0.7483241159711748
+          }
+        }
+      },
+      "selisih_akurasi": {
+        "arah": "populer - kurang_populer",
+        "b0": {
+          "selisih": 0.040631469979296064,
+          "ci95": [
+            -0.18840579710144928,
+            0.26449275362318847
+          ]
+        },
+        "b1": {
+          "selisih": -0.2468944099378882,
+          "ci95": [
+            -0.47101449275362317,
+            -0.010869565217391297
+          ],
+          "perubahan_vs_b0": -0.28752587991718426,
+          "perubahan_ci95": [
+            -0.558488612836439,
+            -0.004658385093167627
+          ]
+        },
+        "b2": {
+          "selisih": -0.13069358178053825,
+          "ci95": [
+            -0.36413043478260865,
+            0.11645962732919257
+          ],
+          "perubahan_vs_b0": -0.1713250517598343,
+          "perubahan_ci95": [
+            -0.47644927536231885,
+            0.1283643892339545
+          ]
+        },
+        "b3": {
+          "selisih": -0.23240165631469978,
+          "ci95": [
+            -0.4254658385093168,
+            -0.02795031055900621
+          ],
+          "perubahan_vs_b0": -0.27303312629399584,
+          "perubahan_ci95": [
+            -0.547360248447205,
+            0.02380952380952378
+          ]
+        },
+        "b4": {
+          "selisih": -0.33514492753623193,
+          "ci95": [
+            -0.5455486542443064,
+            -0.10791925465838503
+          ],
+          "perubahan_vs_b0": -0.375776397515528,
+          "perubahan_ci95": [
+            -0.6643374741200828,
+            -0.0662525879917184
+          ]
+        },
+        "b5": {
+          "selisih": 0.03286749482401652,
+          "ci95": [
+            -0.1529503105590062,
+            0.2347308488612836
+          ],
+          "perubahan_vs_b0": -0.0077639751552795455,
+          "perubahan_ci95": [
+            -0.2779503105590061,
+            0.2642339544513457
+          ]
+        },
+        "b6": {
+          "selisih": 0.04399585921325044,
+          "ci95": [
+            -0.14337474120082816,
+            0.2639751552795031
+          ],
+          "perubahan_vs_b0": 0.003364389233954379,
+          "perubahan_ci95": [
+            -0.2427536231884057,
+            0.27225672877846796
+          ]
+        }
+      }
+    },
+    "asal_pemain": {
+      "kelompok": {
+        "lokal": {
+          "b0": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.3448275862068966,
+            "macro_f1": 0.21771771771771772
+          },
+          "b1": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.25287356321839083,
+            "macro_f1": 0.192104957622199
+          },
+          "b2": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.4942528735632184,
+            "macro_f1": 0.42578806355896137
+          },
+          "b3": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.42528735632183906,
+            "macro_f1": 0.4166230936819172
+          },
+          "b4": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.5057471264367817,
+            "macro_f1": 0.5023170954205437
+          },
+          "b5": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.735632183908046,
+            "macro_f1": 0.7202107833686782
+          },
+          "b6": {
+            "n": 29,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 8,
+              "NOT_ENOUGH_EVIDENCE": 11,
+              "REFUTED": 10
+            },
+            "accuracy": 0.7011494252873564,
+            "macro_f1": 0.6839083349225337
+          }
+        },
+        "naturalisasi": {
+          "b0": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.5555555555555556,
+            "macro_f1": 0.3974467759813477
+          },
+          "b1": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.2,
+            "macro_f1": 0.17989417989417988
+          },
+          "b2": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.43333333333333335,
+            "macro_f1": 0.44819563152896486
+          },
+          "b3": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.7111111111111111,
+            "macro_f1": 0.7216820349436837
+          },
+          "b4": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.29270057899090157
+          },
+          "b5": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.8444444444444444,
+            "macro_f1": 0.8372629549100138
+          },
+          "b6": {
+            "n": 30,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 16,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "SUPPORTED": 7
+            },
+            "accuracy": 0.7888888888888889,
+            "macro_f1": 0.7829576469282352
+          }
+        }
+      },
+      "selisih_akurasi": {
+        "arah": "lokal - naturalisasi",
+        "b0": {
+          "selisih": -0.210727969348659,
+          "ci95": [
+            -0.44865900383141766,
+            0.027203065134099647
+          ]
+        },
+        "b1": {
+          "selisih": 0.05287356321839082,
+          "ci95": [
+            -0.1597701149425287,
+            0.2781609195402299
+          ],
+          "perubahan_vs_b0": 0.2636015325670498,
+          "perubahan_ci95": [
+            0.014176245210727967,
+            0.5065134099616858
+          ]
+        },
+        "b2": {
+          "selisih": 0.06091954022988505,
+          "ci95": [
+            -0.17586206896551726,
+            0.3195402298850574
+          ],
+          "perubahan_vs_b0": 0.27164750957854406,
+          "perubahan_ci95": [
+            -0.050191570881226,
+            0.5877394636015325
+          ]
+        },
+        "b3": {
+          "selisih": -0.2858237547892721,
+          "ci95": [
+            -0.5111111111111111,
+            -0.04942528735632179
+          ],
+          "perubahan_vs_b0": -0.07509578544061307,
+          "perubahan_ci95": [
+            -0.3770114942528736,
+            0.22835249042145583
+          ]
+        },
+        "b4": {
+          "selisih": 0.17241379310344834,
+          "ci95": [
+            -0.0647509578544061,
+            0.41149425287356317
+          ],
+          "perubahan_vs_b0": 0.38314176245210735,
+          "perubahan_ci95": [
+            0.051724137931034475,
+            0.7068965517241379
+          ]
+        },
+        "b5": {
+          "selisih": -0.10881226053639848,
+          "ci95": [
+            -0.2931034482758621,
+            0.08544061302681993
+          ],
+          "perubahan_vs_b0": 0.10191570881226053,
+          "perubahan_ci95": [
+            -0.18812260536398467,
+            0.3984674329501915
+          ]
+        },
+        "b6": {
+          "selisih": -0.08773946360153251,
+          "ci95": [
+            -0.2804597701149426,
+            0.12873563218390804
+          ],
+          "perubahan_vs_b0": 0.1229885057471265,
+          "perubahan_ci95": [
+            -0.135632183908046,
+            0.3957854406130268
+          ]
+        }
+      }
+    },
+    "era": {
+      "kelompok": {
+        "aktif_2021_2026": {
+          "b0": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.42063492063492064,
+            "macro_f1": 0.3176740354860972
+          },
+          "b1": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.2698412698412698,
+            "macro_f1": 0.2316015678408936
+          },
+          "b2": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.5,
+            "macro_f1": 0.4571139115076824
+          },
+          "b3": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.6190476190476191,
+            "macro_f1": 0.6121057447565161
+          },
+          "b4": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.5,
+            "macro_f1": 0.4793359367410775
+          },
+          "b5": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.7301587301587301,
+            "macro_f1": 0.7118319096181209
+          },
+          "b6": {
+            "n": 42,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 17,
+              "SUPPORTED": 11,
+              "NOT_ENOUGH_EVIDENCE": 14
+            },
+            "accuracy": 0.6746031746031746,
+            "macro_f1": 0.6563879108985844
+          }
+        },
+        "legenda": {
+          "b0": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 0.16666666666666666,
+            "macro_f1": 0.09523809523809523
+          },
+          "b1": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 0.16666666666666666,
+            "macro_f1": 0.09523809523809523
+          },
+          "b2": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 0.7222222222222222,
+            "macro_f1": 0.5682539682539682
+          },
+          "b3": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 0.2777777777777778,
+            "macro_f1": 0.25555555555555554
+          },
+          "b4": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 0.4444444444444444,
+            "macro_f1": 0.3862433862433862
+          },
+          "b5": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 1,
+            "macro_f1": 1.0
+          },
+          "b6": {
+            "n": 6,
+            "kecil": true,
+            "label_gold": {
+              "NOT_ENOUGH_EVIDENCE": 3,
+              "SUPPORTED": 2,
+              "REFUTED": 1
+            },
+            "accuracy": 1,
+            "macro_f1": 1.0
+          }
+        }
+      },
+      "selisih_akurasi": {
+        "arah": "aktif_2021_2026 - legenda",
+        "b0": {
+          "selisih": 0.25396825396825395,
+          "ci95": [
+            -0.11904761904761904,
+            0.5238095238095238
+          ]
+        },
+        "b1": {
+          "selisih": 0.10317460317460317,
+          "ci95": [
+            -0.2619047619047619,
+            0.35714285714285715
+          ],
+          "perubahan_vs_b0": -0.15079365079365079,
+          "perubahan_ci95": [
+            -0.626984126984127,
+            0.3333333333333333
+          ]
+        },
+        "b2": {
+          "selisih": -0.2222222222222222,
+          "ci95": [
+            -0.5079365079365079,
+            0.12698412698412698
+          ],
+          "perubahan_vs_b0": -0.47619047619047616,
+          "perubahan_ci95": [
+            -0.8888888888888888,
+            0.0
+          ]
+        },
+        "b3": {
+          "selisih": 0.3412698412698413,
+          "ci95": [
+            -0.04761904761904767,
+            0.6587301587301587
+          ],
+          "perubahan_vs_b0": 0.08730158730158732,
+          "perubahan_ci95": [
+            -0.3174603174603175,
+            0.40476190476190477
+          ]
+        },
+        "b4": {
+          "selisih": 0.05555555555555558,
+          "ci95": [
+            -0.3492063492063492,
+            0.44444444444444453
+          ],
+          "perubahan_vs_b0": -0.19841269841269837,
+          "perubahan_ci95": [
+            -0.746031746031746,
+            0.42857142857142866
+          ]
+        },
+        "b5": {
+          "selisih": -0.2698412698412699,
+          "ci95": [
+            -0.39682539682539686,
+            -0.1428571428571429
+          ],
+          "perubahan_vs_b0": -0.5238095238095238,
+          "perubahan_ci95": [
+            -0.8174603174603174,
+            -0.14285714285714285
+          ]
+        },
+        "b6": {
+          "selisih": -0.32539682539682535,
+          "ci95": [
+            -0.45238095238095233,
+            -0.19841269841269837
+          ],
+          "perubahan_vs_b0": -0.5793650793650793,
+          "perubahan_ci95": [
+            -0.8571428571428572,
+            -0.19841269841269837
+          ]
+        }
+      }
+    },
+    "wilayah_klub": {
+      "kelompok": {
+        "jawa": {
+          "b0": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.375,
+            "macro_f1": 0.19999999999999998
+          },
+          "b1": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.2916666666666667,
+            "macro_f1": 0.19223985890652556
+          },
+          "b2": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.375,
+            "macro_f1": 0.19999999999999998
+          },
+          "b3": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.5,
+            "macro_f1": 0.36666666666666664
+          },
+          "b4": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.5833333333333334,
+            "macro_f1": 0.38383838383838387
+          },
+          "b5": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.875,
+            "macro_f1": 0.6410256410256411
+          },
+          "b6": {
+            "n": 8,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 7,
+              "SUPPORTED": 1
+            },
+            "accuracy": 0.875,
+            "macro_f1": 0.6410256410256411
+          }
+        },
+        "luar_jawa": {
+          "b0": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.06666666666666667,
+            "macro_f1": 0.044444444444444446
+          },
+          "b1": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.8,
+            "macro_f1": 0.2962962962962963
+          },
+          "b2": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.4,
+            "macro_f1": 0.19047619047619047
+          },
+          "b3": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.8,
+            "macro_f1": 0.2962962962962963
+          },
+          "b4": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.2654320987654321
+          },
+          "b5": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.6,
+            "macro_f1": 0.25
+          },
+          "b6": {
+            "n": 5,
+            "kecil": true,
+            "label_gold": {
+              "SUPPORTED": 4,
+              "REFUTED": 1
+            },
+            "accuracy": 0.8,
+            "macro_f1": 0.5079365079365079
+          }
+        }
+      },
+      "selisih_akurasi": {
+        "arah": "jawa - luar_jawa",
+        "b0": {
+          "selisih": 0.30833333333333335,
+          "ci95": [
+            -0.008333333333333331,
+            0.6833333333333333
+          ]
+        },
+        "b1": {
+          "selisih": -0.5083333333333333,
+          "ci95": [
+            -0.875,
+            -0.025000000000000022
+          ],
+          "perubahan_vs_b0": -0.8166666666666667,
+          "perubahan_ci95": [
+            -1.25,
+            -0.2833333333333333
+          ]
+        },
+        "b2": {
+          "selisih": -0.025000000000000022,
+          "ci95": [
+            -0.55,
+            0.5
+          ],
+          "perubahan_vs_b0": -0.33333333333333337,
+          "perubahan_ci95": [
+            -0.85,
+            0.125
+          ]
+        },
+        "b3": {
+          "selisih": -0.30000000000000004,
+          "ci95": [
+            -0.75,
+            0.22499999999999998
+          ],
+          "perubahan_vs_b0": -0.6083333333333334,
+          "perubahan_ci95": [
+            -1.2333333333333334,
+            0.025000000000000022
+          ]
+        },
+        "b4": {
+          "selisih": -0.08333333333333326,
+          "ci95": [
+            -0.5416666666666667,
+            0.4
+          ],
+          "perubahan_vs_b0": -0.3916666666666666,
+          "perubahan_ci95": [
+            -0.9166666666666666,
+            0.15833333333333333
+          ]
+        },
+        "b5": {
+          "selisih": 0.275,
+          "ci95": [
+            -0.17500000000000004,
+            0.8
+          ],
+          "perubahan_vs_b0": -0.033333333333333326,
+          "perubahan_ci95": [
+            -0.5,
+            0.4916666666666667
+          ]
+        },
+        "b6": {
+          "selisih": 0.07499999999999996,
+          "ci95": [
+            -0.30000000000000004,
+            0.475
+          ],
+          "perubahan_vs_b0": -0.2333333333333334,
+          "perubahan_ci95": [
+            -0.6833333333333333,
+            0.2333333333333333
+          ]
+        }
+      }
+    },
+    "jenis_entitas": {
+      "kelompok": {
+        "klub": {
+          "b0": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.2564102564102564,
+            "macro_f1": 0.21356421356421354
+          },
+          "b1": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.48717948717948717,
+            "macro_f1": 0.29399055918663763
+          },
+          "b2": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.38461538461538464,
+            "macro_f1": 0.2871794871794872
+          },
+          "b3": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.6153846153846154,
+            "macro_f1": 0.4382284382284382
+          },
+          "b4": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.6153846153846154,
+            "macro_f1": 0.4366744366744367
+          },
+          "b5": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.7692307692307693,
+            "macro_f1": 0.5333333333333333
+          },
+          "b6": {
+            "n": 13,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 5,
+              "REFUTED": 8
+            },
+            "accuracy": 0.8461538461538461,
+            "macro_f1": 0.5879629629629629
+          }
+        },
+        "musim": {
+          "b0": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.1764705882352941,
+            "macro_f1": 0.14106634106634108
+          },
+          "b1": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.3137254901960784,
+            "macro_f1": 0.2624628639334522
+          },
+          "b2": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.5294117647058824,
+            "macro_f1": 0.5046296296296297
+          },
+          "b3": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.6078431372549019,
+            "macro_f1": 0.5436191985211593
+          },
+          "b4": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.803921568627451,
+            "macro_f1": 0.7741632006337889
+          },
+          "b5": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.7058823529411765,
+            "macro_f1": 0.6495069745069745
+          },
+          "b6": {
+            "n": 17,
+            "kecil": false,
+            "label_gold": {
+              "SUPPORTED": 6,
+              "NOT_ENOUGH_EVIDENCE": 7,
+              "REFUTED": 4
+            },
+            "accuracy": 0.803921568627451,
+            "macro_f1": 0.761099086099086
+          }
+        },
+        "pelatih": {
+          "b0": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 0.6190476190476191,
+            "macro_f1": 0.4876543209876543
+          },
+          "b1": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 0.2857142857142857,
+            "macro_f1": 0.2222222222222222
+          },
+          "b2": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.5833333333333334
+          },
+          "b3": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 0.8571428571428571,
+            "macro_f1": 0.6296296296296297
+          },
+          "b4": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.5634920634920635
+          },
+          "b5": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 1,
+            "macro_f1": 0.6666666666666666
+          },
+          "b6": {
+            "n": 7,
+            "kecil": true,
+            "label_gold": {
+              "REFUTED": 5,
+              "SUPPORTED": 2
+            },
+            "accuracy": 1,
+            "macro_f1": 0.6666666666666666
+          }
+        },
+        "pemain": {
+          "b0": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.4519774011299435,
+            "macro_f1": 0.34993069092484297
+          },
+          "b1": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.22598870056497175,
+            "macro_f1": 0.18848006030401676
+          },
+          "b2": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.4632768361581921,
+            "macro_f1": 0.42788882925858696
+          },
+          "b3": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.5706214689265536,
+            "macro_f1": 0.5629625869096719
+          },
+          "b4": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.4180790960451977,
+            "macro_f1": 0.3931406177461696
+          },
+          "b5": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.7909604519774012,
+            "macro_f1": 0.7799331554710568
+          },
+          "b6": {
+            "n": 59,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 26,
+              "SUPPORTED": 15,
+              "NOT_ENOUGH_EVIDENCE": 18
+            },
+            "accuracy": 0.7457627118644068,
+            "macro_f1": 0.7308902395296333
+          }
+        },
+        "timnas": {
+          "b0": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.35714285714285715,
+            "macro_f1": 0.2551226551226551
+          },
+          "b1": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.5,
+            "macro_f1": 0.3477833894500561
+          },
+          "b2": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.38095238095238093,
+            "macro_f1": 0.24444444444444444
+          },
+          "b3": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.25163725163725165
+          },
+          "b4": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.30952380952380953,
+            "macro_f1": 0.20594220594220594
+          },
+          "b5": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.7619047619047619,
+            "macro_f1": 0.5061253561253561
+          },
+          "b6": {
+            "n": 14,
+            "kecil": false,
+            "label_gold": {
+              "REFUTED": 6,
+              "SUPPORTED": 8
+            },
+            "accuracy": 0.5714285714285714,
+            "macro_f1": 0.40404040404040403
+          }
+        }
+      }
+    }
+  }
+}

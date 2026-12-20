@@ -1,0 +1,599 @@
+{
+ "meta": {
+  "lembar": "lembar_audit_terisi.xlsx",
+  "sampel": "25 jawaban SUPPORTED/REFUTED acak (seed 2026) dari run seed 1 B5 dan B6 test",
+  "penilai": "Annotator A",
+  "buta_sistem": true,
+  "label_emas_ditampilkan": false,
+  "kriteria": {
+   "didukung": "label dan kutipan sesuai isi bukti",
+   "sebagian": "sebagian sesuai (kutipan tidak persis / sebagian klaim)",
+   "tidak didukung": "atribut tidak dibahas, entitas salah, atau bukti bertentangan"
+  }
+ },
+ "ringkasan": {
+  "b5": {
+   "n": 25,
+   "didukung": 15,
+   "sebagian": 0,
+   "tidak didukung": 10,
+   "proporsi_didukung": 0.6,
+   "tidak_didukung_padahal_label_benar": 1
+  },
+  "b6": {
+   "n": 25,
+   "didukung": 18,
+   "sebagian": 2,
+   "tidak didukung": 5,
+   "proporsi_didukung": 0.72,
+   "tidak_didukung_padahal_label_benar": 2
+  },
+  "semua": {
+   "n": 50,
+   "didukung": 33,
+   "sebagian": 2,
+   "tidak didukung": 15,
+   "proporsi_didukung": 0.66,
+   "tidak_didukung_padahal_label_benar": 3
+  }
+ },
+ "kategori_tidak_didukung": {
+  "beda penulisan nama": 3,
+  "atribut tidak dibahas bukti": 6,
+  "kutipan tanpa nilai": 1,
+  "bukti bertentangan": 2,
+  "entitas salah": 3
+ },
+ "items": [
+  {
+   "id": "H01",
+   "audit_id": "b6-BC-0036",
+   "stage": "b6",
+   "claim_id": "BC-0036",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "beda penulisan nama",
+   "catatan": "Oxford United dan Oxford United F.C. klub yang sama; bukti justru mendukung klaim."
+  },
+  {
+   "id": "H02",
+   "audit_id": "b6-BC-0048",
+   "stage": "b6",
+   "claim_id": "BC-0048",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "beda penulisan nama",
+   "catatan": "Bukti menyebut Persib sebagai juara; label REFUTED hanya karena beda penulisan nama."
+  },
+  {
+   "id": "H03",
+   "audit_id": "b6-BC-0013",
+   "stage": "b6",
+   "claim_id": "BC-0013",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H04",
+   "audit_id": "b6-BC-0061",
+   "stage": "b6",
+   "claim_id": "BC-0061",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H05",
+   "audit_id": "b5-BC-0009",
+   "stage": "b5",
+   "claim_id": "BC-0009",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H06",
+   "audit_id": "b6-BC-0091",
+   "stage": "b6",
+   "claim_id": "BC-0091",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Bukti hanya memberi nama pelatih, tidak kewarganegaraannya."
+  },
+  {
+   "id": "H07",
+   "audit_id": "b6-BC-0110",
+   "stage": "b6",
+   "claim_id": "BC-0110",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H08",
+   "audit_id": "b5-BC-0011",
+   "stage": "b5",
+   "claim_id": "BC-0011",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H09",
+   "audit_id": "b5-BC-0008",
+   "stage": "b5",
+   "claim_id": "BC-0008",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "kutipan tanpa nilai",
+   "catatan": "Kutipan tidak memuat nama pelatih; Bojan Hodak tidak terlihat di bukti yang ditampilkan."
+  },
+  {
+   "id": "H10",
+   "audit_id": "b5-BC-0058",
+   "stage": "b5",
+   "claim_id": "BC-0058",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": "Ragu: Jong Utrecht adalah tim cadangan FC Utrecht."
+  },
+  {
+   "id": "H11",
+   "audit_id": "b6-BC-0011",
+   "stage": "b6",
+   "claim_id": "BC-0011",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H12",
+   "audit_id": "b5-BC-0074",
+   "stage": "b5",
+   "claim_id": "BC-0074",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H13",
+   "audit_id": "b6-BC-0040",
+   "stage": "b6",
+   "claim_id": "BC-0040",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H14",
+   "audit_id": "b6-BC-0108",
+   "stage": "b6",
+   "claim_id": "BC-0108",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Kewarganegaraan Nova Arianto tidak ada di bukti."
+  },
+  {
+   "id": "H15",
+   "audit_id": "b6-BC-0078",
+   "stage": "b6",
+   "claim_id": "BC-0078",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H16",
+   "audit_id": "b6-BC-0066",
+   "stage": "b6",
+   "claim_id": "BC-0066",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "sebagian",
+   "kategori": "",
+   "catatan": "Sumber berbeda: Wikidata Wolves, Wikipedia Fortuna Sittard sejak 2025-12-09."
+  },
+  {
+   "id": "H17",
+   "audit_id": "b6-BC-0057",
+   "stage": "b6",
+   "claim_id": "BC-0057",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H18",
+   "audit_id": "b5-BC-0067",
+   "stage": "b5",
+   "claim_id": "BC-0067",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H19",
+   "audit_id": "b5-BC-0063",
+   "stage": "b5",
+   "claim_id": "BC-0063",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "bukti bertentangan",
+   "catatan": "Klaim 26 gol, bukti 22 gol."
+  },
+  {
+   "id": "H20",
+   "audit_id": "b5-BC-0102",
+   "stage": "b5",
+   "claim_id": "BC-0102",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "entitas salah",
+   "catatan": "Bukti tentang Andritany Ardhiyasa, bukan Marselino Ferdinan."
+  },
+  {
+   "id": "H21",
+   "audit_id": "b6-BC-0063",
+   "stage": "b6",
+   "claim_id": "BC-0063",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H22",
+   "audit_id": "b5-BC-0059",
+   "stage": "b5",
+   "claim_id": "BC-0059",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "entitas salah",
+   "catatan": "Bukti tentang Nil Maizar; tidak ada bukti ia pelatih pada tanggal itu."
+  },
+  {
+   "id": "H23",
+   "audit_id": "b6-BC-0101",
+   "stage": "b6",
+   "claim_id": "BC-0101",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H24",
+   "audit_id": "b5-BC-0048",
+   "stage": "b5",
+   "claim_id": "BC-0048",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "beda penulisan nama",
+   "catatan": "Bukti menyebut Persib sebagai juara; label REFUTED hanya karena beda penulisan nama."
+  },
+  {
+   "id": "H25",
+   "audit_id": "b5-BC-0075",
+   "stage": "b5",
+   "claim_id": "BC-0075",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H26",
+   "audit_id": "b5-BC-0066",
+   "stage": "b5",
+   "claim_id": "BC-0066",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H27",
+   "audit_id": "b6-BC-0026",
+   "stage": "b6",
+   "claim_id": "BC-0026",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H28",
+   "audit_id": "b6-BC-0084",
+   "stage": "b6",
+   "claim_id": "BC-0084",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H29",
+   "audit_id": "b6-BC-0004",
+   "stage": "b6",
+   "claim_id": "BC-0004",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H30",
+   "audit_id": "b5-BC-0103",
+   "stage": "b5",
+   "claim_id": "BC-0103",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H31",
+   "audit_id": "b5-BC-0050",
+   "stage": "b5",
+   "claim_id": "BC-0050",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H32",
+   "audit_id": "b6-BC-0055",
+   "stage": "b6",
+   "claim_id": "BC-0055",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "sebagian",
+   "kategori": "",
+   "catatan": "Arah sesuai (1928, bukan 1932), tetapi kutipan \"28 November\" tidak ada di bukti."
+  },
+  {
+   "id": "H33",
+   "audit_id": "b5-BC-0091",
+   "stage": "b5",
+   "claim_id": "BC-0091",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "tidak didukung",
+   "kategori": "entitas salah",
+   "catatan": "Bukti tentang Nil Maizar; tidak ada bukti ia pelatih pada tanggal itu."
+  },
+  {
+   "id": "H34",
+   "audit_id": "b5-BC-0097",
+   "stage": "b5",
+   "claim_id": "BC-0097",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H35",
+   "audit_id": "b5-BC-0014",
+   "stage": "b5",
+   "claim_id": "BC-0014",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H36",
+   "audit_id": "b5-BC-0082",
+   "stage": "b5",
+   "claim_id": "BC-0082",
+   "label": "SUPPORTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "bukti bertentangan",
+   "catatan": "Di bukti, masa di Excelsior berakhir 2023; Swansea sejak 2024."
+  },
+  {
+   "id": "H37",
+   "audit_id": "b5-BC-0080",
+   "stage": "b5",
+   "claim_id": "BC-0080",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Bukti tentang posisi, bukan kaki dominan."
+  },
+  {
+   "id": "H38",
+   "audit_id": "b6-BC-0073",
+   "stage": "b6",
+   "claim_id": "BC-0073",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H39",
+   "audit_id": "b5-BC-0101",
+   "stage": "b5",
+   "claim_id": "BC-0101",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H40",
+   "audit_id": "b6-BC-0086",
+   "stage": "b6",
+   "claim_id": "BC-0086",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H41",
+   "audit_id": "b6-BC-0082",
+   "stage": "b6",
+   "claim_id": "BC-0082",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H42",
+   "audit_id": "b5-BC-0061",
+   "stage": "b5",
+   "claim_id": "BC-0061",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H43",
+   "audit_id": "b6-BC-0074",
+   "stage": "b6",
+   "claim_id": "BC-0074",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H44",
+   "audit_id": "b6-BC-0003",
+   "stage": "b6",
+   "claim_id": "BC-0003",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Bukti tentang tempat lahir, bukan tanggal lahir."
+  },
+  {
+   "id": "H45",
+   "audit_id": "b5-BC-0092",
+   "stage": "b5",
+   "claim_id": "BC-0092",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Markas Dewa United tidak ada di bukti. Ragu: bisa juga dibaca \"sebagian\" (multi-hop)."
+  },
+  {
+   "id": "H46",
+   "audit_id": "b6-BC-0076",
+   "stage": "b6",
+   "claim_id": "BC-0076",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H47",
+   "audit_id": "b5-BC-0004",
+   "stage": "b5",
+   "claim_id": "BC-0004",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H48",
+   "audit_id": "b5-BC-0037",
+   "stage": "b5",
+   "claim_id": "BC-0037",
+   "label": "REFUTED",
+   "label_benar": false,
+   "nilai": "tidak didukung",
+   "kategori": "atribut tidak dibahas bukti",
+   "catatan": "Bukti hanya memberi nama pelatih, tidak kewarganegaraannya."
+  },
+  {
+   "id": "H49",
+   "audit_id": "b6-BC-0015",
+   "stage": "b6",
+   "claim_id": "BC-0015",
+   "label": "REFUTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  },
+  {
+   "id": "H50",
+   "audit_id": "b5-BC-0044",
+   "stage": "b5",
+   "claim_id": "BC-0044",
+   "label": "SUPPORTED",
+   "label_benar": true,
+   "nilai": "didukung",
+   "kategori": "",
+   "catatan": ""
+  }
+ ]
+}

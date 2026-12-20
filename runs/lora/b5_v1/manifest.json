@@ -1,0 +1,82 @@
+{
+  "started_at": "2026-12-20T04:15:13.685073+00:00",
+  "finished_at": "2026-12-20T05:52:53.866687+00:00",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bfloat16"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "all-linear"
+  },
+  "args": {
+    "epochs": 1.0,
+    "lr": 0.0002,
+    "accum": 8,
+    "eval_every": 40,
+    "max_steps": null,
+    "seed": 1
+  },
+  "updates": 166,
+  "data": {
+    "file": "data_train/lora_v1.jsonl",
+    "sha256": "bf3f7179ad840ebc4c61d0d0023357394f7573b465fb62292b3c33daea8d5ba2",
+    "train": 1324,
+    "val": 176
+  },
+  "prompt": {
+    "name": "b4/prompt_verifier_v2",
+    "sha256": "476d16931757566442e0605e2fa0a5ba0489efae92dd387fcf00f2a501421181",
+    "fewshot": {
+      "name": "b4/fewshot_verifier_v1",
+      "sha256": "f704e462bd4a2202ac6aec3d97f432a341f7bd6ea504d7c5f56c990821e265d5",
+      "n": 6
+    },
+    "retrieval": {
+      "top_k": 3
+    },
+    "prompts": {
+      "b4/prompt_planner_v1": "35bb287388f8e637737227cddb647e17320fce84e0a0a4935989a0d7cfbef4e7",
+      "b4/prompt_bridge_v1": "0e6f113cf01cbced8925ce4d81e5cd784815267beb71dac9364d1940971d3afd",
+      "b4/fewshot_planner_v1": "ac4688c35947edf6d46994c786e54a3cb3167c1a9c74aa4da509614ce4130a49"
+    },
+    "max_queries": 3,
+    "min_score": 4.0
+  },
+  "val_history": [
+    {
+      "update": 0,
+      "val_loss": 0.46836989059705625
+    },
+    {
+      "update": 40,
+      "val_loss": 0.01457987872498217
+    },
+    {
+      "update": 80,
+      "val_loss": 0.007258421486788145
+    },
+    {
+      "update": 120,
+      "val_loss": 0.004200061564352547
+    },
+    {
+      "update": 160,
+      "val_loss": 0.0041716493876875075
+    },
+    {
+      "update": 166,
+      "val_loss": 0.004250380125339151
+    }
+  ],
+  "best_val_loss": 0.0041716493876875075,
+  "peak_gib": 8.643664360046387,
+  "environment": {
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  }
+}

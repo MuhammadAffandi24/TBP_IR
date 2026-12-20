@@ -21,10 +21,10 @@ Satu file untuk seluruh tahap corpus:
 Cara pakai (Colab / laptop):
   pip install -r requirements.txt
   1. Isi USER_AGENT (email) dan CATEGORIES di bagian KONFIGURASI.
-  2. python bolacek_corpus.py seeds
+  2. python data_prep/bolacek_corpus.py seeds
      -> buka config/seed_list.csv, isi kolom include=1 untuk ~70 artikel,
         rapikan entity_type dan groups (pisahkan dengan ';').
-  3. python bolacek_corpus.py all
+  3. python data_prep/bolacek_corpus.py all
      (atau jalankan per langkah: fetch, clean, validity, parse, ...)
   Jika terputus saat fetch, jalankan ulang perintah yang sama: yang sudah
   diambil akan dilewati.
@@ -37,6 +37,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import pickle
 import re
 import sys
@@ -93,9 +94,10 @@ LICENSE = "CC BY-SA 4.0"
 # ============================================================
 # PATH
 # ============================================================
-ROOT = Path(".")
-CONFIG_DIR = ROOT / "config"
-DATA = ROOT / "data"
+ROOT = Path(__file__).resolve().parent.parent
+HOME = Path(os.environ.get("BOLACEK_HOME", ROOT))  # bolacek_train.py memakai folder terpisah
+CONFIG_DIR = HOME / "config"
+DATA = HOME / "data"
 RAW = DATA / "raw"
 PROC = DATA / "processed"
 MANI = DATA / "manifests"
@@ -253,10 +255,10 @@ def step_seeds(args):
 
 def step_findcat(args):
     """Cari nama kategori Wikipedia yang persis, contoh:
-       python bolacek_corpus.py findcat pemain tim nasional sepak bola Indonesia"""
+       python data_prep/bolacek_corpus.py findcat pemain tim nasional sepak bola Indonesia"""
     query = " ".join(args.query).strip()
     if not query:
-        sys.exit('[!] Tulis kata kunci, contoh: python bolacek_corpus.py findcat klub Liga 1 Indonesia')
+        sys.exit('[!] Tulis kata kunci, contoh: python data_prep/bolacek_corpus.py findcat klub Liga 1 Indonesia')
     data = api_get({"action": "query", "list": "search", "srsearch": query,
                     "srnamespace": 14, "srlimit": 20})
     titles = [r["title"] for r in data.get("query", {}).get("search", [])]
@@ -274,7 +276,7 @@ def step_findcat(args):
 
 
 def load_seed_list():
-    require(SEED_LIST, "python bolacek_corpus.py seeds")
+    require(SEED_LIST, "python data_prep/bolacek_corpus.py seeds")
     seeds = []
     with open(SEED_LIST, encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -432,7 +434,7 @@ REDIRECT_RE = re.compile(r"^\s*#(redirect|alih)", re.I)
 
 
 def step_clean(args):
-    require(SNAPSHOTS, "python bolacek_corpus.py fetch")
+    require(SNAPSHOTS, "python data_prep/bolacek_corpus.py fetch")
     snaps = read_jsonl(SNAPSHOTS)
     kept, short, vandal = [], 0, []
     for s in snaps:
@@ -456,7 +458,7 @@ def step_clean(args):
 # LANGKAH 5 - MASA BERLAKU
 # ============================================================
 def step_validity(args):
-    require(SNAP_CLEAN, "python bolacek_corpus.py clean")
+    require(SNAP_CLEAN, "python data_prep/bolacek_corpus.py clean")
     by_title = defaultdict(list)
     for s in read_jsonl(SNAP_CLEAN):
         by_title[s["title"]].append(s)
@@ -564,7 +566,7 @@ def _sections(code):
 
 def step_parse(args):
     import mwparserfromhell as mwp
-    require(DOCS, "python bolacek_corpus.py validity")
+    require(DOCS, "python data_prep/bolacek_corpus.py validity")
     wikitext = {s["doc_id"]: s["wikitext"] for s in read_jsonl(SNAP_CLEAN)}
     docs = read_jsonl(DOCS)
 
@@ -634,7 +636,7 @@ def step_parse(args):
 # LANGKAH 8 - SOURCE REGISTER
 # ============================================================
 def step_register(args):
-    require(DOCS, "python bolacek_corpus.py validity")
+    require(DOCS, "python data_prep/bolacek_corpus.py validity")
     docs = read_jsonl(DOCS)
     n_pass = defaultdict(int)
     for p in read_jsonl(PASSAGES):
@@ -685,7 +687,7 @@ def dense_search(query_emb, emb, k):
 
 
 def step_index(args):
-    require(PASSAGES, "python bolacek_corpus.py parse")
+    require(PASSAGES, "python data_prep/bolacek_corpus.py parse")
     try:
         import numpy as np
         from rank_bm25 import BM25Okapi
@@ -739,7 +741,7 @@ def step_index(args):
 # LANGKAH 10 - DUPLIKAT & NEAR-DUPLICATE
 # ============================================================
 def step_neardup(args):
-    require(IDX / "embeddings.npy", "python bolacek_corpus.py index")
+    require(IDX / "embeddings.npy", "python data_prep/bolacek_corpus.py index")
     import numpy as np
 
     passages = {p["passage_id"]: p for p in read_jsonl(PASSAGES)}
@@ -821,7 +823,7 @@ def step_manifest(args):
             "articles": len({d["title"] for d in docs}),
             "passages": len(read_jsonl(PASSAGES)),
         },
-        "files": {str(p): {"sha256": sha256_file(p), "bytes": p.stat().st_size,
+        "files": {p.relative_to(ROOT).as_posix(): {"sha256": sha256_file(p), "bytes": p.stat().st_size,
                            "lines": count_lines(p)} for p in files},
     }
     (MANI / "corpus_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False),

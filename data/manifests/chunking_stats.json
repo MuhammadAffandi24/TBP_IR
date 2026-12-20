@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-20T00:55:31Z",
+  "settings": {
+    "fixed_words": 300,
+    "heading_max_words": 300,
+    "hier_parent_words": 600,
+    "hier_child_words": 100
+  },
+  "variants": {
+    "fixed": {
+      "n_indexed": 11967,
+      "n_article_chunks": 3727,
+      "article_words_mean": 263.5,
+      "article_words_median": 302,
+      "article_words_max": 306,
+      "index_bytes": 83487986,
+      "article_file_sha256": "83d449f12111058a74bf03c769386d24ad2f6c8988f235346bf240972e634f5c"
+    },
+    "heading": {
+      "n_indexed": 15449,
+      "n_article_chunks": 7209,
+      "article_words_mean": 140.4,
+      "article_words_median": 111,
+      "article_words_max": 312,
+      "index_bytes": 105707921,
+      "article_file_sha256": "7b16033573a26161ad062933dcd0effb1de321ab46e35acbd854b7a94db5713e"
+    },
+    "hierarchical": {
+      "n_indexed": 24538,
+      "n_article_chunks": 16298,
+      "article_words_mean": 66.3,
+      "article_words_median": 68,
+      "article_words_max": 116,
+      "index_bytes": 163881292,
+      "article_file_sha256": "e600c3535b1ed447783d6c0c60383e8c1c91b3ef67fa0770964aa81f76d04c0f",
+      "n_parents": 5876,
+      "parent_words_mean": 170.8,
+      "parent_words_max": 622
+    }
+  }
+}

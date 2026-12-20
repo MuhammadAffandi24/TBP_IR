@@ -1,0 +1,68 @@
+{
+  "n": 110,
+  "macro_f1": 0.6285761573745685,
+  "accuracy": 0.6272727272727273,
+  "f1_per_label": {
+    "SUPPORTED": 0.7105263157894737,
+    "REFUTED": 0.5714285714285714,
+    "NOT_ENOUGH_EVIDENCE": 0.6037735849056604
+  },
+  "false_confident_rate": 0.2636363636363636,
+  "invalid_rate": 0,
+  "format_error_rate": 0,
+  "predicted": {
+    "SUPPORTED": 40,
+    "REFUTED": 42,
+    "NOT_ENOUGH_EVIDENCE": 28
+  },
+  "confusion": {
+    "SUPPORTED": {
+      "SUPPORTED": 27,
+      "NOT_ENOUGH_EVIDENCE": 2,
+      "REFUTED": 7
+    },
+    "REFUTED": {
+      "SUPPORTED": 13,
+      "REFUTED": 26,
+      "NOT_ENOUGH_EVIDENCE": 10
+    },
+    "NOT_ENOUGH_EVIDENCE": {
+      "NOT_ENOUGH_EVIDENCE": 16,
+      "REFUTED": 9
+    }
+  },
+  "slices": {
+    "conflict": {
+      "n": 12,
+      "accuracy": 0.6666666666666666
+    },
+    "easy": {
+      "n": 20,
+      "accuracy": 0.75
+    },
+    "multi_hop": {
+      "n": 15,
+      "accuracy": 0.26666666666666666
+    },
+    "no_evidence": {
+      "n": 25,
+      "accuracy": 0.64
+    },
+    "numeric": {
+      "n": 12,
+      "accuracy": 0.8333333333333334
+    },
+    "temporal": {
+      "n": 33,
+      "accuracy": 0.5454545454545454
+    }
+  },
+  "latency_mean_s": 2.666745666914027,
+  "latency_p95_s": 3.3846838860190473,
+  "prompt_tokens": 421695,
+  "output_tokens": 5868,
+  "retrieval_mean_s": 0.17957931788669984,
+  "uncited_verdict_rate": 0,
+  "as_of_violations": 0,
+  "gold_sha256": "00d48744c032872596f3daadf6c343900c14b77414a36e9bba8e6e088885b18e"
+}

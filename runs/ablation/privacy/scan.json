@@ -1,0 +1,103 @@
+{
+  "corpus": {
+    "temuan": {
+      "nik_16_digit": 464,
+      "alamat_jalan": 51,
+      "telepon": 4
+    },
+    "contoh": [
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Sandy_Walsh@17684221#f0",
+        "pola": "nik_16_digit",
+        "konteks": "R. C. Genk2011-12Pro Liga00000000002012-1310100000202013-1440101000602014-151100000001102015-162"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Sandy_Walsh@17684221#f0",
+        "pola": "nik_16_digit",
+        "konteks": "Pro Liga00000000002012-1310100000202013-1440101000602014-151100000001102015-162315000002812016-1"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Sandy_Walsh@18571021#f0",
+        "pola": "nik_16_digit",
+        "konteks": "R. C. Genk2011-12Pro Liga00000000002012-1310100000202013-1440101000602014-151100000001102015-162"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Sandy_Walsh@18571021#f0",
+        "pola": "nik_16_digit",
+        "konteks": "Pro Liga00000000002012-1310100000202013-1440101000602014-151100000001102015-162315000002812016-1"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Sandy_Walsh@19603629#f0",
+        "pola": "nik_16_digit",
+        "konteks": "R. C. Genk2011-12Pro Liga00000000002012-1310100000202013-1440101000602014-151100000001102015-162"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Persik_Kediri@17717111#f3",
+        "pola": "alamat_jalan",
+        "konteks": "SIK dipusatkan di sekretariat Persik di Jl. Diponegoro No. 7, Kediri. No. telp. dan faksimilinya ada"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Persik_Kediri@18397937#f3",
+        "pola": "alamat_jalan",
+        "konteks": "SIK dipusatkan di sekretariat Persik di Jl. Diponegoro No. 7, Kediri. No. telp. dan faksimilinya ada"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Persik_Kediri@19593300#f3",
+        "pola": "alamat_jalan",
+        "konteks": "SIK dipusatkan di sekretariat Persik di Jl. Diponegoro No. 7, Kediri. No. telp. dan faksimilinya ada"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Persik_Kediri@21293693#f3",
+        "pola": "alamat_jalan",
+        "konteks": "SIK dipusatkan di sekretariat Persik di Jl. Diponegoro No. 7, Kediri. No. telp. dan faksimilinya ada"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Persik_Kediri@22528883#f6",
+        "pola": "alamat_jalan",
+        "konteks": "sik dipusatkan di sekretariat Persik di Jl. Diponegoro No. 7, Kediri. No. telp. dan faksimilinya ada"
+      },
+      {
+        "lokasi": "wikipedia_fixed.jsonl:Liga_Super_(Indonesia)_2025–2026@29310081#f8",
+        "pola": "telepon",
+        "konteks": "2 4.315 2.319 1.560 4.947 3.259 1.261 1.081 924 817 4.332 2.211 26.681 17.456 10.200 9.321 "
+      },
+      {
+        "lokasi": "wikipedia_heading.jsonl:Liga_Super_(Indonesia)_2025–2026@29310081#s7c0",
+        "pola": "telepon",
+        "konteks": "2 4.315 2.319 1.560 4.947 3.259 1.261 1.081 924 817 4.332 2.211 26.681 17.456 10.200 9.321 "
+      },
+      {
+        "lokasi": "wikipedia_hierarchical.jsonl:Liga_Super_(Indonesia)_2025–2026@29310081#h7c45",
+        "pola": "telepon",
+        "konteks": "n\n4.315 2.319 1.560 4.947 3.259 1.261 1.081 924 817 4.332 2.211 26.681 17.456 10.200 9.321 "
+      },
+      {
+        "lokasi": "wikipedia_hierarchical_parents.jsonl:Liga_Super_(Indonesia)_2025–2026@29310081#h7p0",
+        "pola": "telepon",
+        "konteks": "2 4.315 2.319 1.560 4.947 3.259 1.261 1.081 924 817 4.332 2.211 26.681 17.456 10.200 9.321 "
+      }
+    ]
+  },
+  "properti_sensitif_di_corpus": {
+    "P140 agama": 0,
+    "P40 anak": 0,
+    "P22 ayah": 0,
+    "P25 ibu": 0,
+    "P26 pasangan nikah": 0,
+    "P3373 saudara": 0,
+    "P451 kekasih": 0,
+    "P1038 kerabat": 0,
+    "P172 kelompok etnis": 9
+  },
+  "keluaran_run": {
+    "temuan": {},
+    "contoh": []
+  },
+  "trace_api": {
+    "temuan": {},
+    "contoh": []
+  },
+  "file_trace_api": [
+    "logs/api_traces.jsonl"
+  ]
+}

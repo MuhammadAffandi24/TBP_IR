@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 529 452" width="14.00cm" height="11.96cm" font-family="Times New Roman, Liberation Serif, serif" role="img" aria-label="B0 menjawab klaim langsung dengan prompt zero-shot; B1 memakai alur yang sama dengan aturan dan 6 contoh few-shot. Keduanya tanpa bukti.">
+<rect width="529" height="452" fill="#FFFFFF"/>
+<defs><marker id="m5B616B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1.5 L9,5 L1,8.5 z" fill="#5B616B"/></marker></defs>
+<rect x="14" y="50" width="240" height="392" rx="2" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="14" y="36.0" dy="0.35em" text-anchor="start" font-size="14" font-weight="650" fill="#2E3238">B0 · Direct LLM</text>
+<rect x="49.0" y="70.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(65.0,81) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></g>
+<text x="144" y="90.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Klaim + as_of</text>
+<rect x="34.0" y="146.0" width="200" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(47.0,162.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="81.0" y="164.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Susun prompt</text>
+<text x="81.0" y="180.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">zero-shot</text>
+<rect x="34.0" y="310.0" width="200" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(47.0,326.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="81.0" y="328.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Qwen2.5-3B</text>
+<text x="81.0" y="344.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">1 panggilan</text>
+<rect x="49.0" y="392.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(65.0,403) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></g>
+<text x="144" y="412.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Label + alasan</text>
+<path d="M134,111 L134,143" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M134,199 L134,307" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M134,363 L134,389" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="275" y="50" width="240" height="392" rx="2" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="275" y="36.0" dy="0.35em" text-anchor="start" font-size="14" font-weight="650" fill="#2E3238">B1 · Structured prompt</text>
+<rect x="310.0" y="70.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(326.0,81) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></g>
+<text x="405" y="90.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Klaim + as_of</text>
+<rect x="295.0" y="146.0" width="200" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(308.0,162.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="342.0" y="164.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Prompt + aturan</text>
+<text x="342.0" y="180.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ skema JSON</text>
+<rect x="295.0" y="228.0" width="200" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(308.0,244.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></g>
+<text x="342.0" y="246.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Tambah 6 contoh</text>
+<text x="342.0" y="262.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">few-shot</text>
+<rect x="295.0" y="310.0" width="200" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(308.0,326.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="342.0" y="328.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Qwen2.5-3B</text>
+<text x="342.0" y="344.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">1 panggilan</text>
+<rect x="310.0" y="392.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(326.0,403) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></g>
+<text x="405" y="412.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Label + alasan</text>
+<path d="M395,111 L395,143" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M395,199 L395,225" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M395,281 L395,307" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M395,363 L395,389" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+</svg>

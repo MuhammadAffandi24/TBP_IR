@@ -1,0 +1,36 @@
+﻿# Tools eksternal (repo sendiri, tidak ikut di-push)
+tools/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Paper (PDF, hasil parsing, gambar) hanya disimpan lokal
+papers/
+
+# Catatan API
+logs/
+
+# Dokumen dari luar proyek (template FP, contoh laporan lain, dokumen tugas)
+/Final Project_2026Ganjil_2 (2).docx
+/Laporan_SPK_Oelas.docx
+/NLP_IR.pdf
+
+# Lembar anotasi mentah berisi nama annotator; hasil gabungannya ada di benchmark/*.jsonl
+benchmark/untuk_annotator/
+benchmark/claims/review_*.xlsx
+
+# File besar yang dapat dibangun ulang, atau melebihi batas 100 MB GitHub
+data/index_chunking/
+data/index_v2/
+runs/lora/*/adapter/adapter_model.safetensors
+
+# Laporan: hanya versi final (laporan/Laporan_BolaCek.docx dan .pdf)
+laporan/Template_Laporan_BolaCek*.docx
+laporan/Template_Laporan_BolaCek*.pdf
+laporan/figures/_*.html
+
+# Lain-lain
+~$*
+.env

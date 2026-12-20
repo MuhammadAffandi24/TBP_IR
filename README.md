@@ -21,7 +21,7 @@ Setiap artikel/item diambil pada beberapa titik waktu (2021–2026), sehingga si
 | Artikel | 96 artikel terpilih: pemain, klub, pelatih, timnas, musim liga |
 | Titik waktu | 1 Januari dan 1 Juli setiap tahun, 2021–2026 (12 tanggal) |
 | Target minimum TBP | ≥ 300 dokumen |
-| Hasil | Isi dari `python bolacek_corpus.py status`: **___ dokumen, ___ artikel, ___ passage** |
+| Hasil | Isi dari `python data_prep/bolacek_corpus.py status`: **___ dokumen, ___ artikel, ___ passage** |
 
 ---
 
@@ -69,7 +69,10 @@ Sumber yang tidak menyebut sebuah fakta **tidak** dianggap membantah. Kebijakan 
 
 ```
 TBP_IR/
-├── bolacek_corpus.py            # pipeline corpus (langkah 1–11)
+├── data_prep/                   # script data: corpus v1, Wikidata, corpus v2, chunking, klaim
+├── pipeline/                    # sistem B0–B6, satu folder per konfigurasi
+├── run_eval.py                  # menjalankan evaluasi
+├── benchmark/                   # klaim, guideline, dan lembar anotasi
 ├── requirements.txt
 ├── README.md
 ├── run_all.log                  # log eksekusi terakhir
@@ -131,7 +134,7 @@ Catatan instalasi:
 - Gunakan `python -m pip`, bukan `pip`, jika `pip.exe` diblokir (misalnya oleh Application Control di Windows).
 - FAISS **opsional**. Jika tidak bisa dimuat (misalnya DLL diblokir), script otomatis memakai pencarian cosine exact dengan numpy. Backend yang dipakai tercatat di `index_manifest.json` (`dense_backend`).
 
-Sebelum menjalankan, isi `USER_AGENT` di bagian KONFIGURASI `bolacek_corpus.py` dengan nama proyek dan email kontak, sesuai [kebijakan User-Agent Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy).
+Sebelum menjalankan, isi `USER_AGENT` di bagian KONFIGURASI `data_prep/bolacek_corpus.py` dengan nama proyek dan email kontak, sesuai [kebijakan User-Agent Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy).
 
 ---
 
@@ -158,7 +161,7 @@ Sebelum menjalankan, isi `USER_AGENT` di bagian KONFIGURASI `bolacek_corpus.py` 
 ### Menjalankan seluruh pipeline di background
 
 ```bash
-nohup python -u bolacek_corpus.py all > run_all.log 2>&1 &
+nohup python -u data_prep/bolacek_corpus.py all > run_all.log 2>&1 &
 ```
 
 Proses tetap berjalan walaupun terminal atau browser ditutup. Jika terputus (misalnya VM restart), jalankan ulang perintah yang sama; pasangan artikel × tanggal yang sudah diambil akan dilewati.
@@ -172,7 +175,7 @@ watch -n 30 'wc -l data/raw/fetch_log.jsonl data/raw/snapshots.jsonl; tail -5 ru
 Setelah selesai:
 
 ```bash
-python bolacek_corpus.py status
+python data_prep/bolacek_corpus.py status
 grep -E "^\[OK\]|^\[!\]" run_all.log
 ```
 
@@ -243,7 +246,7 @@ Tag yang berubah terhadap waktu (misalnya klub saat ini, Liga 1 vs luar negeri) 
 - Mengunci versi dengan Git:
 
 ```bash
-git add config/ data/source_register.csv data/manifests/ README.md bolacek_corpus.py requirements.txt
+git add config/ data/source_register.csv data/manifests/ README.md data_prep/bolacek_corpus.py requirements.txt
 git commit -m "Corpus v1: snapshot Wikipedia terkunci"
 git tag corpus-v1
 ```
@@ -251,6 +254,13 @@ git tag corpus-v1
 File besar (`data/raw`, `data/processed`, `data/index`) disimpan di luar Git (misalnya Google Drive atau DVC); integritasnya diverifikasi lewat hash di manifest.
 
 ---
+
+### Yang tidak ikut di repo
+
+- `runs/lora/b5_v1/adapter/adapter_model.safetensors` (120 MB, di atas batas GitHub). Latih ulang dengan `python train_lora.py` (seed 1) atau minta file ke tim; sha256 yang dipakai di run test: `936a2619c6d2dc57a2ef78cc2ac5ef6cf3fd12d2824b28fa6f399db0f118d992`.
+- `data/index_chunking/` dan `data/index_v2/` (indeks embedding, dapat dibangun ulang dengan `python data_prep/bolacek_chunking.py index`). Hash embedding indeks fixed yang dipakai: `da4dbf8542944655721fb322c50b007cef9b1c6d4fd019cb4a5452a223d1ab3b`.
+- Lembar anotasi mentah (`benchmark/untuk_annotator/`, `benchmark/claims/review_*.xlsx`) karena memuat nama annotator. Hasil gabungan dan adjudikasinya ada di `benchmark/`.
+- `tools/`, `papers/`, dan `logs/`.
 
 ## Keterbatasan
 

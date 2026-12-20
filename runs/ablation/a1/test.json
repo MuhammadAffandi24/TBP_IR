@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "fixed": {
+      "macro_f1": 0.5718713220973115,
+      "accuracy": 0.5696969696969697,
+      "unsupported_rate": 0.0856964006259781,
+      "verdict_rate": 0.6696969696969697,
+      "false_refusal_rate": 0.20784313725490197,
+      "false_confident_rate": 0.26969696969696966,
+      "groundedness": 0.914303599374022,
+      "prompt_tokens_per_claim": 4147.090909090909,
+      "latency_mean_s": 2.739158065989084,
+      "slices": {
+        "conflict": 0.5555555555555556,
+        "easy": 0.5166666666666667,
+        "multi_hop": 0.24444444444444444,
+        "no_evidence": 0.7466666666666667,
+        "numeric": 0.5833333333333334,
+        "temporal": 0.6868686868686869
+      }
+    },
+    "heading": {
+      "macro_f1": 0.6232865264612598,
+      "accuracy": 0.6151515151515151,
+      "unsupported_rate": 0.08715781619841514,
+      "verdict_rate": 0.7303030303030303,
+      "false_refusal_rate": 0.12941176470588234,
+      "false_confident_rate": 0.28484848484848485,
+      "groundedness": 0.9128421838015849,
+      "prompt_tokens_per_claim": 3675.3818181818183,
+      "latency_mean_s": 2.717687284179159,
+      "slices": {
+        "conflict": 0.6388888888888888,
+        "easy": 0.75,
+        "multi_hop": 0.26666666666666666,
+        "no_evidence": 0.7466666666666667,
+        "numeric": 0.75,
+        "temporal": 0.5252525252525252
+      }
+    },
+    "hierarchical": {
+      "macro_f1": 0.6535199104392528,
+      "accuracy": 0.6484848484848486,
+      "unsupported_rate": 0.13058315768342868,
+      "verdict_rate": 0.7424242424242424,
+      "false_refusal_rate": 0.12549019607843137,
+      "false_confident_rate": 0.2545454545454545,
+      "groundedness": 0.8694168423165713,
+      "prompt_tokens_per_claim": 3833.590909090909,
+      "latency_mean_s": 2.7318032837349384,
+      "slices": {
+        "conflict": 0.6944444444444444,
+        "easy": 0.7666666666666667,
+        "multi_hop": 0.24444444444444444,
+        "no_evidence": 0.7066666666666667,
+        "numeric": 0.8333333333333334,
+        "temporal": 0.5858585858585859
+      }
+    }
+  },
+  "vs_fixed": {
+    "heading": {
+      "macro_f1": 0.05141520436394831,
+      "ci95": [
+        -0.05719489371407993,
+        0.15382675980230853
+      ],
+      "p": 0.3333333333333333
+    },
+    "hierarchical": {
+      "macro_f1": 0.08164858834194133,
+      "ci95": [
+        -0.02498308697413998,
+        0.1881557629251796
+      ],
+      "p": 0.14157168566286743
+    }
+  }
+}

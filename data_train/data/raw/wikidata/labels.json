@@ -1,0 +1,2403 @@
+{
+"P1006": {
+"id": "penanda Nationale Thesaurus voor Auteurs",
+"en": "Nationale Thesaurus voor Auteursnamen ID"
+},
+"P102": {
+"id": "partai politik",
+"en": "member of political party"
+},
+"P10376": {
+"en": "ScienceDirect topic ID"
+},
+"P106": {
+"id": "pekerjaan",
+"en": "occupation"
+},
+"P10632": {
+"en": "OpenSanctions ID"
+},
+"P10832": {
+"id": "Kode Identifikasi Entitas WorldCat",
+"en": "WorldCat Entities ID"
+},
+"P11137": {
+"en": "Reddit topic ID (obsolete)"
+},
+"P1132": {
+"id": "jumlah partisipan",
+"en": "number of participants"
+},
+"P115": {
+"id": "stadion",
+"en": "home venue"
+},
+"P118": {
+"id": "liga",
+"en": "league or competition"
+},
+"P11892": {
+"id": "nama pengguna Threads",
+"en": "Threads username"
+},
+"P11963": {
+"en": "Global Sports Archive person ID"
+},
+"P12086": {
+"en": "WikiKids ID"
+},
+"P12302": {
+"en": "Sofascore player ID"
+},
+"P12546": {
+"id": "ID numerik Instagram",
+"en": "Instagram numeric ID"
+},
+"P127": {
+"id": "dimiliki oleh",
+"en": "owned by"
+},
+"P12749": {
+"en": "SNARC ID"
+},
+"P12800": {
+"en": "Vikidia article ID"
+},
+"P131": {
+"id": "terletak di daerah administratif",
+"en": "located in the administrative territorial entity"
+},
+"P1313": {
+"id": "jabatan kepala pemerintahan",
+"en": "office held by the head of government"
+},
+"P1315": {
+"id": "penanda NLA Trove",
+"en": "NLA Trove people ID"
+},
+"P13306": {
+"en": "Oorlogsbronnen ID"
+},
+"P1336": {
+"id": "wilayah diklaim oleh",
+"en": "territory claimed by"
+},
+"P1343": {
+"id": "penjelasan oleh sumber",
+"en": "described by source"
+},
+"P1344": {
+"id": "ikut serta dalam",
+"en": "participant in"
+},
+"P1350": {
+"id": "jumlah pertandingan yang dimainkan/dimulai",
+"en": "number of matches played/races/starts"
+},
+"P1351": {
+"id": "jumlah gol dicetak",
+"en": "number of points/goals/set scored"
+},
+"P13579": {
+"en": "Ons Land ID"
+},
+"P13591": {
+"en": "‎Yale LUX ID"
+},
+"P1365": {
+"id": "menggantikan",
+"en": "replaces"
+},
+"P1366": {
+"id": "digantikan oleh",
+"en": "replaced by"
+},
+"P140": {
+"id": "agama",
+"en": "religion or worldview"
+},
+"P14105": {
+"en": "‎InterSportStats athlete ID"
+},
+"P1412": {
+"id": "bahasa tutur atau tulis",
+"en": "languages spoken, written or signed"
+},
+"P1417": {
+"id": "penanda Encyclopædia Britannica Online",
+"en": "Encyclopædia Britannica Online ID"
+},
+"P1424": {
+"id": "templat utama topik",
+"en": "topic has template"
+},
+"P14457": {
+"en": "subject named as (monolingual text)"
+},
+"P1447": {
+"en": "Sports-Reference.com Olympic athlete ID (archived)"
+},
+"P1449": {
+"id": "nama julukan",
+"en": "nickname"
+},
+"P1464": {
+"id": "kategori untuk tokoh yang lahir di tempat ini",
+"en": "category for people born here"
+},
+"P1465": {
+"id": "kategori untuk tokoh yang meninggal di tempat ini",
+"en": "category for people who died here"
+},
+"P1469": {
+"id": "Penanda pemain FIFA",
+"en": "FIFA player ID (archived)"
+},
+"P150": {
+"id": "pembagian administratif",
+"en": "contains the administrative territorial entity"
+},
+"P1532": {
+"id": "membela negara (untuk olahraga)",
+"en": "country for sport"
+},
+"P155": {
+"id": "didahului oleh",
+"en": "follows"
+},
+"P156": {
+"id": "dilanjutkan oleh",
+"en": "followed by"
+},
+"P159": {
+"id": "lokasi kantor pusat",
+"en": "headquarters location"
+},
+"P1618": {
+"id": "nomor punggung",
+"en": "sport number"
+},
+"P1642": {
+"en": "acquisition transaction"
+},
+"P166": {
+"id": "penghargaan",
+"en": "award received"
+},
+"P17": {
+"id": "negara",
+"en": "country"
+},
+"P172": {
+"id": "kelompok etnik",
+"en": "ethnic group"
+},
+"P18": {
+"id": "gambar",
+"en": "image"
+},
+"P1810": {
+"id": "tercantum sebagai",
+"en": "subject named as"
+},
+"P1889": {
+"id": "berbeda dengan",
+"en": "different from"
+},
+"P19": {
+"id": "tempat lahir",
+"en": "place of birth"
+},
+"P1932": {
+"id": "dinyatakan sebagai",
+"en": "object of statement named as"
+},
+"P194": {
+"id": "badan legislatif",
+"en": "legislative body"
+},
+"P20": {
+"id": "wafat di",
+"en": "place of death"
+},
+"P2002": {
+"id": "nama pengguna (X)",
+"en": "X username"
+},
+"P2003": {
+"id": "nama pengguna Instagram",
+"en": "Instagram username"
+},
+"P2013": {
+"id": "penanda Facebook",
+"en": "Facebook username"
+},
+"P2020": {
+"id": "Penanda pemain WorldFootball.net",
+"en": "WorldFootball.net person ID (old)"
+},
+"P2031": {
+"id": "masa kerja (mulai)",
+"en": "start of work period"
+},
+"P2048": {
+"id": "tinggi",
+"en": "height"
+},
+"P2067": {
+"id": "massa",
+"en": "mass"
+},
+"P2093": {
+"id": "untai nama pengarang",
+"en": "author name string"
+},
+"P21": {
+"id": "jenis kelamin atau gender",
+"en": "sex or gender"
+},
+"P213": {
+"id": "ISNI",
+"en": "ISNI"
+},
+"P214": {
+"id": "penanda VIAF",
+"en": "VIAF cluster ID"
+},
+"P2163": {
+"id": "identifikasi FAST",
+"en": "FAST ID"
+},
+"P227": {
+"id": "GND",
+"en": "GND ID"
+},
+"P2276": {
+"id": "Penanda pemain UEFA",
+"en": "UEFA player ID"
+},
+"P2369": {
+"id": "Penanda pemain Soccerway",
+"en": "Soccerway/Scorebar player ID (archived)"
+},
+"P242": {
+"id": "gambar peta lokasi",
+"en": "locator map image"
+},
+"P244": {
+"id": "ID otoritas Perpustakaan Kongres Amerika Serikat",
+"en": "Library of Congress Authorities ID"
+},
+"P2446": {
+"id": "Penanda pemain Transfermarkt",
+"en": "Transfermarkt player ID"
+},
+"P2447": {
+"en": "Transfermarkt manager ID"
+},
+"P2521": {
+"id": "bentuk feminin label",
+"en": "female form of label"
+},
+"P2574": {
+"id": "Penanda pemain National-Football-Teams.com",
+"en": "National-Football-Teams.com player ID"
+},
+"P2579": {
+"id": "dipelajari dalam",
+"en": "studied by"
+},
+"P26": {
+"id": "pasangan nikah",
+"en": "spouse"
+},
+"P2632": {
+"id": "pernah dipenjara di",
+"en": "place of detention"
+},
+"P2671": {
+"id": "penanda Google Knowledge Graph",
+"en": "Google Knowledge Graph ID"
+},
+"P269": {
+"id": "penanda idRef",
+"en": "IdRef ID"
+},
+"P27": {
+"id": "kewarganegaraan",
+"en": "country of citizenship"
+},
+"P2715": {
+"id": "terpilih dalam",
+"en": "elected in"
+},
+"P279": {
+"id": "subkelas dari",
+"en": "subclass of"
+},
+"P286": {
+"id": "kepala pelatih",
+"en": "head coach"
+},
+"P2868": {
+"id": "peran subjek",
+"en": "subject has role"
+},
+"P2924": {
+"en": "Great Russian Encyclopedia Online ID (2017)"
+},
+"P2936": {
+"id": "bahasa yang dipergunakan",
+"en": "language used"
+},
+"P2937": {
+"id": "masa parlemen",
+"en": "legislative term"
+},
+"P2950": {
+"en": "Nomisma ID"
+},
+"P2959": {
+"id": "butir ganda permanen",
+"en": "permanent duplicated item"
+},
+"P30": {
+"id": "benua",
+"en": "continent"
+},
+"P3043": {},
+"P3047": {
+"id": "Penanda pemain PlaymakerStats.com",
+"en": "playmakerstats.com player ID"
+},
+"P31": {
+"id": "adalah",
+"en": "instance of"
+},
+"P3222": {
+"id": "ID NE.se",
+"en": "NE.se ID"
+},
+"P3321": {
+"id": "bentuk maskulin label",
+"en": "male form of label"
+},
+"P3368": {
+"en": "Prabook ID"
+},
+"P3373": {
+"id": "saudara",
+"en": "sibling"
+},
+"P3417": {
+"id": "ID topik Quora(versi bahasa Inggris)",
+"en": "Quora topic ID"
+},
+"P349": {
+"id": "penanda otoritas NDL",
+"en": "NDL Authority ID"
+},
+"P35": {
+"id": "kepala negara",
+"en": "head of state"
+},
+"P3537": {
+"id": "Penanda pemain FootballDatabase.eu",
+"en": "FootballDatabase.eu person ID"
+},
+"P3538": {
+"id": "Penanda pemain Fussballdaten.de",
+"en": "Fussballdaten.de person ID"
+},
+"P36": {
+"id": "ibu kota",
+"en": "capital"
+},
+"P361": {
+"id": "bagian dari",
+"en": "part of"
+},
+"P3681": {
+"en": "ESPN FC player ID"
+},
+"P37": {
+"id": "bahasa resmi",
+"en": "official language"
+},
+"P373": {
+"id": "kategori di Commons",
+"en": "Commons category"
+},
+"P3744": {
+"id": "jumlah pelanggan",
+"en": "number of subscribers"
+},
+"P3762": {
+"en": "openMLOL author ID"
+},
+"P38": {
+"id": "mata uang",
+"en": "currency"
+},
+"P3831": {
+"id": "peran objek",
+"en": "object of statement has role"
+},
+"P39": {
+"id": "jabatan",
+"en": "position held"
+},
+"P393": {
+"id": "nomor edisi",
+"en": "edition number"
+},
+"P41": {
+"id": "gambar bendera",
+"en": "flag image"
+},
+"P4100": {
+"id": "fraksi parlemen",
+"en": "parliamentary group"
+},
+"P413": {
+"id": "posisi dalam tim",
+"en": "position played on team / speciality"
+},
+"P4223": {
+"en": "Treccani's Enciclopedia Italiana ID"
+},
+"P4342": {
+"id": "ID store leksikon Norwegia",
+"en": "Great Norwegian Encyclopedia ID"
+},
+"P4390": {
+"id": "jenis relasi pemetaan",
+"en": "mapping relation type"
+},
+"P452": {
+"id": "industri",
+"en": "industry"
+},
+"P478": {
+"id": "volume",
+"en": "volume"
+},
+"P4839": {
+"id": "kode entitas Wolfram",
+"en": "Wolfram Language entity code"
+},
+"P5008": {
+"id": "berada dalam cakupan fokus dari proyek Wikimedia",
+"en": "on focus list of Wikimedia project"
+},
+"P508": {
+"id": "hbsag",
+"en": "BNCF Thesaurus ID"
+},
+"P54": {
+"id": "anggota klub olahraga",
+"en": "member of sports team"
+},
+"P569": {
+"id": "tanggal lahir",
+"en": "date of birth"
+},
+"P570": {
+"id": "tanggal kematian",
+"en": "date of death"
+},
+"P571": {
+"id": "sejak",
+"en": "inception"
+},
+"P5750": {
+"id": "Penanda pemain FBref",
+"en": "FBref player ID"
+},
+"P576": {
+"id": "tanggal pembubaran",
+"en": "dissolved, abolished or demolished"
+},
+"P577": {
+"id": "tanggal terbit",
+"en": "publication date"
+},
+"P580": {
+"id": "bermula sejak",
+"en": "start time"
+},
+"P582": {
+"id": "berakhir pada",
+"en": "end time"
+},
+"P585": {
+"id": "pada waktu",
+"en": "point in time"
+},
+"P607": {
+"id": "konflik",
+"en": "participated in conflict"
+},
+"P6112": {
+"en": "category for members of a team"
+},
+"P625": {
+"id": "koordinat tempat",
+"en": "coordinate location"
+},
+"P6316": {
+"en": "PlaymakerStats.com coach ID"
+},
+"P6404": {
+"en": "Treccani's Dizionario di Storia ID"
+},
+"P641": {
+"id": "olahraga",
+"en": "sport"
+},
+"P642": {},
+"P646": {
+"id": "ID Freebase",
+"en": "Freebase ID"
+},
+"P6552": {
+"id": "ID numerik pengguna Twitter",
+"en": "X (Twitter) numeric user ID"
+},
+"P69": {
+"id": "pendidikan",
+"en": "educated at"
+},
+"P691": {
+"id": "penanda NKCR AUT",
+"en": "NL CR AUT ID"
+},
+"P7305": {
+"id": "ID Internetowa encyklopedia PWN",
+"en": "Online PWN Encyclopedia ID"
+},
+"P734": {
+"id": "nama keluarga",
+"en": "family name"
+},
+"P735": {
+"id": "nama pribadi",
+"en": "given name"
+},
+"P768": {
+"id": "daerah pemilihan",
+"en": "electoral district"
+},
+"P7818": {},
+"P7859": {},
+"P793": {
+"id": "peristiwa penting",
+"en": "significant event"
+},
+"P8021": {
+"en": "Kooora/Goalzz player ID"
+},
+"P805": {
+"id": "pernyataan merupakan subjek dari",
+"en": "statement is subject of"
+},
+"P812": {
+"id": "jurusan akademis",
+"en": "academic major"
+},
+"P8189": {
+"id": "ID Perpustakaan Nasional Israel",
+"en": "J9U entity ID"
+},
+"P8259": {
+"id": "Penanda pemain Flashscore",
+"en": "Flashscore player ID"
+},
+"P828": {
+"id": "disebabkan oleh",
+"en": "has cause"
+},
+"P8286": {
+"id": "ID atlet Olympedia",
+"en": "Olympedia people ID"
+},
+"P8309": {
+"en": "Yle topic ID"
+},
+"P8405": {
+"id": "Dewan Perwakilan Rakyat Republik Indonesia ID",
+"en": "People's Representative Council of Indonesia ID"
+},
+"P8408": {
+"id": "Penanda KBpedia",
+"en": "KBpedia ID"
+},
+"P8424": {
+"en": "OpenHistoricalMap relation ID"
+},
+"P8483": {
+"en": "PM20 geo code"
+},
+"P8519": {
+"en": "RKD thesaurus ID"
+},
+"P856": {
+"id": "laman resmi",
+"en": "official website"
+},
+"P8687": {
+"id": "pengikut media sosial",
+"en": "social media followers"
+},
+"P8912": {
+"en": "Kicker.de player ID"
+},
+"P910": {
+"id": "kategori utama topik",
+"en": "topic's main category"
+},
+"P9322": {
+"en": "SVKKL authority ID"
+},
+"P94": {
+"id": "gambar lambang",
+"en": "coat of arms image"
+},
+"P949": {
+"id": "ID Perpustakaan Nasional Israel (lama)",
+"en": "National Library of Israel ID (old)"
+},
+"P9495": {
+"en": "National Historical Museums of Sweden ID"
+},
+"P9675": {
+"id": "ID halaman MediaWiki",
+"en": "MediaWiki page ID"
+},
+"P9957": {
+"en": "museum-digital place ID"
+},
+"P996": {
+"id": "berkas dokumen di Wikimedia Commons",
+"en": "document file on Wikimedia Commons"
+},
+"Q10001": {
+"id": "Deventer",
+"en": "Deventer"
+},
+"Q10002": {
+"id": "Enschede",
+"en": "Enschede"
+},
+"Q10016": {
+"id": "Oldenzaal",
+"en": "Oldenzaal"
+},
+"Q100275716": {
+"id": "Telaubun",
+"en": "Telaubun"
+},
+"Q10104": {
+"id": "Tanjungpinang",
+"en": "Tanjungpinang"
+},
+"Q10126": {
+"id": "Serang",
+"en": "Serang"
+},
+"Q10127": {
+"id": "Tangerang",
+"en": "Tangerang"
+},
+"Q1022907": {
+"id": "Jatinangor",
+"en": "Jatinangor"
+},
+"Q10237398": {
+"id": "Kategori:Pemain Persegres Gresik",
+"en": "Category:Persegres Gresik players"
+},
+"Q10367": {
+"id": "Cianjur",
+"en": "Cianjur"
+},
+"Q10371": {
+"id": "Garut",
+"en": "Garut"
+},
+"Q10374": {
+"id": "Indramayu",
+"en": "Indramayu"
+},
+"Q10380": {
+"id": "Subang",
+"en": "Subang"
+},
+"Q10382": {
+"id": "Sumedang",
+"en": "Sumedang"
+},
+"Q10389": {
+"id": "Bandung",
+"en": "Bandung"
+},
+"Q10392": {
+"id": "Bekasi",
+"en": "Bekasi"
+},
+"Q10393": {
+"id": "Bogor",
+"en": "Bogor"
+},
+"Q105660512": {
+"id": "Mastenbroek",
+"en": "Mastenbroek"
+},
+"Q10607": {
+"id": "Batang",
+"en": "Batang"
+},
+"Q1061057": {
+"id": "Kesultanan Aceh",
+"en": "Aceh Sultanate"
+},
+"Q10612": {
+"id": "Cilacap",
+"en": "Cilacap"
+},
+"Q10615": {
+"id": "Jepara",
+"en": "Jepara"
+},
+"Q10617": {
+"id": "Kebumen",
+"en": "Kebumen"
+},
+"Q10619": {
+"id": "Klaten",
+"en": "Klaten"
+},
+"Q10622": {
+"id": "Pati",
+"en": "Pati"
+},
+"Q10674": {
+"id": "Purworejo",
+"en": "Purworejo"
+},
+"Q1068044": {
+"id": "Stadion Utama Gelora Bung Karno",
+"en": "Gelora Bung Karno Stadium"
+},
+"Q108749732": {
+"id": "AFC Ajax (amateurs)",
+"en": "AFC Ajax Amateurs"
+},
+"Q11021": {
+"id": "Salatiga",
+"en": "Salatiga"
+},
+"Q11025": {
+"id": "Semarang",
+"en": "Semarang"
+},
+"Q11067": {
+"id": "Banyuwangi",
+"en": "Banyuwangi"
+},
+"Q11071": {
+"id": "Bojonegoro",
+"en": "Bojonegoro"
+},
+"Q11077": {
+"id": "Gresik",
+"en": "Gresik"
+},
+"Q11080": {
+"id": "Jember",
+"en": "Jember"
+},
+"Q11096": {
+"id": "Mojokerto",
+"en": "Mojokerto"
+},
+"Q11115": {
+"id": "Pasuruan",
+"en": "Pasuruan"
+},
+"Q11129": {
+"id": "Sidoarjo",
+"en": "Sidoarjo"
+},
+"Q11143": {
+"id": "Tulungagung",
+"en": "Tulungagung"
+},
+"Q111907306": {
+"en": "Category:Deaths in the Dutch East Indies"
+},
+"Q1130350": {
+"id": "orang Minangkabau",
+"en": "Minangkabau"
+},
+"Q1140533": {
+"en": "South China AA"
+},
+"Q114286311": {
+"id": "Sasongko",
+"en": "Sasongko"
+},
+"Q11434": {
+"id": "Batu",
+"en": "Batu"
+},
+"Q11443": {
+"id": "Kediri",
+"en": "Kediri"
+},
+"Q11445": {
+"id": "Malang",
+"en": "Malang"
+},
+"Q11462": {
+"id": "Surabaya",
+"en": "Surabaya"
+},
+"Q11480": {
+"id": "Sleman",
+"en": "Sleman"
+},
+"Q11496": {
+"id": "Gianyar",
+"en": "Gianyar"
+},
+"Q11505": {
+"id": "Tabanan",
+"en": "Tabanan"
+},
+"Q11506": {
+"id": "Denpasar",
+"en": "Denpasar"
+},
+"Q1151980": {
+"id": "Persipura Jayapura",
+"en": "Persipura Jayapura"
+},
+"Q1152000": {
+"id": "Sriwijaya FC",
+"en": "Sriwijaya F.C."
+},
+"Q115707333": {
+"en": "flag icon template"
+},
+"Q1159009": {
+"en": "Jack"
+},
+"Q116166536": {
+"en": "Junyo Maru disaster"
+},
+"Q117599": {
+"id": "Ronny",
+"en": "Ronny"
+},
+"Q11955667": {
+"en": "Àbduh"
+},
+"Q1199713": {
+"id": "Batavia",
+"en": "Batavia"
+},
+"Q1199917": {
+"id": "Purwakarta",
+"en": "Purwakarta"
+},
+"Q1199965": {
+"en": "Dukla Prague"
+},
+"Q120668557": {
+"id": "Bagas",
+"en": "Bagas"
+},
+"Q120784732": {
+"en": "Japanese run prisoner-of-war camp"
+},
+"Q1209713": {
+"id": "PSM Makassar",
+"en": "PSM Makassar"
+},
+"Q122463164": {
+"id": "Hendra",
+"en": "Hendra"
+},
+"Q122472988": {
+"id": "Rizky",
+"en": "Rizky"
+},
+"Q122894359": {
+"id": "Ensiklopedia Tokoh 1001 Orang Minang",
+"en": "Ensiklopedia Tokoh 1001 Orang Minang"
+},
+"Q1229068": {
+"id": "Eka",
+"en": "Eka"
+},
+"Q123859719": {
+"id": "Achmad",
+"en": "Achmad"
+},
+"Q1239": {
+"id": "Samudra Hindia",
+"en": "Indian Ocean"
+},
+"Q12394028": {
+"id": "Maninjau",
+"en": "Maninjau"
+},
+"Q124022875": {
+"en": "sporting activities"
+},
+"Q124610203": {
+"en": "Dr.M.A Wazed Miah Gold Medal"
+},
+"Q12491027": {
+"id": "Kerajaan Bali",
+"en": "Bali Kingdom"
+},
+"Q12491671": {
+"id": "Kiki Amalia",
+"en": "Kiki Amalia"
+},
+"Q12498767": {
+"id": "Mohammad Nazir",
+"en": "Mohammad Nazir"
+},
+"Q12516176": {
+"id": "Stadion Pajajaran",
+"en": "Pajajaran Stadium"
+},
+"Q12516180": {
+"id": "Stadion Sriwedari",
+"en": "Sriwedari Stadium"
+},
+"Q125330": {
+"id": "Bontang FC",
+"en": "Bontang FC"
+},
+"Q12580432": {
+"en": "football at the 2010 Asian Games – men"
+},
+"Q1287300": {
+"id": "Edo",
+"en": "Edo"
+},
+"Q12902246": {
+"id": "Titus",
+"en": "Titus"
+},
+"Q130192165": {
+"id": "Wanggai",
+"en": "Wanggai"
+},
+"Q130654": {
+"id": "Imperium Belanda",
+"en": "Dutch Empire"
+},
+"Q131591": {
+"id": "Piala Dunia FIFA 1938",
+"en": "1938 FIFA World Cup"
+},
+"Q13285584": {
+"id": "Kategori:Pemain Persiku Kudus",
+"en": "Category:Persiku Kudus players"
+},
+"Q1329072": {
+"id": "Persik Kediri",
+"en": "Persik Kediri"
+},
+"Q133156": {
+"id": "jajahan",
+"en": "colony"
+},
+"Q1347220": {
+"en": "Happy Valley AA"
+},
+"Q1348584": {
+"id": "PSMS Medan",
+"en": "PSMS Medan"
+},
+"Q1358297": {
+"id": "Persiba Balikpapan",
+"en": "Persiba Balikpapan"
+},
+"Q13627273": {
+"id": "Andy",
+"en": "Andy"
+},
+"Q136352777": {
+"en": "Patrich"
+},
+"Q136649576": {
+"id": "Siti Nurdjanah",
+"en": "Siti Nurdjanah"
+},
+"Q1369663": {
+"en": "Tim"
+},
+"Q137068264": {},
+"Q141045": {
+"id": "Kitchee SC",
+"en": "Kitchee SC"
+},
+"Q1432239": {
+"id": "Gubernur Jenderal Hindia Belanda",
+"en": "Governor-General of the Dutch East Indies"
+},
+"Q14445868": {
+"id": "Templat:Fb team Semarang United FC",
+"en": "Template:Fb team Semarang United"
+},
+"Q14501": {
+"id": "Tarakan",
+"en": "Tarakan"
+},
+"Q1457": {
+"id": "U.C. Sampdoria",
+"en": "U.C. Sampdoria"
+},
+"Q14590": {
+"id": "Bantaeng",
+"en": "Bantaeng"
+},
+"Q14595": {
+"id": "Bone",
+"en": "Bone"
+},
+"Q14601": {
+"id": "Gowa",
+"en": "Gowa"
+},
+"Q14634": {
+"id": "Makassar",
+"en": "Makassar"
+},
+"Q148": {
+"id": "Tiongkok",
+"en": "People's Republic of China"
+},
+"Q14848730": {
+"en": "Category:Persema Malang"
+},
+"Q148594": {
+"id": "Delta Putra Sidoarjo",
+"en": "Deltras F.C."
+},
+"Q1487578": {
+"en": "GVVV"
+},
+"Q14917241": {
+"id": "Martapura FC",
+"en": "Martapura F.C."
+},
+"Q15238167": {
+"id": "Tony",
+"en": "Tony"
+},
+"Q15353": {
+"id": "Polewali Mandar",
+"en": "Polewali Mandar"
+},
+"Q1536552": {
+"id": "Partai Golongan Karya",
+"en": "Golkar"
+},
+"Q15379": {
+"id": "Kendari",
+"en": "Kendari"
+},
+"Q15720871": {
+"id": "Ricardo",
+"en": "Ricardo"
+},
+"Q15826": {
+"id": "Palu",
+"en": "Palu"
+},
+"Q15847": {
+"id": "Manado",
+"en": "Manado"
+},
+"Q15848": {
+"id": "Tomohon",
+"en": "Tomohon"
+},
+"Q16007952": {
+"id": "Borneo FC Samarinda",
+"en": "Borneo F.C. Samarinda"
+},
+"Q16277061": {
+"id": "Ilham",
+"en": "Ilham"
+},
+"Q1630834": {
+"id": "Persib Bandung",
+"en": "Persib Bandung"
+},
+"Q1630850": {
+"id": "Madura United FC",
+"en": "Madura United F.C."
+},
+"Q16324535": {
+"id": "Liga 3",
+"en": "Liga 3"
+},
+"Q16510064": {
+"id": "ajang olahraga",
+"en": "sporting event"
+},
+"Q1651452": {
+"en": "Jun'yō Maru"
+},
+"Q16583": {
+"id": "Buru Selatan",
+"en": "South Buru"
+},
+"Q1660566": {
+"id": "Kesultanan Banjar",
+"en": "Sultanate of Banjar"
+},
+"Q1661772": {
+"id": "Proklamasi Kemerdekaan Indonesia",
+"en": "Proclamation of Indonesian Independence"
+},
+"Q1662013": {
+"id": "Manajemen Industri",
+"en": "industrial management"
+},
+"Q16828255": {
+"id": "Brisbane Roar FC Youth",
+"en": "Brisbane Roar FC Youth"
+},
+"Q16943472": {
+"en": "PSSB Bireun"
+},
+"Q16962492": {
+"id": "Stadion Pakansari",
+"en": "Pakansari Stadium"
+},
+"Q16976959": {
+"id": "Sepak bola pada Asian Games 2014",
+"en": "football at the 2014 Asian Games"
+},
+"Q170072": {
+"id": "Republik Belanda",
+"en": "Dutch Republic"
+},
+"Q17058459": {
+"id": "Tuban",
+"en": "Tuban"
+},
+"Q172964": {
+"id": "Penjaga Gawang",
+"en": "goalkeeper"
+},
+"Q1737894": {
+"id": "Pulau Nuhu Yuthu",
+"en": "Nuhu Yuthu Island"
+},
+"Q1738143": {
+"id": "Kelantan FA",
+"en": "Kelantan F.C."
+},
+"Q17518364": {
+"id": "Cornelius",
+"en": "Cornelius"
+},
+"Q17520949": {
+"id": "Markus",
+"en": "Markus"
+},
+"Q17642702": {
+"id": "Ezra",
+"en": "Ezra"
+},
+"Q1794655": {
+"id": "Kutai",
+"en": "Kutai"
+},
+"Q179789": {
+"en": "goalkeeper"
+},
+"Q18031774": {
+"id": "Eduard",
+"en": "Eduard"
+},
+"Q1816244": {
+"id": "Persijap Jepara",
+"en": "Persijap Jepara"
+},
+"Q1816252": {
+"id": "Persela Lamongan",
+"en": "Persela Lamongan"
+},
+"Q18171761": {
+"id": "RANS Nusantara FC",
+"en": "RANS Nusantara F.C."
+},
+"Q1823": {
+"id": "Aceh",
+"en": "Aceh"
+},
+"Q1835695": {
+"id": "Selangor FC",
+"en": "Selangor F.C."
+},
+"Q18385805": {
+"id": "PS Badung",
+"en": "PS Badung"
+},
+"Q18515558": {
+"id": "pemain futsal",
+"en": "futsal player"
+},
+"Q18524957": {
+"en": "Category:Deaths in the Dutch East Indies"
+},
+"Q18524961": {
+"en": "Category:Births in the Dutch East Indies"
+},
+"Q18640998": {
+"id": "Benny",
+"en": "Benny"
+},
+"Q18810374": {
+"id": "Elie",
+"en": "Elie"
+},
+"Q188161": {
+"id": "Hindia Belanda",
+"en": "Dutch East Indies"
+},
+"Q18970": {
+"id": "Ambon",
+"en": "Ambon"
+},
+"Q19180675": {
+"en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+},
+"Q19190511": {
+"en": "New Encyclopedic Dictionary"
+},
+"Q193592": {
+"id": "Gelandang",
+"en": "midfielder"
+},
+"Q1944010": {
+"id": "Stadion Gajayana",
+"en": "Gajayana Stadium"
+},
+"Q19603": {
+"id": "FC Twente",
+"en": "FC Twente"
+},
+"Q1960402": {
+"id": "Persibo Bojonegoro",
+"en": "Persibo Bojonegoro"
+},
+"Q19693229": {
+"id": "Muhammad",
+"en": "Muhammad"
+},
+"Q19729917": {
+"id": "Mohammad",
+"en": "Mohammad"
+},
+"Q19740686": {
+"id": "Stadion Chandradimuka",
+"en": "Chandradimuka Stadium"
+},
+"Q19740731": {
+"id": "Stadion Maulana Yusuf",
+"en": "Maulana Jusuf Stadium"
+},
+"Q19740739": {
+"id": "Stadion Persikas",
+"en": "Persikas Stadium"
+},
+"Q19740766": {
+"id": "Stadion Temenggung Abdul Jamal"
+},
+"Q19751217": {
+"id": "Dewan Perwakilan Rakyat Republik Indonesia periode 2014-2019",
+"en": "18th People's Representative Council"
+},
+"Q19752845": {
+"id": "Stadion Diponegoro",
+"en": "Diponegoro Stadium"
+},
+"Q1980219": {
+"id": "Igor Kriushenko",
+"en": "Igor Kriushenko"
+},
+"Q19818126": {
+"id": "Erol",
+"en": "Erol"
+},
+"Q19819809": {
+"id": "Valentino",
+"en": "Valentino"
+},
+"Q20000439": {
+"id": "Imanuel",
+"en": "Imanuel"
+},
+"Q201330": {
+"id": "Penjaga Gawang",
+"en": "goalkeeper"
+},
+"Q2021247": {
+"en": "JOS Watergraafsmeer"
+},
+"Q20427320": {
+"id": "Kesultanan Soppeng",
+"en": "Soppeng Sultanate"
+},
+"Q20630238": {
+"id": "Ferry",
+"en": "Ferry"
+},
+"Q20680397": {
+"id": "Stevie",
+"en": "Stevie"
+},
+"Q2072071": {
+"id": "Persiwa Wamena",
+"en": "Persiwa Wamena"
+},
+"Q20790": {
+"id": "Lukas",
+"en": "Lukas"
+},
+"Q21056461": {
+"id": "Tonnie",
+"en": "Tonnie"
+},
+"Q2117521": {
+"en": "Johannes"
+},
+"Q2124104": {
+"id": "C.S. Visé",
+"en": "C.S. Visé"
+},
+"Q21328632": {
+"id": "anggota DPR-RI",
+"en": "member of the House of Representatives of Indonesia"
+},
+"Q21482836": {
+"id": "Michiels",
+"en": "Michiels"
+},
+"Q2156163": {
+"id": "Robby",
+"en": "Robby"
+},
+"Q225057": {
+"id": "Liga Prima Indonesia",
+"en": "Indonesian Premier League"
+},
+"Q22971501": {
+"id": "Sepak bola pada Pesta Olahraga Asia 2018 – Turnamen putra",
+"en": "football at the 2018 Asian Games – men's tournament"
+},
+"Q2307531": {
+"id": "Wamena",
+"en": "Wamena"
+},
+"Q2313136": {
+"id": "Groote Oost",
+"en": "Groote Oost"
+},
+"Q2339638": {
+"en": "FC Hilversum"
+},
+"Q2359913": {
+"id": "Volksraad",
+"en": "Volksraad"
+},
+"Q23703942": {
+"en": "Jayakarta (football club)"
+},
+"Q23899360": {
+"id": "Tim nasional sepak bola U-19 Indonesia",
+"en": "Indonesia national under-19 football team"
+},
+"Q2402815": {
+"id": "AFC Ajax (amateurs)",
+"en": "AFC Ajax Amateurs"
+},
+"Q24247025": {
+"id": "Persikabo 1973",
+"en": "Persikabo 1973"
+},
+"Q24264168": {
+"id": "Tulehu",
+"en": "Tulehu"
+},
+"Q24284581": {
+"id": "Emmy Saelan",
+"en": "Emmy Saelan"
+},
+"Q24467339": {},
+"Q24699": {
+"id": "RKC Waalwijk",
+"en": "RKC Waalwijk"
+},
+"Q24791952": {},
+"Q25028825": {
+"en": "Category:Persikota Tangerang"
+},
+"Q252": {
+"id": "Indonesia",
+"en": "Indonesia"
+},
+"Q252008": {
+"id": "Arema FC",
+"en": "Arema F.C."
+},
+"Q25459978": {
+"id": "Kerajaan Bolaang Mongondow",
+"en": "Kingdom of Bolaang Mongondow"
+},
+"Q25469001": {
+"id": "Stadion Ahmad Yani",
+"en": "Ahmad Yani Stadium"
+},
+"Q25471383": {
+"id": "Abdul Rahman",
+"en": "Abdul Rahman"
+},
+"Q25879720": {},
+"Q2588082": {
+"id": "Amsterdamsche FC",
+"en": "Amsterdamsche FC"
+},
+"Q2623652": {
+"id": "Indologie",
+"en": "indonesiology"
+},
+"Q263785": {
+"id": "Tim nasional sepak bola U-16 Indonesia",
+"en": "Indonesia national under-17 football team"
+},
+"Q26421": {
+"id": "Dordrecht",
+"en": "Dordrecht"
+},
+"Q2656570": {
+"id": "Boavista SC",
+"en": "Boavista Sport Club"
+},
+"Q268258": {
+"id": "Bek Tengah",
+"en": "centre-back"
+},
+"Q26837": {
+"id": "Sorong",
+"en": "Sorong"
+},
+"Q2683718": {
+"id": "Liga Super",
+"en": "Super League"
+},
+"Q26838137": {
+"id": "Abdul Rahman",
+"en": "Abdul Rahman"
+},
+"Q26905901": {
+"id": "Muhammad",
+"en": "Muhammad"
+},
+"Q270973": {
+"id": "Tim nasional sepak bola Timor Leste",
+"en": "Timor-Leste men's national football team"
+},
+"Q2736": {
+"id": "sepak bola",
+"en": "association football"
+},
+"Q2741184": {
+"id": "Persebaya Surabaya",
+"en": "Persebaya Surabaya"
+},
+"Q27708": {
+"id": "Nabire",
+"en": "Nabire"
+},
+"Q27784": {
+"id": "Sarmi",
+"en": "Sarmi"
+},
+"Q27860": {
+"id": "Jayapura",
+"en": "Jayapura"
+},
+"Q280658": {
+"id": "Penyerang",
+"en": "forward"
+},
+"Q2882391": {
+"id": "Bandung Raya FC",
+"en": "Bandung Raya F.C."
+},
+"Q28859999": {
+"id": "757 Kepri Jaya FC",
+"en": "757 Kepri Jaya FC"
+},
+"Q2914071": {
+"id": "Mitra Kutai Kartanegara",
+"en": "Mitra Kukar F.C."
+},
+"Q2914547": {
+"id": "pinjaman",
+"en": "loan"
+},
+"Q298267": {
+"en": "AS Cannes"
+},
+"Q29999": {
+"id": "Kerajaan Belanda",
+"en": "Kingdom of the Netherlands"
+},
+"Q3024240": {
+"id": "bekas negara",
+"en": "historical country"
+},
+"Q3099791": {
+"id": "Sabah FC",
+"en": "Sabah F.C."
+},
+"Q3101226": {
+"id": "Persema Malang",
+"en": "Persema Malang"
+},
+"Q310713": {
+"en": "Al-Najma"
+},
+"Q3177715": {
+"id": "Kerajaan Pagaruyung",
+"en": "Pagaruyung Kingdom"
+},
+"Q3233989": {
+"id": "Republik Lanfang",
+"en": "Lanfang Republic"
+},
+"Q32656607": {
+"id": "Kategori:Pemain Persika Karawang",
+"en": "Category:Persika Karawang players"
+},
+"Q32656687": {
+"id": "Kategori:Pemain PSBI Blitar"
+},
+"Q32656738": {
+"id": "Kategori:Pemain Sidoarjo United"
+},
+"Q3276175": {
+"id": "Ferdinand",
+"en": "Ferdinand"
+},
+"Q3303160": {
+"id": "PSPS Riau",
+"en": "PSPS Riau"
+},
+"Q333483": {
+"id": "Pulau Ternate",
+"en": "Ternate Island"
+},
+"Q3359860": {
+"id": "PSIM Yogyakarta",
+"en": "PSIM Yogyakarta"
+},
+"Q3359889": {
+"id": "PSS Sleman",
+"en": "PSS Sleman"
+},
+"Q336286": {
+"id": "Bek",
+"en": "defender"
+},
+"Q3375656": {
+"id": "Persekabpas Pasuruan",
+"en": "Persekabpas Pasuruan"
+},
+"Q3375671": {
+"id": "Persebaya Surabaya",
+"en": "Persebaya Surabaya"
+},
+"Q3375681": {
+"id": "Persikota Tangerang",
+"en": "Persikota Tangerang"
+},
+"Q3375690": {
+"id": "Persmin Minahasa",
+"en": "Persmin Minahasa"
+},
+"Q3375692": {
+"id": "Persiter Ternate",
+"en": "Persiter Ternate"
+},
+"Q347181": {
+"id": "Adam",
+"en": "Adam"
+},
+"Q3480175": {
+"id": "Frans",
+"en": "Frans"
+},
+"Q3492": {
+"id": "Sumatera",
+"en": "Sumatra"
+},
+"Q3503548": {
+"id": "Kesultanan Bulungan",
+"en": "Sultanate of Bulungan"
+},
+"Q3503555": {
+"id": "Kesultanan Palembang",
+"en": "Palembang Sultanate"
+},
+"Q3579048": {
+"id": "Diego",
+"en": "Diego"
+},
+"Q3586": {
+"id": "Jawa Timur",
+"en": "East Java"
+},
+"Q362": {
+"id": "Perang Dunia II",
+"en": "World War II"
+},
+"Q3630": {
+"id": "Jakarta",
+"en": "Jakarta"
+},
+"Q36926760": {
+"id": "Saputra",
+"en": "Saputra"
+},
+"Q3858893": {
+"id": "Miro",
+"en": "Miro"
+},
+"Q3874044": {
+"id": "Demak",
+"en": "Demak"
+},
+"Q388245": {
+"id": "Merauke",
+"en": "Merauke"
+},
+"Q39059536": {
+"id": "Stadion Satria",
+"en": "Satria Stadium"
+},
+"Q3958194": {
+"id": "Persiraja Banda Aceh",
+"en": "Persiraja Banda Aceh"
+},
+"Q39893449": {
+"id": "sama persis",
+"en": "exact match"
+},
+"Q4079521": {
+"id": "Kebumen",
+"en": "Kebumen"
+},
+"Q4118614": {
+"id": "Kesultanan Tidore",
+"en": "Sultanate of Tidore"
+},
+"Q4120643": {
+"id": "Persma Manado",
+"en": "Persma Manado"
+},
+"Q42032658": {
+"id": "Putro",
+"en": "Putro"
+},
+"Q4208569": {
+"id": "Persip Kota Pekalongan",
+"en": "Persip Pekalongan"
+},
+"Q4209045": {
+"id": "Tim nasional sepak bola U-23 Indonesia",
+"en": "Indonesia national under-23 football team"
+},
+"Q4210007": {
+"id": "Krama Yudha Tiga Berlian",
+"en": "Krama Yudha Tiga Berlian"
+},
+"Q422065": {
+"id": "Kesultanan Sulu",
+"en": "Sultanate of Sulu"
+},
+"Q4251392": {
+"id": "Stadion Letjen H. Soedirman",
+"en": "Letjen Haji Sudirman Stadium"
+},
+"Q4258740": {
+"id": "Stadion Singaperbangsa",
+"en": "Singaperbangsa Stadium"
+},
+"Q4262041": {
+"id": "Partai Hati Nurani Rakyat",
+"en": "People's Conscience Party"
+},
+"Q432": {
+"en": "Islam"
+},
+"Q4430266": {
+"id": "Persiram Raja Ampat",
+"en": "Persiram Raja Ampat"
+},
+"Q4430268": {
+"id": "Persidafon Dafonsoro",
+"en": "Persidafon Dafonsoro"
+},
+"Q4430270": {
+"id": "PS Barito Putera",
+"en": "PS Barito Putera"
+},
+"Q4430615": {
+"id": "Bali United F.C.",
+"en": "Bali United F.C."
+},
+"Q44722214": {},
+"Q4564223": {
+"id": "Bobby",
+"en": "Bobby"
+},
+"Q457517": {
+"id": "Alidius Warmoldus Lambertus Tjarda van Starkenborgh Stachouwer",
+"en": "Alidius Tjarda van Starkenborgh Stachouwer"
+},
+"Q45773528": {
+"id": "Teja",
+"en": "Teja"
+},
+"Q4611891": {
+"id": "posisi",
+"en": "association football position"
+},
+"Q4651163": {
+"en": "ADO '20"
+},
+"Q4740412": {
+"id": "Stadion Benteng",
+"en": "Benteng Stadium"
+},
+"Q476028": {
+"id": "klub sepak bola",
+"en": "association football club"
+},
+"Q478766": {
+"en": "AFC DWS"
+},
+"Q48": {
+"id": "Asia",
+"en": "Asia"
+},
+"Q4803": {
+"id": "Surakarta",
+"en": "Surakarta"
+},
+"Q4810258": {
+"id": "Stadion Jatidiri",
+"en": "Jatidiri Stadium"
+},
+"Q4810265": {
+"id": "Stadion Siliwangi",
+"en": "Siliwangi Stadium"
+},
+"Q4810417": {
+"id": "Assyabaab Surabaya",
+"en": "Assyabaab Surabaya"
+},
+"Q4850844": {
+"id": "Bali Persegi FC",
+"en": "Bali Persegi FC"
+},
+"Q4854738": {
+"id": "Bandung FC",
+"en": "Bandung F.C."
+},
+"Q48980148": {
+"id": "Ahmad",
+"en": "Ahmad"
+},
+"Q4931574": {
+"id": "Boaz Solossa",
+"en": "Boaz Solossa"
+},
+"Q4942013": {
+"id": "Bonifacius Cornelis de Jonge",
+"en": "Bonifacius Cornelis de Jonge"
+},
+"Q495366": {
+"id": "Pesta Olahraga Asia 2014",
+"en": "2014 Asian Games"
+},
+"Q495611": {
+"id": "Pesta Olahraga Asia 1986",
+"en": "1986 Asian Games"
+},
+"Q4969562": {
+"id": "Bengkulu Britania",
+"en": "British Bencoolen"
+},
+"Q5": {
+"id": "manusia",
+"en": "human"
+},
+"Q502381": {
+"id": "Persis Solo",
+"en": "Persis Solo"
+},
+"Q508553": {
+"id": "Gavin",
+"en": "Gavin"
+},
+"Q5093": {
+"id": "Maluku",
+"en": "Maluku"
+},
+"Q510497": {
+"id": "Andries Cornelies Dirk de Graeff",
+"en": "Andries Cornelis Dirk de Graeff"
+},
+"Q523435": {
+"id": "Republik Indonesia Serikat",
+"en": "United States of Indonesia"
+},
+"Q5246990": {
+"id": "Nikita Willy",
+"en": "Nikita Willy"
+},
+"Q526301": {
+"en": "utility player"
+},
+"Q5317276": {
+"id": "Perusahaan Hindia Timur Belanda di Indonesia",
+"en": "Company rule in the Dutch East Indies"
+},
+"Q5371804": {
+"id": "Liga 2",
+"en": "Liga 2"
+},
+"Q55": {
+"id": "Belanda",
+"en": "Netherlands"
+},
+"Q55064950": {
+"id": "Stadion Gelora Joko Samudro",
+"en": "Gelora Joko Samudro Stadium"
+},
+"Q5508224": {
+"en": "fullback"
+},
+"Q55438959": {
+"en": "at sea"
+},
+"Q55863281": {
+"id": "Kategori:Pemain PS TIRA",
+"en": "Category:Persikabo 1973 players"
+},
+"Q56045774": {
+"id": "Widodo",
+"en": "Widodo"
+},
+"Q5678": {
+"id": "Aceh Tamiang",
+"en": "Aceh Tamiang"
+},
+"Q5722": {
+"id": "Bireuen",
+"en": "Bireuen"
+},
+"Q574": {
+"id": "Timor Leste",
+"en": "Timor-Leste"
+},
+"Q5800": {
+"id": "Tapanuli Tengah",
+"en": "Central Tapanuli"
+},
+"Q5837762": {
+"id": "Muhammed",
+"en": "Muhammad"
+},
+"Q584540": {
+"en": "captain"
+},
+"Q593708": {
+"id": "Persija Jakarta",
+"en": "Persija Jakarta"
+},
+"Q5972": {
+"id": "Medan",
+"en": "Medan"
+},
+"Q5989": {
+"id": "Tebing Tinggi",
+"en": "Tebing Tinggi"
+},
+"Q60021702": {
+"id": "kemerdekaan yang diakui oleh negara yang darinya ia terpisah",
+"en": "independence recognized by country from which it separated"
+},
+"Q602358": {
+"id": "Kamus Ensiklopedis Brokgauza dan Yefrona",
+"en": "Brockhaus and Efron Encyclopedic Dictionary"
+},
+"Q6026030": {
+"id": "Tim nasional sepak bola U-21 Indonesia",
+"en": "Indonesia national under-21 football team"
+},
+"Q6026034": {
+"id": "Tim nasional sepak bola U-20 Indonesia",
+"en": "Indonesia national under-20 football team"
+},
+"Q6026208": {
+"id": "Piala Pertiwi",
+"en": "Indonesian Women's Football Tournament"
+},
+"Q6026264": {
+"id": "Pemilihan umum legislatif Indonesia 2014",
+"en": "2014 Indonesian legislative election"
+},
+"Q6173448": {
+"en": "Wikipedia:Vital articles/Level/4"
+},
+"Q628099": {
+"id": "manajer sepak bola",
+"en": "association football coach"
+},
+"Q6420279": {
+"en": "Ilham"
+},
+"Q6453443": {
+"id": "Liga Primer Indonesia",
+"en": "Liga Primer Indonesia"
+},
+"Q6545755": {
+"id": "Divisi Satu Liga Indonesia",
+"en": "Liga Indonesia First Division"
+},
+"Q6545757": {
+"id": "Divisi Dua Liga Indonesia",
+"en": "Liga Indonesia Second Division"
+},
+"Q6545758": {
+"id": "Divisi Tiga Liga Indonesia",
+"en": "Liga Indonesia Third Division"
+},
+"Q657451": {
+"id": "Tim nasional sepak bola Indonesia",
+"en": "Indonesia men's national football team"
+},
+"Q6581097": {
+"id": "laki-laki",
+"en": "male"
+},
+"Q668885": {
+"id": "Harry",
+"en": "Harry"
+},
+"Q6737653": {
+"id": "Majene",
+"en": "Majene"
+},
+"Q6805118": {
+"id": "Medan Jaya",
+"en": "Medan Jaya"
+},
+"Q69505": {
+"id": "Persiba Bantul",
+"en": "Persiba Bantul"
+},
+"Q7118408": {
+"en": "Terengganu F.C. II"
+},
+"Q7119520": {
+"en": "Selangor F.C. U-23"
+},
+"Q7120200": {
+"id": "PPSM Sakti Magelang",
+"en": "PPSM Sakti Magelang"
+},
+"Q7120607": {
+"id": "PSB Bogor",
+"en": "PSB Bogor"
+},
+"Q7120608": {
+"id": "PSBL Langsa",
+"en": "PSBL Langsa"
+},
+"Q7120624": {
+"id": "PSDS Deli Serdang",
+"en": "PSDS Deli Serdang"
+},
+"Q7120662": {
+"id": "PSIR Rembang",
+"en": "PSIR Rembang"
+},
+"Q7120879": {
+"id": "PS Palembang",
+"en": "PS Palembang"
+},
+"Q7120903": {
+"id": "PS Siak",
+"en": "PS Siak"
+},
+"Q7124853": {
+"id": "Painan",
+"en": "Painan"
+},
+"Q7130959": {
+"id": "Pangkalan Brandan",
+"en": "Pangkalan Brandan"
+},
+"Q7170044": {
+"id": "Perseba Super Bangkalan",
+"en": "Perseba Bangkalan"
+},
+"Q7170077": {
+"id": "Perseden Denpasar",
+"en": "Perseden Denpasar"
+},
+"Q7170079": {
+"id": "PS Gianyar",
+"en": "PS Gianyar"
+},
+"Q7170084": {
+"id": "Persikaba Blora",
+"en": "Persekaba Blora"
+},
+"Q7170089": {
+"id": "Persekam Metro FC",
+"en": "Persekam Metro FC"
+},
+"Q7170095": {
+"id": "Persemalra Maluku Tenggara",
+"en": "Persemalra Maluku Tenggara"
+},
+"Q7170096": {
+"id": "Perseman Manokwari",
+"en": "Perseman Manokwari"
+},
+"Q7170097": {
+"id": "Persenga Nganjuk",
+"en": "Persenga Nganjuk"
+},
+"Q7170100": {
+"id": "Persepam Pamekasan",
+"en": "Persepam Madura United"
+},
+"Q7170127": {
+"id": "Perserang Serang",
+"en": "Perserang Serang"
+},
+"Q7170128": {
+"id": "Badak Lampung FC",
+"en": "Badak Lampung FC"
+},
+"Q7170155": {
+"id": "Persewangi Banyuwangi",
+"en": "Persewangi Banyuwangi"
+},
+"Q7170156": {
+"id": "Persewon Wondama",
+"en": "Persewon Wondama"
+},
+"Q7170298": {
+"id": "Persibat Batang",
+"en": "Persibat Batang"
+},
+"Q7170317": {
+"id": "Persid Jember",
+"en": "Persid Jember"
+},
+"Q7170318": {
+"id": "Persida Sidoarjo",
+"en": "Persida Sidoarjo"
+},
+"Q7170328": {
+"id": "Persigar Garut",
+"en": "Persigar Garut"
+},
+"Q7170330": {
+"id": "Persigubin Pegunungan Bintang",
+"en": "Persigubin Gunung Bintang"
+},
+"Q7170331": {
+"id": "Persih Indragiri Hilir",
+"en": "Persih Tembilahan"
+},
+"Q7170332": {
+"id": "Jakarta FC 1928",
+"en": "Jakarta FC 1928"
+},
+"Q7170337": {
+"id": "Persikab Bandung",
+"en": "Persikab Bandung"
+},
+"Q7170338": {
+"id": "Persikabo Bogor",
+"en": "Persikabo Bogor"
+},
+"Q7170342": {
+"id": "Persikad Depok",
+"en": "Persikad Depok"
+},
+"Q7170347": {
+"id": "Persikoba",
+"en": "Persikoba Batu City"
+},
+"Q7170360": {
+"id": "Persim Maros",
+"en": "Persim Maros"
+},
+"Q7170370": {
+"id": "Persipal FC",
+"en": "Persipal Palu F.C."
+},
+"Q7170374": {
+"id": "Persipasi Bekasi",
+"en": "Persipasi Bekasi"
+},
+"Q7170375": {
+"id": "Persipo Purwakarta",
+"en": "Persipo Purwakarta"
+},
+"Q7236647": {
+"id": "Kategori:Penjaga gawang (sepak bola)",
+"en": "Category:Association football goalkeepers"
+},
+"Q7253": {
+"id": "Padang",
+"en": "Padang"
+},
+"Q727": {
+"id": "Amsterdam",
+"en": "Amsterdam"
+},
+"Q729288": {
+"id": "Pesta Olahraga Asia 1954",
+"en": "1954 Asian Games"
+},
+"Q729312": {
+"id": "Pesta Olahraga Asia 1958",
+"en": "1958 Asian Games"
+},
+"Q7379": {
+"id": "Merangin",
+"en": "Merangin"
+},
+"Q738060": {
+"id": "FC Volendam",
+"en": "FC Volendam"
+},
+"Q738423": {
+"id": "Gamba Osaka",
+"en": "Gamba Osaka"
+},
+"Q7411": {
+"id": "bahasa Belanda",
+"en": "Dutch"
+},
+"Q7414178": {
+"id": "Kategori:Hindia Belanda",
+"en": "Category:Dutch East Indies"
+},
+"Q7449122": {
+"en": "Semarak Stadium"
+},
+"Q749589": {
+"id": "Go Ahead Eagles",
+"en": "Go Ahead Eagles"
+},
+"Q7568": {
+"id": "Yogyakarta",
+"en": "Yogyakarta"
+},
+"Q76646457": {
+"id": "Rotinsulu",
+"en": "Rotinsulu"
+},
+"Q767073": {
+"id": "Semen Padang FC",
+"en": "Semen Padang F.C."
+},
+"Q7682892": {
+"id": "Tangerang Wolves FC",
+"en": "Tangerang Wolves F.C."
+},
+"Q768372": {
+"id": "Dirk Fock",
+"en": "Dirk Fock"
+},
+"Q7699747": {
+"id": "Gresik",
+"en": "Gresik"
+},
+"Q7969660": {
+"id": "Warna Agung",
+"en": "Warna Agung"
+},
+"Q7983288": {
+"id": "Stadion Wergu Wetan",
+"en": "Wergu Wetan Stadium"
+},
+"Q8025128": {
+"en": "wing half"
+},
+"Q8042": {
+"id": "Bengkulu",
+"en": "Bengkulu"
+},
+"Q8046907": {
+"id": "Yahukimo FC",
+"en": "Yahukimo FC"
+},
+"Q8131": {
+"id": "Palembang",
+"en": "Palembang"
+},
+"Q8163": {
+"id": "Bangka",
+"en": "Bangka"
+},
+"Q81888": {
+"id": "AFC Ajax",
+"en": "AFC Ajax"
+},
+"Q82955": {
+"id": "politikus",
+"en": "politician"
+},
+"Q833632": {
+"id": "Garut Kota",
+"en": "Garut Kota"
+},
+"Q83575": {
+"id": "Gresik United FC",
+"en": "Persegres Gresik United"
+},
+"Q8411": {
+"id": "Olimpiade Musim Panas 1956",
+"en": "1956 Summer Olympics"
+},
+"Q845557": {
+"id": "Gulden Hindia-Belanda",
+"en": "Netherlands Indies guilder"
+},
+"Q847017": {
+"id": "klub olahraga",
+"en": "sports club"
+},
+"Q8569689": {},
+"Q864207": {
+"en": "Double Flower FA"
+},
+"Q86805529": {
+"en": "Category:TIRA-Persikabo"
+},
+"Q869090": {
+"en": "Polis Di-Raja Malaysia FA"
+},
+"Q8758652": {
+"id": "Kategori:Pemain Persema Malang",
+"en": "Category:Persema Malang players"
+},
+"Q8758672": {
+"en": "Category:Perserang Serang"
+},
+"Q8758673": {
+"id": "Kategori:Pemain Perserang Serang",
+"en": "Category:Perserang Serang players"
+},
+"Q8758798": {
+"id": "Kategori:Pemain Persibo Bojonegoro",
+"en": "Category:Persibo Bojonegoro players"
+},
+"Q8758829": {
+"en": "Category:Persikota Tangerang players"
+},
+"Q90173132": {
+"en": "full-back"
+},
+"Q9089": {
+"id": "Hinduisme",
+"en": "Hinduism"
+},
+"Q923": {
+"en": "Alexander"
+},
+"Q9240": {
+"id": "bahasa Indonesia",
+"en": "Indonesian"
+},
+"Q926389": {
+"id": "PSIS Semarang",
+"en": "PSIS Semarang"
+},
+"Q926979": {
+"en": "MPPJ Selangor FC"
+},
+"Q928781": {
+"en": "East Riffa Club"
+},
+"Q929522": {
+"id": "Persita Tangerang",
+"en": "Persita Tangerang"
+},
+"Q9310": {
+"id": "Dili",
+"en": "Dili"
+},
+"Q937753": {
+"id": "Persitara Jakarta Utara",
+"en": "Persitara Jakarta Utara"
+},
+"Q937857": {
+"id": "pemain sepak bola",
+"en": "association football player"
+},
+"Q947460": {
+"id": "Stadion Gelora Delta",
+"en": "Gelora Delta Stadium"
+},
+"Q949736": {
+"id": "Arseto FC",
+"en": "Arseto Solo"
+},
+"Q96984609": {
+"id": "Sulawesi Selatan II",
+"en": "South Sulawesi II"
+},
+"Q98115359": {
+"id": "Kesultanan Jailolo",
+"en": "Sultanate of Jailolo"
+},
+"Q11570": {
+"id": "kilogram",
+"en": "kilogram"
+},
+"Q11573": {
+"id": "meter",
+"en": "metre"
+},
+"Q174728": {
+"id": "sentimeter",
+"en": "centimetre"
+}
+}

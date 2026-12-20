@@ -1,0 +1,106 @@
+{
+  "created_at": "2026-12-19T21:34:03Z",
+  "corpus_version": "v2",
+  "sources": {
+    "wikipedia": {
+      "source": "id.wikipedia.org via MediaWiki API",
+      "license": "CC BY-SA 4.0",
+      "manifest": "data/manifests/corpus_manifest.json (v1, tidak diubah)"
+    },
+    "wikidata": {
+      "source": "wikidata.org via MediaWiki/Wikibase API",
+      "license": "CC0 1.0"
+    }
+  },
+  "counts": {
+    "wikidata_documents": 966,
+    "wikidata_items": 95,
+    "passages_total": 15449,
+    "passages_by_source": {
+      "wikipedia": 8103,
+      "wikidata": 7346
+    }
+  },
+  "files": {
+    "data\\raw\\wikidata\\fetch_log.jsonl": {
+      "sha256": "f658cc009619350650622f5df94e4209b43ae68d5bb841a0bd11ed28d0a95561",
+      "bytes": 173760,
+      "lines": 1140
+    },
+    "data\\raw\\wikidata\\labels.json": {
+      "sha256": "b538cd37e1d53502bcc8e9afa449e139074aa9f94cee6cc78e08166c2436c436",
+      "bytes": 48303,
+      "lines": null
+    },
+    "data\\raw\\wikidata\\property_types.json": {
+      "sha256": "dcbece20370d23c281cf940c1ac9bc13ace7f1b4d428708c35caa3178db16773",
+      "bytes": 5177,
+      "lines": null
+    },
+    "data\\raw\\wikidata\\qid_map.csv": {
+      "sha256": "86927d32d8a768233ce37e3a2b90226b0316a11892aa793792fb51cb54dd4570",
+      "bytes": 5546,
+      "lines": 97
+    },
+    "data\\raw\\wikidata\\snapshots.jsonl": {
+      "sha256": "f7b579fa9c878513561044f53d63b4a300774f980bd702c55e2bc3391fd2e3c7",
+      "bytes": 26953593,
+      "lines": 969
+    },
+    "data\\raw\\wikidata\\vandal_candidates.jsonl": {
+      "sha256": "6dd395f4f9a846afd523a1fbb157be0514f2966010ac992b04cca3a9ff02a674",
+      "bytes": 55134,
+      "lines": 3
+    },
+    "data\\processed\\wikidata\\docs.jsonl": {
+      "sha256": "df0a51ec556d57585fab254a7a01b6b0f8ea97946a466d72690bda792179e63d",
+      "bytes": 835373,
+      "lines": 966
+    },
+    "data\\processed\\wikidata\\passages.jsonl": {
+      "sha256": "4e22eb251ed13a080d05b4117924ae1a004e9840c7970430668b13d9a976f7d0",
+      "bytes": 6248270,
+      "lines": 7346
+    },
+    "data\\processed\\wikidata\\snapshots_clean.jsonl": {
+      "sha256": "964d7e65bad97f145bb964c92a677522d1faf68c72e28ff270626107003ec6b2",
+      "bytes": 26898459,
+      "lines": 966
+    },
+    "data\\processed\\wikidata\\statements.csv": {
+      "sha256": "18158ccdd00c21a8e9e4821520751f69c7366852662937a85e13a5badcb8b49f",
+      "bytes": 4447734,
+      "lines": 12812
+    },
+    "data\\processed\\v2\\passages.jsonl": {
+      "sha256": "63ec3b842cb2055c289a8dfe100ab177cb210d89b51d44dd14aae5cf113dd80a",
+      "bytes": 19981015,
+      "lines": 15449
+    },
+    "data\\source_register_wikidata.csv": {
+      "sha256": "360a5a591f649a850aa3fa1c09dd0a9ccd98bb2f0e9dbf903faf4b59ec1dccb0",
+      "bytes": 333056,
+      "lines": 967
+    },
+    "data\\manifests\\wikidata_coverage.csv": {
+      "sha256": "ea0429edda1e926c5b3304e5bb6afa331a8fb65354e47f66a3cdf092092449fd",
+      "bytes": 6777,
+      "lines": 97
+    },
+    "data\\manifests\\wikidata_properties.csv": {
+      "sha256": "dc9e0053de475db59a1e73056a8d84e026dfeab73a2082ef8fd128199f245f75",
+      "bytes": 61184,
+      "lines": 213
+    },
+    "docs\\wikidata_properties.md": {
+      "sha256": "6e0050ec6253a672f5d276c13dc5a404343fa2941217227be487cc256f5885e7",
+      "bytes": 49253,
+      "lines": null
+    },
+    "data\\manifests\\index_v2_manifest.json": {
+      "sha256": "76130e6b7f8bd4802c4da1a88991228aec4e787362abc119ec749e8a59d7c5ee",
+      "bytes": 954,
+      "lines": null
+    }
+  }
+}

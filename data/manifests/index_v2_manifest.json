@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-19T21:33:52Z",
+  "corpus": "v2 (wikipedia v1 + wikidata)",
+  "dense_backend": "faiss.IndexFlatIP",
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "embedding_prefix": "passage: ",
+  "chunking": {
+    "wikipedia": "section_v1 (300 kata)",
+    "wikidata": "wd_property_v1 (150 kata)"
+  },
+  "n_passages": 15449,
+  "n_by_source": {
+    "wikipedia": 8103,
+    "wikidata": 7346
+  },
+  "dim": 768,
+  "bm25_tokenizer": "regex \\w+ lowercase",
+  "passages_sha256": "63ec3b842cb2055c289a8dfe100ab177cb210d89b51d44dd14aae5cf113dd80a",
+  "files": {
+    "bm25.pkl": "7c12f9f0841983c201666dd18a48885d97f2dfc40e27001625b970860e6465cb",
+    "embeddings.npy": "669b2bdd7c52d66e1f6197a9bd55aea541ae8e3805635a552b1e0de1b1440d28",
+    "passage_ids.json": "24bac2e031a81d611ede41da046ed6660e33ddf024952944d0456837fd3e2502",
+    "dense.faiss": "babaf5068fadbaa6f4f0845fb32423c4dcab1f4c3524bc46d11a806f1fc1df88"
+  }
+}

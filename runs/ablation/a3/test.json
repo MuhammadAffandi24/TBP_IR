@@ -1,0 +1,26 @@
+{
+  "tanpa cek": {
+    "macro_f1": 0.6159194650433427,
+    "accuracy": 0.6181818181818182,
+    "unsupported_rate": 0.12333657903278157,
+    "verdict_rate": 0.7121212121212122,
+    "false_refusal_rate": 0.17647058823529413,
+    "false_confident_rate": 0.24545454545454543
+  },
+  "dengan cek": {
+    "macro_f1": 0.4972017365461886,
+    "accuracy": 0.503030303030303,
+    "unsupported_rate": 0.09526643990929705,
+    "verdict_rate": 0.44545454545454544,
+    "false_refusal_rate": 0.46274509803921565,
+    "false_confident_rate": 0.13939393939393938
+  },
+  "selisih_akurasi_dengan_minus_tanpa": {
+    "mean": -0.11515151515151514,
+    "ci95": [
+      -0.19393939393939394,
+      -0.04242424242424242
+    ]
+  },
+  "jawaban_diubah_cek": 29.333333333333332
+}

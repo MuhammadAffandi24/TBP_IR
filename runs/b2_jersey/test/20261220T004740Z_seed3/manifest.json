@@ -1,0 +1,70 @@
+{
+  "stage": "b2",
+  "split": "test",
+  "limit": null,
+  "seed": 3,
+  "started_at": "2026-12-20T00:47:40.357558+00:00",
+  "finished_at": "2026-12-20T00:51:53.854652+00:00",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "bfloat16"
+  },
+  "generation": {
+    "max_new_tokens": 256,
+    "temperature": 0.3,
+    "top_p": 0.9
+  },
+  "prompt": {
+    "name": "b2/prompt_v1",
+    "sha256": "adf194fe08875340c60c444febdb5f621a2bf0c0760342ae76b6a3012d19d094",
+    "fewshot": {
+      "name": "b2/fewshot_v1",
+      "sha256": "8b4eb8ba3454b71c0c9d2ab7272315019d377c7cdc23fea6cea1f571132000e8",
+      "n": 6
+    },
+    "retrieval": {
+      "backend": "qdrant",
+      "collection": "bolacek_fixed",
+      "points": 11967,
+      "exact": true,
+      "filter": "valid_from <= as_of",
+      "index": {
+        "variant": "fixed",
+        "embeddings_sha256": "9ee1ac645518caf73ed362d66ded59830883b22abd7ad7a69d45e4bf14a3ab13"
+      },
+      "embedding": {
+        "model": "intfloat/multilingual-e5-base",
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+      },
+      "top_k": 3
+    }
+  },
+  "data": {
+    "file": "benchmark/test_blind.jsonl",
+    "sha256": "b6feaa417a05a985d013861f422d8f2e784f20cf7ab82e7a577f8e89167daaa6",
+    "label_field": null
+  },
+  "code": {
+    "git_commit": null,
+    "sha256": {
+      "run_eval.py": "367dce4d6f2431ea960ab3e3ae68bdc0dafc814f156ecee6d102d84be2eedc0b",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/b0/__init__.py": "5b1a309364d8bf4f6187b230587c80e94941ca7561ae7cfe63d27837d9593843",
+      "pipeline/b0/b0.py": "bbe416446420c106e71acf29ecadefa7821e3683602f21f195495e4ccc8b5617",
+      "pipeline/b1/__init__.py": "a95e79c76904a8e47400aea150ea24be5dc4cbd46ca98b7e258a1f3eddc61f7c",
+      "pipeline/b1/b1.py": "195780030ed8732dfc65701dd471b3da236ef1a4751905b695ca894e87ccff56",
+      "pipeline/b2/__init__.py": "173fb9fcf41cfe1885fb5a7dc7705dbc6375bb98563507c5437cfaf90b9ab72b",
+      "pipeline/b2/b2.py": "1282b28eb0fcd24e14d7417079e2c10c14d9ae74262c968316096d7b68161296",
+      "pipeline/common.py": "0b69edcbdb418ab7b3a716e6a6546bbbea7f6de9a35cd94ec9621fa83df2d4ab",
+      "pipeline/metrics.py": "6d182dbf0f6bcc7371f8859bc07cb073702899da376cbcfb8b6f0bb4fd04adec",
+      "pipeline/registry.py": "fa14eb101c8e6bd103ea3e3b78c9be62e09346405eb929c8086d7f35ac338e5b",
+      "pipeline/retrieval.py": "e7092b398f39c1efa14f8af68777b5b4e459c1135440cfccffd437e4940006fd"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

@@ -1,0 +1,97 @@
+[i] raw: 200 dari 200 subjek belum diambil
+  server minta menunggu 29 detik (HTTP 429)
+  10/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  20/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  30/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  server minta menunggu 44 detik (HTTP 429)
+  40/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  50/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  60/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  70/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  server minta menunggu 46 detik (HTTP 429)
+  80/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  90/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  100/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  server minta menunggu 44 detik (HTTP 429)
+  110/200 subjek
+  server minta menunggu 46 detik (HTTP 429)
+  120/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  130/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  140/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  server minta menunggu 46 detik (HTTP 429)
+  150/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  160/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  170/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  180/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  server minta menunggu 46 detik (HTTP 429)
+  190/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  200/200 subjek
+[i] wikidata: 200 dari 200 subjek belum diambil
+  server minta menunggu 42 detik (HTTP 429)
+  10/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  server minta menunggu 44 detik (HTTP 429)
+  20/200 subjek
+  server minta menunggu 43 detik (HTTP 429)
+  30/200 subjek
+  server minta menunggu 41 detik (HTTP 429)
+  server minta menunggu 43 detik (HTTP 429)
+  40/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  50/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  60/200 subjek
+  server minta menunggu 41 detik (HTTP 429)
+  server minta menunggu 44 detik (HTTP 429)
+  70/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  80/200 subjek
+  server minta menunggu 40 detik (HTTP 429)
+  server minta menunggu 42 detik (HTTP 429)
+  90/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  100/200 subjek
+  server minta menunggu 41 detik (HTTP 429)
+  110/200 subjek
+  server minta menunggu 41 detik (HTTP 429)
+  server minta menunggu 45 detik (HTTP 429)
+  120/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  130/200 subjek
+  server minta menunggu 42 detik (HTTP 429)
+  server minta menunggu 42 detik (HTTP 429)
+  140/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  150/200 subjek
+  server minta menunggu 41 detik (HTTP 429)
+  160/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  server minta menunggu 45 detik (HTTP 429)
+  170/200 subjek
+  server minta menunggu 46 detik (HTTP 429)
+  180/200 subjek
+  server minta menunggu 44 detik (HTTP 429)
+  190/200 subjek
+  server minta menunggu 45 detik (HTTP 429)
+  200/200 subjek
+[i] 627 id dirujuk, 627 label belum diambil.
+[OK] 627 label -> D:\Proyek IR Sem 7\data_train\data\raw\wikidata\labels.json (label versi terkini, bukan per tanggal)
+[OK] semua revisi terambil

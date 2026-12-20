@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "decided_by": "B+C",
+  "source": "Usulan keputusan disusun Claude dari bukti di lembar; disetujui kelompok, disampaikan oleh pengelola repo pada 2026-12-20.",
+  "labels": {
+    "BC-0050": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat klub saat ini Persita Tangerang. Wikidata hanya belum menutup keanggotaan PSS Sleman (tanpa tanggal akhir), jadi dianggap belum diperbarui (guideline v0.3 bagian 5)."},
+    "BC-0053": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat kepindahan ke Lille pada 1 September 2025. Wikidata belum menutup keanggotaan N.E.C. (guideline v0.3 bagian 5)."},
+    "BC-0064": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat klub saat ini Buriram United. Wikidata belum menutup keanggotaan Yokohama F. Marinos (guideline v0.3 bagian 5)."},
+    "BC-0066": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat kontrak dengan Fortuna Sittard pada 29 Juli 2025. Wikidata belum menutup keanggotaan Wolverhampton (guideline v0.3 bagian 5)."},
+    "BC-0081": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat kepindahan ke Persib Bandung pada 27 Agustus 2025. Wikidata belum menutup keanggotaan Almere City (guideline v0.3 bagian 5)."},
+    "BC-0093": {"label": "REFUTED", "conflict": false, "reason": "Wikipedia mencatat klub saat ini Ajax. Wikidata belum menutup keanggotaan FC Dallas (guideline v0.3 bagian 5)."},
+    "BC-0110": {"label": "REFUTED", "conflict": false, "reason": "Revisi terbaru (artikel Ilija Spasojević, 7 Juni 2024) dan tabel top skor liga menyebut 23 gol; hanya infobox liga (revisi Desember 2023) yang menyebut 22."}
+  },
+  "relevance": {
+    "BC-0063/P5": {"relevance": 2, "stance": "against", "reason": "Potongan menyebut 23 gol, langsung membantah 26 gol."},
+    "BC-0110/P3": {"relevance": 2, "stance": "against", "reason": "Potongan menyebut 23 gol, langsung membantah 22 gol."},
+    "BC-0067/P3": {"relevance": 0, "stance": null, "reason": "Isi infobox dicurigai vandalisme ('Montevideo, Timor Leste'); guideline 4.5 meminta relevance 0."}
+  }
+}

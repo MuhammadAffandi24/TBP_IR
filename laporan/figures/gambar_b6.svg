@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 529 802" width="14.00cm" height="21.22cm" font-family="Times New Roman, Liberation Serif, serif" role="img" aria-label="Agen model dasar memanggil dua tool paling banyak dalam 2 giliran dan 3 panggilan; setiap permintaan dicek guard sebelum dijalankan, lalu bukti yang berlaku pada as_of dinilai verifier B5 dan cek kode.">
+<rect width="529" height="802" fill="#FFFFFF"/>
+<defs><marker id="m5B616B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1.5 L9,5 L1,8.5 z" fill="#5B616B"/></marker></defs>
+<rect x="115.0" y="10.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(131.0,21) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></g>
+<text x="210" y="30.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Klaim + as_of</text>
+<rect x="85.0" y="74.0" width="230" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(98.0,90.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="132.0" y="92.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Agen pilih tool</text>
+<text x="132.0" y="108.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">dan argumen</text>
+<path d="M200,142.0 L295.0,180 L200,218.0 L105.0,180 Z" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200" y="180.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">Lolos guard?</text>
+<rect x="85.0" y="236.0" width="230" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(98.0,252.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g>
+<text x="132.0" y="254.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">cari_bukti atau</text>
+<text x="132.0" y="270.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">riwayat_kolom</text>
+<path d="M200,308.0 L295.0,346 L200,384.0 L105.0,346 Z" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200" y="338.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">Perlu giliran</text>
+<text x="200" y="354.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">kedua?</text>
+<path d="M200,416.0 L295.0,454 L200,492.0 L105.0,454 Z" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200" y="446.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">Ada panggilan</text>
+<text x="200" y="462.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">yang lolos?</text>
+<rect x="85.0" y="510.0" width="230" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(98.0,526.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></g>
+<text x="132.0" y="528.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">3 bukti + garis waktu</text>
+<text x="132.0" y="544.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">yang berlaku</text>
+<rect x="85.0" y="583.0" width="230" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(98.0,596.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<text x="132.0" y="606.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Verifier B5</text>
+<path d="M200,648.0 L295.0,686 L200,724.0 L105.0,686 Z" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200" y="678.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">Kutipan tertulis</text>
+<text x="200" y="694.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="600" fill="#2E3238">di bukti?</text>
+<rect x="115.0" y="752.0" width="170" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(131.0,763) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></g>
+<text x="210" y="772.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">Label + bukti</text>
+<path d="M200,51 L200,71" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M200,127 L200,139" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M200,289 L200,305" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M200,563 L200,580" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M200,630 L200,645" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M200,221 L200,233" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="216" y="217.0" width="28" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="230" y="227.0" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">ya</text>
+<path d="M200,387 L200,413" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="205" y="390.0" width="50" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="230" y="400.0" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">tidak</text>
+<path d="M200,495 L200,507" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="216" y="491.0" width="28" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="230" y="501.0" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">ya</text>
+<path d="M200,727 L200,749" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="216" y="728.0" width="28" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="230" y="738.0" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">ya</text>
+<rect x="370.0" y="154.0" width="150" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(383.0,170.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></g>
+<text x="417.0" y="172.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Tolak, kirim</text>
+<text x="417.0" y="188.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">alasan</text>
+<path d="M295.0,180 L367.0,180" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="296" y="154" width="50" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="321.0" y="164" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">tidak</text>
+<path d="M445,153 L445.0,100.0 Q445,100 445.0,100.0 L318.0,100" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<path d="M105.0,346 L40.0,346.0 Q40,346 40.0,346.0 L40.0,100.0 Q40,100 40.0,100.0 L82.0,100" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="69" y="320" width="28" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="83.0" y="330" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">ya</text>
+<text x="46" y="227.0" dy="0.35em" text-anchor="start" font-size="12" font-weight="400" fill="#3A3F47">maks. 2</text>
+<text x="46" y="242.0" dy="0.35em" text-anchor="start" font-size="12" font-weight="400" fill="#3A3F47">giliran</text>
+<rect x="370.0" y="428.0" width="150" height="52" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(383.0,444.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g>
+<text x="417.0" y="446.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Cari dengan</text>
+<text x="417.0" y="462.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">teks klaim</text>
+<path d="M295.0,454 L367.0,454" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="296" y="428" width="50" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="321.0" y="438" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">tidak</text>
+<path d="M445,481 L445.0,536.0 Q445,536 445.0,536.0 L318.0,536" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="385.0" y="666.0" width="120" height="40" rx="20.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
+<g transform="translate(401.0,677) scale(0.75)" fill="none" stroke="#2E3238" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></g>
+<text x="455" y="686.0" dy="0.35em" text-anchor="middle" font-size="13" font-weight="650" fill="#2E3238">NEE</text>
+<path d="M295.0,686 L382,686" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
+<rect x="296" y="660" width="50" height="20" rx="1" fill="#FFFFFF" stroke="#AEB3BA" stroke-width="1"/>
+<text x="321.0" y="670" dy="0.35em" text-anchor="middle" font-size="11.5" font-weight="400" fill="#2E3238">tidak</text>
+</svg>
