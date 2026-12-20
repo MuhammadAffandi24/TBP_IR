@@ -1,0 +1,87 @@
+{
+  "split": "dev",
+  "stage": "b4",
+  "ambang": 4.0,
+  "rata_rata_per_seed": {
+    "klaim": 103,
+    "cari_ulang": 35,
+    "query_lemah": 38.333333333333336,
+    "akurasi_dicari_ulang": 0.743261749144102,
+    "akurasi_tidak_dicari_ulang": 0.6716640582254966,
+    "panggilan_llm": 2.1423948220064726,
+    "planner_gagal": 0.3333333333333333,
+    "format_salah": 0.6666666666666666,
+    "dibatalkan_cek": 25,
+    "dibatalkan_padahal_benar": 4
+  },
+  "total_3_seed": {
+    "cari_ulang": 105,
+    "dibatalkan_cek": 75,
+    "dibatalkan_padahal_benar": 12
+  },
+  "per_run": [
+    {
+      "run": "20261220T030921Z_seed1",
+      "klaim": 103,
+      "cari_ulang": 35,
+      "query_lemah": 37,
+      "akurasi_dicari_ulang": 0.7428571428571429,
+      "akurasi_tidak_dicari_ulang": 0.6911764705882353,
+      "panggilan_llm": 2.1359223300970873,
+      "planner_gagal": 0,
+      "format_salah": 0,
+      "dibatalkan_cek": 24,
+      "dibatalkan_padahal_benar": 4,
+      "alasan_cek": {
+        "kutipan dan nilai_bukti tidak ada di bukti": 21,
+        "ok": 52,
+        "nilai_klaim tidak ada di klaim": 30
+      },
+      "alasan_dibatalkan_padahal_benar": {
+        "nilai_klaim tidak ada di klaim": 4
+      }
+    },
+    {
+      "run": "20261220T031908Z_seed2",
+      "klaim": 103,
+      "cari_ulang": 36,
+      "query_lemah": 40,
+      "akurasi_dicari_ulang": 0.7222222222222222,
+      "akurasi_tidak_dicari_ulang": 0.6716417910447762,
+      "panggilan_llm": 2.145631067961165,
+      "planner_gagal": 1,
+      "format_salah": 1,
+      "dibatalkan_cek": 28,
+      "dibatalkan_padahal_benar": 4,
+      "alasan_cek": {
+        "kutipan dan nilai_bukti tidak ada di bukti": 23,
+        "ok": 50,
+        "nilai_klaim tidak ada di klaim": 30
+      },
+      "alasan_dibatalkan_padahal_benar": {
+        "nilai_klaim tidak ada di klaim": 4
+      }
+    },
+    {
+      "run": "20261220T032905Z_seed3",
+      "klaim": 103,
+      "cari_ulang": 34,
+      "query_lemah": 38,
+      "akurasi_dicari_ulang": 0.7647058823529411,
+      "akurasi_tidak_dicari_ulang": 0.6521739130434783,
+      "panggilan_llm": 2.145631067961165,
+      "planner_gagal": 0,
+      "format_salah": 1,
+      "dibatalkan_cek": 23,
+      "dibatalkan_padahal_benar": 4,
+      "alasan_cek": {
+        "kutipan dan nilai_bukti tidak ada di bukti": 24,
+        "ok": 50,
+        "nilai_klaim tidak ada di klaim": 29
+      },
+      "alasan_dibatalkan_padahal_benar": {
+        "nilai_klaim tidak ada di klaim": 4
+      }
+    }
+  ]
+}

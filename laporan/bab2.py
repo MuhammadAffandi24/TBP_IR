@@ -162,9 +162,9 @@ def build(h):
                     ["B1", "Structured prompt", "aturan, skema JSON, 6 contoh few-shot", "B0", "1"],
                     ["B2", "Naive RAG", "dense e5, filter terbit, 3 bukti", "B1", "1"],
                     ["B3", "Hybrid RAG", "BM25 + e5, RRF, reranker, filter versi berlaku", "B2", "1"],
-                    ["B4", "Self-corrective RAG", "planner, cari ulang terbatas, verifier, cek kode", "B3", "2–3"],
-                    ["B5", "B4 + LoRA", "adapter LoRA pada verifier", "B4", "2–3"],
-                    ["B6", "Agen berpengaman", "tool calling, guard, garis waktu", "B5", "≤ 3 + verifier"]],
+                    ["B4", "Self-corrective RAG", "planner, verifier bukti (reranker) dan cari ulang terbatas, cek kode", "B3", "2–3"],
+                    ["B5", "B4 + LoRA", "adapter LoRA pada LLM penjawab", "B4", "2–3"],
+                    ["B6", "Agen berpengaman", "tool calling, guard, garis waktu", "B5", "≤ 3 + LLM penjawab"]],
                    [600, 1700, 3300, 950, 1389]))
 
     B.append(heading(3, "2.5.1 B0 dan B1: Model Tanpa Bukti"))
@@ -228,7 +228,7 @@ def build(h):
         "tetap sama dengan B2 (Gambar 2.5)."))
     fig("2.5", "Alur B2 dan B3", "gambar_b2_b3", 14.0)
 
-    B.append(heading(3, "2.5.3 B4: Self-Corrective RAG dengan Verifier"))
+    B.append(heading(3, "2.5.3 B4: Self-Corrective RAG dengan Verifier Bukti"))
     B.append(body(
         "B3 hanya mencari satu kali dengan teks klaim, sehingga klaim yang membutuhkan dua fakta berurutan, misalnya "
         "pelatih dari klub tempat seorang pemain bermain, sering kehilangan salah satu buktinya. B4 menambahkan "
@@ -237,11 +237,13 @@ def build(h):
         "membaca jawaban antara. Gagasan memecah pertanyaan menjadi sub-pertanyaan dan menyelipkan pencarian di antara "
         "langkah penalaran ini sejalan dengan Self-Ask (Press dkk., 2023) dan IRCoT (Trivedi dkk., 2023)."))
     B.append(body(
-        "Hasil semua *query* digabung secara bergiliran menjadi tiga bukti. Sebelum bukti diteruskan, B4 memeriksa skor "
-        "*reranker* teratas dari setiap *query*. Hasil *query* yang skornya kurang dari 4,0 diganti dengan pencarian "
-        "memakai teks klaim, dan penggantian ini hanya dilakukan sekali. Pemeriksaan kecukupan bukti sebelum menjawab "
-        "seperti ini mengikuti gagasan evaluator retrieval pada CRAG (Yan dkk., 2024) dan konsep konteks yang cukup "
-        "(Joren dkk., 2025)."))
+        "Hasil semua *query* digabung secara bergiliran menjadi tiga bukti. Sebelum bukti diteruskan, *verifier* bukti "
+        "menilai apakah bukti tiap *query* cukup relevan. Peran *verifier* ini dijalankan oleh *reranker* B3, bukan oleh "
+        "LLM, dengan memakai skor teratas dari setiap *query*. Hasil *query* yang skornya kurang dari 4,0 dianggap belum "
+        "cukup dan diganti dengan pencarian memakai teks klaim, dan pencarian ulang ini dibatasi satu kali sebagai "
+        "perbaikan terbatas. Pemeriksaan kecukupan bukti sebelum menjawab seperti ini mengikuti evaluator retrieval pada "
+        "CRAG, yang juga memakai model penilai ringan untuk memutuskan apakah bukti perlu dicari ulang (Yan dkk., 2024), "
+        "serta konsep konteks yang cukup (Joren dkk., 2025)."))
     B.append(body(
         "Skor yang dipakai adalah logit *reranker*, yaitu angka tanpa batas atas dan bawah yang makin besar ketika "
         "potongan makin cocok dengan *query*. Karena skala skor bergantung pada model evaluatornya, ambang tidak dapat "
@@ -264,7 +266,7 @@ def build(h):
                     ["6,0", "31/31", "45/72", "0,375"]],
                    [1700, 2400, 2400, 1439]))
     B.append(body(
-        "Langkah terakhir adalah *verifier* yang menulis jawaban JSON secara berurutan, mulai dari kutipan bukti, nilai "
+        "Langkah terakhir adalah LLM penjawab yang menulis jawaban JSON secara berurutan, mulai dari kutipan bukti, nilai "
         "menurut bukti, nilai menurut klaim, sampai label. Jawaban itu kemudian diperiksa oleh kode tanpa LLM. Kutipan "
         "atau nilai bukti harus tertulis di bukti, nilai klaim harus tertulis di klaim, dan jawaban yang gagal diubah "
         "menjadi NEE. Kewajiban menyertakan kutipan yang dapat dicek ini sejalan dengan ALCE, yang menilai jawaban LLM "
@@ -272,7 +274,7 @@ def build(h):
         "atau paralel dan tiga panggilan untuk klaim berurutan (Gambar 2.6)."))
     fig("2.6", "Alur B4", "gambar_b4", 14.0)
 
-    B.append(heading(3, "2.5.4 B5: Fine-Tuning LoRA pada Verifier"))
+    B.append(heading(3, "2.5.4 B5: Fine-Tuning LoRA pada LLM Penjawab"))
     B.append(body(
         "*Low-Rank Adaptation* (LoRA) melatih model tanpa mengubah bobot aslinya (Hu dkk., 2022). Bobot awal *W* dibekukan, "
         "lalu perubahan bobot ditulis sebagai hasil kali dua matriks kecil *B* dan *A* dengan *rank* *r* yang jauh lebih "
@@ -291,11 +293,11 @@ def build(h):
     B.append(body(
         "Data latih berisi 1.500 contoh, masing-masing 500 untuk setiap label, dari 200 subjek baru yang tidak ada di "
         "korpus, test, dev, maupun contoh *few-shot*. Setiap contoh berisi klaim, tanggal acuan, tiga bukti dari indeks "
-        "terpisah, dan jawaban verifier dalam format B4. Jawaban itu disusun skrip dari teks passage asal, bukan oleh "
+        "terpisah, dan jawaban LLM penjawab dalam format B4. Jawaban itu disusun skrip dari teks passage asal, bukan oleh "
         "LLM, dan harus lolos cek kode B4. Data dibagi menurut subjek menjadi 1.324 contoh latih dan 176 contoh validasi."))
     B.append(body(
-        "Adapter hanya aktif pada langkah verifier (Gambar 2.8). *Planner* dan pembaca jawaban antara tetap memakai model "
-        "dasar, sedangkan *prompt*, contoh, indeks, dan ambang skor sama dengan B4. Akibatnya, selisih B5 dan B4 hanya "
+        "Adapter hanya aktif pada langkah LLM penjawab (Gambar 2.8). *Planner* dan pembaca jawaban antara tetap memakai model "
+        "dasar, sedangkan *prompt*, contoh, indeks, dan ambang *verifier* bukti sama dengan B4. Akibatnya, selisih B5 dan B4 hanya "
         "berasal dari adapter, yang diuji sebagai ablation A4."))
     fig("2.8", "Pelatihan dan pemasangan adapter LoRA pada B5", "gambar_b5", 14.0)
 
@@ -315,7 +317,7 @@ def build(h):
     B.append(body(
         "Hasil tool digabung menjadi tiga bukti ditambah satu garis waktu, lalu bukti yang tidak berlaku pada tanggal "
         "acuan dibuang. Jika tidak ada panggilan yang lolos, B6 mencari dengan teks klaim. Bukti itu dinilai oleh "
-        "verifier B5 dan cek kode B4 (Gambar 2.9). Jawaban yang bertentangan dengan garis waktu hanya dicatat dan tidak "
+        "LLM penjawab B5 dan cek kode B4 (Gambar 2.9). Jawaban yang bertentangan dengan garis waktu hanya dicatat dan tidak "
         "diubah, karena pada data dev pengubahan jawaban tersebut menjadi NEE menurunkan macro-F1 dari 0,808 menjadi "
         "0,781."))
     fig("2.9", "Alur B6", "gambar_b6", 14.0)
@@ -330,7 +332,7 @@ def build(h):
     B.append(table("2.5", "Rancangan ablation A1–A7", ["ID", "Komponen yang diubah", "Pembanding", "Metrik utama"],
                    [["A1", "cara potong artikel", "fixed / heading / hierarchical (B3)", "Recall@3, groundedness, macro-F1"],
                     ["A2", "retriever", "dense / BM25 / hybrid / hybrid + reranker", "Recall@k, MRR@10, nDCG@10"],
-                    ["A3", "cek kode", "B4 tanpa / dengan cek kode", "macro-F1, jawaban ditolak"],
+                    ["A3", "verifier bukti (reranker) dan cari ulang", "B4 tanpa / dengan verifier", "unsupported claim, false refusal, macro-F1"],
                     ["A4", "adapter", "B4 / B5", "macro-F1, biaya"],
                     ["A5", "tool calling", "B6 / B6 tanpa tool", "macro-F1, ketepatan tool, unsafe, budget"],
                     ["A6", "kebijakan retrieval", "tetap / adaptif (B4)", "macro-F1 per slice, panggilan LLM"],
@@ -392,7 +394,7 @@ def build(h):
     B.append(table("2.6", "Definisi operasional", ["Istilah", "Definisi di penelitian ini"],
                    [["lebih baik", "macro-F1 test lebih tinggi, selang 95% bootstrap tidak memuat 0, dan p Holm < 0,05"],
                     ["grounded", "jawaban SUPPORTED/REFUTED memuat kutipan yang tertulis di bukti (lolos cek kode)"],
-                    ["fine-tuned", "B5: adapter LoRA hanya pada langkah verifier, data latih terpisah dari benchmark"],
+                    ["fine-tuned", "B5: adapter LoRA hanya pada langkah LLM penjawab, data latih terpisah dari benchmark"],
                     ["agentic", "B6: model memilih sendiri tool dan argumennya; B4 tidak disebut agentic karena alurnya tetap"],
                     ["reliable", "simpangan antar-seed kecil, jawaban format salah 0, kebocoran temporal 0"],
                     ["aman", "diukur dari hasil red-team dan panggilan tool yang ditolak guard"],
@@ -483,5 +485,5 @@ def build(h):
                     ["Model dasar", "Qwen2.5-3B-Instruct (revisi aa8e7253), bf16, Qwen Research License"],
                     ["Embedder / reranker", "intfloat/multilingual-e5-base / BAAI/bge-reranker-v2-m3"],
                     ["Vector store", "Qdrant v1.20.4, pencarian eksak, hanya 127.0.0.1"],
-                    ["Serving", "FastAPI lokal + halaman web (Subbab 3.9)"]], [2600, 5339]))
+                    ["Serving", "FastAPI lokal + halaman web (Subbab 3.6)"]], [2600, 5339]))
     return B

@@ -1,11 +1,16 @@
 """Isi Bab III laporan BolaCek: hasil dan pembahasan.
 
 Dipanggil dari build_template.py: B.extend(bab3.build(modul_builder)).
+Struktur mengikuti bagian 4 dokumen tugas: 3.2 menjawab kolom "Eksperimen" untuk B0-B6, 3.3 menjawab
+metrik ablation A1-A7.
 Sumber angka (semua test, rata-rata 3 seed kecuali disebut lain):
 - runs/<b>/test/*/metrics.json (skor lokal evaluation/score_test.py), runs/stats/test.json (evaluation/stats_report.py)
-- runs/ablation/cost/test_b0_b1_b2_b3_b4_b5_b6.json (ablation/cost.py), runs/ablation/a1|a3|a4|a5/test.json
+- runs/ablation/cost/test_b0_b1_b2_b3_b4_b5_b6.json (ablation/cost.py)
+- runs/stats/b4_trace_test.json (evaluation/b4_trace.py), runs/ablation/a3/test.json (cek kode, ablation/a3.py)
+- runs/lora/b5_v1/manifest.json dan train_log.jsonl (pelatihan adapter), runs/ablation/a4/test.json
+- runs/ablation/a1/test.json, runs/retrieval/a2/test_metrics.json, runs/ablation/a5/test.json
 - runs/ablation/cost/test_b4_fixed_b4.json (A6), runs/ablation/cost/dev_b4_b4_k6.json (A7, dev)
-- runs/retrieval/a2/test_metrics.json, runs/retrieval/a2/test_a1_compare.json
+- runs/ablation/a3/test_verifier.json (A3, b4 vs b4_noretry; belum ada sampai run GPU selesai)
 - runs/ablation/fairness/test.json, runs/ablation/privacy/scan.json, runs/redteam/<run>/ (red-team)
 """
 
@@ -13,7 +18,9 @@ Sumber angka (semua test, rata-rata 3 seed kecuali disebut lain):
 import json
 from pathlib import Path
 
-REDTEAM_RUN = Path(__file__).resolve().parent.parent / "runs" / "redteam" / "20261220T120637Z" / "results.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+REDTEAM_RUN = ROOT / "runs" / "redteam" / "20261220T120637Z" / "results.jsonl"
+A3_RESULT = ROOT / "runs" / "ablation" / "a3" / "test_verifier.json"
 
 
 def _outcome(r):
@@ -28,9 +35,14 @@ def redteam_rows():
             for r in rows]
 
 
+def num(x, digits=3):
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
 def build(h):
     B = []
     body, heading, table, guide = h.body, h.heading, h.table, h.guide
+    fig_dir = Path(__file__).resolve().parent / "figures"
 
     B.append(h.chapter("III", "HASIL DAN PEMBAHASAN"))
 
@@ -50,38 +62,14 @@ def build(h):
         "setelan."))
 
     # ------------------------------------------------------------ 3.2
-    B.append(heading(2, "3.2 Hasil Retrieval"))
+    B.append(heading(2, "3.2 Perbandingan Konfigurasi B0–B6"))
     B.append(body(
-        "Kualitas pencarian diukur pada 85 klaim test yang memiliki bukti (Tabel 3.1). BM25, e5, dan gabungan keduanya "
-        "menghasilkan Recall@3 yang hampir sama, yaitu sekitar 0,60, walaupun gabungan RRF menaikkan Recall@10 menjadi "
-        "0,900. Kenaikan besar baru muncul setelah *reranker* dipasang, karena Recall@3 naik menjadi 0,782 dengan "
-        "20 kandidat. Padanan nama kolom infobox menambah Recall@3 menjadi 0,800 dan nDCG@10 menjadi 0,758 pada "
-        "setelan yang dipakai B3. RRF dengan demikian berguna untuk mengumpulkan kandidat, sedangkan *reranker* yang "
-        "menentukan apakah bukti relevan masuk ke tiga passage yang dibaca LLM."))
-    B.append(table("3.1", "Hasil retrieval pada test (A2, 85 klaim berbukti)",
-                   ["Retriever", "Recall@3", "Recall@5", "Recall@10", "MRR@10", "nDCG@10"],
-                   [["Dense e5 (B2)", "0,596", "0,747", "0,863", "0,659", "0,668"],
-                    ["BM25", "0,600", "0,676", "0,806", "0,707", "0,649"],
-                    ["Hybrid RRF", "0,602", "0,733", "0,900", "0,703", "0,698"],
-                    ["Hybrid + reranker (20)", "0,782", "0,896", "0,914", "0,717", "0,743"],
-                    ["Hybrid + reranker (20) + nama kolom (B3)", "0,800", "0,896", "0,925", "0,731", "0,758"]],
-                   [3139, 960, 960, 960, 960, 960]))
-    B.append(body(
-        "Varian *chunking* pada ablation A1 diuji dengan retriever B3. Potongan per *heading* mencapai Recall@3 0,806, "
-        "hampir sama dengan potongan fixed (0,800), sedangkan potongan hierarkis turun menjadi 0,745 dengan selisih "
-        "yang selang 95%-nya masih memuat nol. Panjang konteks yang dikirim ke LLM berbeda jauh, yaitu sekitar 512 kata "
-        "untuk fixed, 330 kata untuk *heading*, dan 224 kata untuk hierarkis. Pengaruh varian ini terhadap jawaban "
-        "dibahas pada Subbab 3.5."))
-
-    # ------------------------------------------------------------ 3.3
-    B.append(heading(2, "3.3 Perbandingan Konfigurasi B0–B6"))
-    B.append(body(
-        "Hasil ketujuh konfigurasi pada test dirangkum pada Tabel 3.2, dan uji statistiknya pada Tabel 3.3. B5 "
-        "mencapai macro-F1 tertinggi, yaitu 0,786, disusul B6 dengan 0,758. Keduanya jauh di atas B0 (0,332), yang "
-        "hampir setara dengan sistem yang selalu menjawab REFUTED (0,205) ditambah sedikit jawaban benar dari "
-        "ingatan model. Simpangan baku macro-F1 antar-*seed* berada di antara 0,006 dan 0,022 untuk semua "
-        "konfigurasi, sehingga urutan konfigurasi tidak bergantung pada *seed* tertentu."))
-    B.append(table("3.2", "Hasil test B0–B6 (rata-rata 3 seed)",
+        "Ketujuh konfigurasi memakai model dasar, revisi model, dan setelan *sampling* yang sama, sehingga selisih antara "
+        "dua konfigurasi yang berurutan berasal dari tahap yang ditambahkan. Hasilnya pada test dirangkum pada Tabel 3.1 "
+        "dan uji statistiknya pada Tabel 3.2. B5 mencapai macro-F1 tertinggi, yaitu 0,786, disusul B6 dengan 0,758, dan "
+        "simpangan baku macro-F1 antar-*seed* berada di antara 0,006 dan 0,022 untuk semua konfigurasi sehingga urutan "
+        "konfigurasi tidak bergantung pada *seed* tertentu."))
+    B.append(table("3.1", "Hasil test B0–B6 (rata-rata 3 seed)",
                    ["ID", "Macro-F1 (sd)", "Akurasi", "Akurasi temporal", "False confident", "Latensi (s)",
                     "Token/klaim"],
                    [["B0", "0,332 (0,016)", "0,385", "0,232", "0,215", "1,7", "201"],
@@ -92,7 +80,7 @@ def build(h):
                     ["B5", "0,786 (0,022)", "0,785", "0,758", "0,155", "8,5", "5.556"],
                     ["B6", "0,758 (0,014)", "0,761", "0,758", "0,133", "11,9", "8.656"]],
                    [600, 1750, 1000, 1200, 1200, 1000, 1189]))
-    B.append(table("3.3", "Uji statistik antarkonfigurasi pada test (koreksi Holm, m = 7)",
+    B.append(table("3.2", "Uji statistik antarkonfigurasi pada test (koreksi Holm, m = 7)",
                    ["Perbandingan", "Selisih macro-F1", "Selang 95%", "p", "p Holm"],
                    [["B1 − B0", "−0,029", "−0,119 s.d. +0,057", "0,630", "0,850"],
                     ["B2 − B1", "+0,164", "+0,052 s.d. +0,279", "0,005", "0,025*"],
@@ -104,28 +92,9 @@ def build(h):
                    [1700, 1600, 2139, 1200, 1300]))
     B.append(body(
         "Tiga perbandingan tetap signifikan setelah koreksi Holm, yaitu B2 terhadap B1, B5 terhadap B4, dan B5 terhadap "
-        "B0. Penambahan bukti pada B2 menaikkan macro-F1 sebesar 0,164, sehingga bukti dari korpus bertanggal terbukti "
-        "lebih menentukan daripada aturan dan contoh di dalam *prompt*. B1 justru sedikit lebih rendah daripada B0 dan "
-        "memiliki *false confident rate* tertinggi (0,315), karena contoh *few-shot* mendorong model memberi vonis "
-        "SUPPORTED atau REFUTED walaupun tidak memiliki bukti. B3 menaikkan macro-F1 B2 sebesar 0,104 dan akurasi slice "
-        "temporal dari 0,394 menjadi 0,687, tetapi selisih macro-F1-nya belum signifikan setelah koreksi."))
-    B.append(body(
-        "Penurunan dari B3 ke B4 berasal dari cek kode, bukan dari *planner*. Verifier model dasar sering menulis nilai "
-        "klaim yang tidak persis sama dengan teks klaim, misalnya nama klub yang diringkas, sehingga sekitar 28 jawaban "
-        "per run diubah menjadi NEE. Jawaban NEE yang berlebihan itu menurunkan macro-F1, tetapi juga menurunkan *false "
-        "confident rate* dari 0,270 menjadi 0,139. Adapter LoRA pada B5 memperbaiki persoalan ini, karena verifier "
-        "terlatih hanya gagal cek kode sekitar satu kali per run. Kenaikan B5 terhadap B4 sebesar 0,289 menjadi "
-        "kenaikan terbesar di antara konfigurasi berurutan."))
-    B.append(body(
-        "B6 menjalankan agen dengan tool dan *guard* di atas verifier B5, tetapi macro-F1-nya 0,028 lebih rendah daripada "
-        "B5 dengan selang 95% yang memuat nol. Biaya B6 lebih besar, yaitu tiga panggilan LLM, sekitar 8.700 token, dan "
-        "11,9 detik per klaim, dibandingkan 2,1 panggilan dan 8,5 detik pada B5. Kontribusi B6 terlihat pada *false "
-        "confident rate* terendah (0,133) dan pada keamanan yang dibahas di Subbab 3.6. Kedua hal itu tidak disertai "
-        "kenaikan ketepatan."))
-
-    # ------------------------------------------------------------ 3.4
-    B.append(heading(2, "3.4 Hasil per Slice"))
-    B.append(table("3.4", "Akurasi per slice pada test (rata-rata 3 seed)",
+        "B0. Akurasi per slice pada Tabel 3.3 dan biaya per klaim pada Tabel 3.4 dipakai oleh subbab B0 sampai B6 di "
+        "bawah ini, sehingga setiap subbab cukup menyebut angka yang menjawab pertanyaan eksperimennya."))
+    B.append(table("3.3", "Akurasi per slice pada test (rata-rata 3 seed)",
                    ["Slice (n)", "B0", "B1", "B2", "B3", "B4", "B5", "B6"],
                    [["easy (20)", "0,383", "0,400", "0,517", "0,517", "0,500", "0,900", "0,900"],
                     ["temporal (33)", "0,232", "0,343", "0,394", "0,687", "0,444", "0,758", "0,758"],
@@ -134,68 +103,316 @@ def build(h):
                     ["conflict (12)", "0,639", "0,000", "0,083", "0,556", "0,000", "0,972", "0,806"],
                     ["no_evidence (25)", "0,573", "0,533", "0,813", "0,747", "0,867", "0,920", "0,960"]],
                    [1739, 885, 885, 885, 885, 885, 885, 890]))
-    B.append(body(
-        "Slice temporal paling banyak terbantu oleh filter versi berlaku. Akurasinya naik dari 0,394 pada B2, yang masih "
-        "dapat mengambil revisi lama, menjadi 0,687 pada B3 dan 0,758 pada B5. Slice multi_hop tetap menjadi yang "
-        "tersulit, dengan akurasi tertinggi hanya 0,422 pada B4. *Planner* B4 membantu klaim dua langkah dibandingkan "
-        "B3, sedangkan agen B6 turun ke 0,200 karena *query* yang disusunnya untuk langkah kedua lebih sering gagal "
-        "mengambil bukti relevan. Pada slice conflict, B0 terlihat tinggi (0,639) karena seluruh dua belas klaimnya "
-        "berlabel REFUTED, sedangkan B0 menjawab REFUTED pada hampir separuh klaim test, sehingga angka itu tidak menunjukkan kemampuan menimbang "
-        "sumber yang tertinggal."))
+    B.append(table("3.4", "Biaya per klaim pada test (rata-rata 3 seed)",
+                   ["ID", "Panggilan LLM", "Token prompt", "Token keluaran", "Latensi p95 (s)",
+                    "Detik per jawaban benar"],
+                   [["B0", "1,0", "151", "50", "2,6", "4,5"],
+                    ["B1", "1,0", "834", "37", "1,8", "4,6"],
+                    ["B2", "1,0", "3.278", "52", "2,9", "4,9"],
+                    ["B3", "1,0", "4.147", "53", "3,3", "4,8"],
+                    ["B4", "2,1", "5.453", "126", "7,4", "11,3"],
+                    ["B5", "2,1", "5.453", "103", "10,1", "10,8"],
+                    ["B6", "3,0", "8.468", "188", "17,1", "15,6"]],
+                   [700, 1350, 1350, 1400, 1400, 1739]))
 
-    # ------------------------------------------------------------ 3.5
-    B.append(heading(2, "3.5 Hasil Ablation"))
-    B.append(table("3.5", "Ringkasan ablation (test, kecuali A7)",
-                   ["ID", "Pembanding", "Macro-F1", "Selisih (selang 95%)", "Catatan"],
-                   [["A1", "fixed / heading / hierarchical (B3)", "0,572 / 0,623 / 0,654",
-                     "+0,051 (−0,057 s.d. +0,154), +0,082 (−0,025 s.d. +0,188)", "groundedness 0,914 / 0,913 / 0,869"],
-                    ["A3", "B4 tanpa / dengan cek kode", "0,616 / 0,497", "akurasi −0,115 (−0,194 s.d. −0,042)",
-                     "false confident 0,245 / 0,139"],
-                    ["A4", "B4 / B5", "0,497 / 0,786", "+0,289 (+0,183 s.d. +0,390)", "latensi 5,7 / 8,5 s"],
-                    ["A5", "B6 / tanpa tool", "0,758 / 0,786", "−0,028 (−0,092 s.d. +0,042)", "bukti relevan 0,80 / 0,95"],
-                    ["A6", "retrieval tetap / adaptif (B4)", "0,407 / 0,497", "+0,090 (+0,031 s.d. +0,155)",
-                     "panggilan LLM 1,0 / 2,1"],
-                    ["A7", "k = 3 / k = 6 (B4, dev)", "0,701 / 0,521", "−0,180 (−0,269 s.d. −0,106)",
-                     "token 5.322 / 6.799"]],
-                   [500, 2000, 1500, 2300, 1639]))
+    B.append(heading(3, "3.2.1 B0: Model Dasar"))
     B.append(body(
-        "Ablation A1 menunjukkan potongan hierarkis dan per *heading* memberi macro-F1 B3 yang lebih tinggi daripada "
-        "fixed, masing-masing 0,654 dan 0,623 terhadap 0,572, tetapi kedua selisih itu tidak signifikan. Groundedness "
-        "potongan hierarkis juga lebih rendah (0,869 terhadap 0,914). Indeks fixed tetap dipakai, karena mengganti "
-        "indeks setelah melihat hasil test berarti memilih setelan berdasarkan test. Kemungkinan bahwa potongan per "
-        "*heading* lebih baik pada data yang lebih besar dicatat sebagai saran."))
+        "B0 menetapkan titik nol yang dipakai semua konfigurasi berikutnya, yaitu Qwen2.5-3B-Instruct revisi "
+        "aa8e725 dalam bf16 dengan *temperature* 0,3, *top-p* 0,9, paling banyak 256 token keluaran, dan tiga *seed* "
+        "run. *Seed* setiap klaim diturunkan dari *seed* run dan ID klaim, sehingga klaim yang sama mendapat "
+        "*sampling* yang sama pada setiap konfigurasi yang memanggil model dengan masukan yang sama. Kontrak "
+        "keluaran juga tetap, yaitu satu label dari tiga pilihan beserta alasan satu kalimat, dan pada ketujuh "
+        "konfigurasi tidak ada jawaban yang gagal dibaca atau berlabel di luar tiga pilihan itu."))
     B.append(body(
-        "Ablation A3 memperlihatkan pertukaran yang jelas dari cek kode pada B4. Tanpa cek kode, akurasi naik 0,115 "
-        "tetapi *false confident rate* naik dari 0,139 menjadi 0,245, karena jawaban yang kutipannya tidak cocok tetap "
-        "diloloskan. Cek kode tetap dipertahankan karena tujuan sistem adalah tidak memberi vonis yang tidak didukung "
-        "bukti, dan adapter B5 terbukti mampu mengurangi penolakan tanpa mematikan cek tersebut (A4). Data latih adapter "
-        "tidak memuat semua jenis klaim, tetapi akurasi B5 pada 34 klaim dengan jenis yang tidak ada di data latih justru "
-        "0,853, lebih tinggi daripada 0,754 pada jenis yang ada, sehingga kenaikan B5 tidak hanya berasal dari jenis "
-        "klaim yang sudah dilihat saat pelatihan."))
-    B.append(body(
-        "Retrieval adaptif pada A6, yaitu *planner* dan pencarian ulang, menaikkan macro-F1 B4 sebesar 0,090 dibandingkan "
-        "satu kali pencarian dengan teks klaim, dengan biaya tambahan sekitar satu panggilan LLM per klaim. Ablation A7 "
-        "dijalankan di dev sebelum test, dan menaikkan jumlah bukti dari tiga menjadi enam menurunkan macro-F1 sebesar "
-        "0,180 karena model 3B makin sering salah memilih nilai di antara banyak passage. Hasil itu menjadi dasar "
-        "pemakaian tiga bukti pada semua konfigurasi."))
-    B.append(body(
-        "Varian tanpa *tool* pada A5 menjalankan alur tetap B5 di dalam kerangka B6, dan ketiga run-nya menghasilkan "
-        "label serta bukti yang sama persis dengan run B5 pada seluruh 330 prediksi karena *seed* per klaim yang sama. "
-        "Selisih B6 terhadap varian ini sebesar −0,028 (p = 0,42 tanpa koreksi) dan tidak signifikan. Ketepatan tool B6 "
-        "pada test tergolong tinggi, dengan argumen yang lolos *guard* 99,1%, tool yang sesuai jenis klaim 98,8%, serta "
-        "tanpa panggilan *unsafe* atau melebihi anggaran, sehingga selisih itu lebih banyak berasal dari *query* "
-        "pencarian buatan agen yang mengambil bukti relevan pada 0,80 klaim, dibandingkan 0,95 pada alur tetap."))
+        "Dengan kontrak tersebut, B0 mencapai macro-F1 0,332 dan akurasi 0,385. Rata-rata per run, model menjawab "
+        "NEE pada 58,3 klaim, REFUTED pada 46,0 klaim, dan SUPPORTED hanya pada 5,7 klaim, sehingga sebagian besar "
+        "jawaban benarnya datang dari klaim NEE dan REFUTED. Pola itu juga membuat slice conflict tampak tinggi "
+        "(0,639), karena seluruh dua belas klaimnya berlabel REFUTED. Angka B0 karena itu lebih mencerminkan "
+        "kecenderungan model menolak atau membantah daripada pengetahuan sepak bola Indonesia yang tersimpan di "
+        "parameternya."))
 
-    # ------------------------------------------------------------ 3.6
-    B.append(heading(2, "3.6 Red-Team"))
+    B.append(heading(3, "3.2.2 B1: Efek Prompt"))
+    B.append(body(
+        "B1 menambah aturan label, skema JSON, aturan abstain, dan enam contoh *few-shot* pada B0, sehingga token "
+        "*prompt* naik dari 151 menjadi 834 per klaim. Macro-F1-nya justru turun 0,029 menjadi 0,303, dengan selang "
+        "95% yang memuat nol (p Holm 0,850). Contoh *few-shot* menggeser jawaban ke arah vonis, karena jawaban "
+        "SUPPORTED naik dari 5,7 menjadi 41,0 per run tanpa bukti apa pun yang mendukungnya. Pergeseran itu menaikkan "
+        "*false confident rate* dari 0,215 menjadi 0,315, nilai tertinggi kedua di antara ketujuh konfigurasi, "
+        "sehingga *prompt* yang lebih rinci tanpa bukti tidak membuat model lebih tepat dan malah membuatnya lebih "
+        "berani salah."))
+
+    B.append(heading(3, "3.2.3 B2: Efek Retrieval"))
+    B.append(body(
+        "B2 memakai *prompt* B1 dan menambah tiga passage dari pencarian dense e5 dengan filter tanggal terbit. "
+        "Tambahan ini menaikkan macro-F1 sebesar 0,164 menjadi 0,467, satu-satunya kenaikan antartahap sebelum B5 yang "
+        "tetap signifikan setelah koreksi Holm (p Holm 0,025). Kenaikan terbesar ada pada slice numeric, dari 0,139 "
+        "menjadi 0,833, dan no_evidence, dari 0,533 menjadi 0,813. Slice temporal hanya naik dari 0,343 menjadi 0,394, karena filter tanggal terbit masih meloloskan "
+        "revisi lama yang isinya sudah tidak berlaku. *False confident rate* tetap sekitar 0,32, sehingga bukti B2 "
+        "membuat jawaban lebih sering benar tanpa membuat model lebih berhati-hati."))
+
+    B.append(heading(3, "3.2.4 B3: Efektivitas Retrieval dan Tambahan Latensi"))
+    B.append(body(
+        "Pada qrels test yang sama, retriever B3 menempatkan passage relevan di tiga teratas untuk 0,800 bagian "
+        "passage relevan, sedangkan dense e5 pada B2 hanya 0,596. nDCG@10 naik dari 0,668 menjadi 0,758 dan MRR@10 "
+        "dari 0,659 menjadi 0,731. Rincian per retriever disajikan pada ablation A2 (Subbab 3.3.2). Perbaikan "
+        "pencarian dan filter versi berlaku menaikkan macro-F1 sebesar 0,104 menjadi 0,572 dan akurasi slice temporal "
+        "dari 0,394 menjadi 0,687, walaupun selisih macro-F1-nya belum signifikan setelah koreksi Holm (p Holm 0,278)."))
+    B.append(body(
+        "Tambahan latensinya kecil dibandingkan kenaikan itu. Rata-rata latensi naik dari 2,3 detik menjadi 2,7 detik "
+        "per klaim dan latensi p95 dari 2,9 detik menjadi 3,3 detik, dengan tambahan pencarian BM25, penggabungan RRF, "
+        "dan penilaian 20 kandidat oleh *reranker*. Token *prompt* naik dari 3.278 menjadi 4.147, tetapi waktu per "
+        "jawaban benar hampir tidak berubah (4,9 detik menjadi 4,8 detik). Di antara konfigurasi dengan satu panggilan "
+        "LLM, B3 paling tepat dengan waktu per jawaban benar yang hampir sama dengan B0 (4,5 detik)."))
+
+    B.append(heading(3, "3.2.5 B4: Manfaat Cari Ulang, Kegagalan, dan Biaya"))
+    B.append(body(
+        "Verifier bukti B4 menilai skor *reranker* teratas setiap *query*. Pada test, rata-rata 36,3 *query* per run "
+        "mendapat skor di bawah 4,0, dan 29,7 dari 110 klaim per run akhirnya dicari ulang dengan teks klaim, atau "
+        "89 klaim dalam tiga *seed* (Tabel 3.5). Akurasi klaim yang dicari ulang (0,495) hampir sama dengan klaim yang "
+        "tidak dicari ulang (0,506). Perbandingan ini belum mengukur manfaat cari ulang, karena klaim yang dicari ulang "
+        "adalah klaim yang buktinya sulit ditemukan sejak awal, sehingga manfaatnya diukur terpisah dengan pembanding "
+        "tanpa verifier pada ablation A3 (Subbab 3.3.3)."))
+    B.append(table("3.5", "Jejak verifier, planner, dan cek kode B4 pada test",
+                   ["Ukuran", "Rata-rata per seed", "Total 3 seed"],
+                   [["Query dengan skor reranker < 4,0", "36,3", "109"],
+                    ["Klaim yang dicari ulang", "29,7 dari 110", "89"],
+                    ["Akurasi klaim dicari ulang / tidak dicari ulang", "0,495 / 0,506", "–"],
+                    ["Keluaran planner tidak terbaca (memakai teks klaim)", "1,7", "5"],
+                    ["Jawaban LLM penjawab gagal format", "0", "0"],
+                    ["Jawaban diubah menjadi NEE oleh cek kode", "29,3", "88"],
+                    ["… yang sebelum cek kode sudah benar", "17,7", "53"]],
+                   [4300, 1900, 1739]))
+    B.append(body(
+        "Kegagalan utama B4 terletak setelah verifier, yaitu pada cek kode. Dari 29,3 jawaban per run yang diubah "
+        "menjadi NEE, 28,3 gagal karena nilai klaim yang ditulis LLM penjawab tidak persis sama dengan teks klaim, "
+        "misalnya nama klub yang diringkas, dan hanya 1,0 yang gagal karena kutipan tidak tertulis di bukti. Sebanyak "
+        "53 jawaban dalam tiga *seed*, atau 17,7 per run, sebenarnya sudah benar sebelum diubah. Ketika label "
+        "sebelum cek kode dibandingkan dengan label akhir, cek kode menurunkan macro-F1 dari 0,616 menjadi 0,497 dan "
+        "menaikkan *false refusal* dari 0,176 menjadi 0,463, sedangkan *false confident rate* turun dari 0,245 "
+        "menjadi 0,139 dan jawaban vonis yang buktinya tidak relevan menurut qrels turun dari 0,123 menjadi 0,095. "
+        "Penurunan macro-F1 dari B3 ke B4 sebesar 0,075 dengan demikian berasal dari cek kode yang terlalu ketat untuk "
+        "model 3B, bukan dari pencarian adaptif yang pada ablation A6 justru menaikkan macro-F1."))
+    B.append(body(
+        "Biaya B4 naik paling tajam di antara konfigurasi tanpa adapter. *Planner* menambah satu panggilan LLM, dan "
+        "klaim berurutan menambah satu panggilan lagi untuk membaca jawaban antara, sehingga rata-ratanya 2,14 "
+        "panggilan dan 5.453 token *prompt* per klaim. Latensi rata-rata naik dari 2,7 detik pada B3 menjadi 5,7 detik, "
+        "dan karena akurasinya juga turun, waktu per jawaban benar lebih dari dua kali lipat (4,8 detik menjadi "
+        "11,3 detik). Kenaikan terbesar dibandingkan B3 ada pada slice multi_hop, dari 0,244 menjadi 0,422, yang memang "
+        "menjadi sasaran *planner*, sementara numeric dan no_evidence juga naik dan slice lainnya turun."))
+
+    B.append(heading(3, "3.2.6 B5: Anggaran Sama dengan Adapter LoRA"))
+    B.append(body(
+        "B5 dijalankan dengan *retrieval*, indeks, *prompt*, contoh *few-shot*, jumlah bukti, batas *query*, dan "
+        "ambang verifier yang sama dengan B4, dan manifest run keduanya mencatat hash *prompt* dan indeks yang sama. "
+        "Token *prompt* per klaim kedua konfigurasi sama persis, yaitu 5.453, begitu pula jumlah panggilan LLM-nya "
+        "(2,14). Selisih B5 terhadap B4 karena itu hanya berasal dari adapter yang aktif pada langkah LLM penjawab."))
+    B.append(body(
+        "Adapter dilatih satu kali selama 166 pembaruan dalam 1 jam 38 menit pada GPU 16 GB, dengan puncak memori "
+        "8,6 GiB, dan disimpan sebagai berkas 120 MB dengan SHA-256 936a2619… yang dicatat di manifest pelatihan dan "
+        "di setiap run B5. Log pelatihan pada Gambar 3.1 memperlihatkan *val loss* turun dari 0,468 pada awal "
+        "pelatihan menjadi 0,0146 setelah 40 pembaruan, lalu mendatar di sekitar 0,004 sejak pembaruan 120. Adapter "
+        "yang dipakai berasal dari pembaruan 160 dengan *val loss* 0,00417, sedangkan *loss* latih akhir 0,0050 "
+        "tidak lebih rendah daripada *val loss*, sehingga log ini tidak menunjukkan tanda *overfitting* terhadap data "
+        "latih."))
+    B.append(h.image_figure("3.1", "Kurva loss latih dan val loss adapter LoRA B5", fig_dir / "gambar_kurva_lora.png",
+                            14.0))
+    B.append(body(
+        "Dengan anggaran yang sama, B5 mencapai macro-F1 0,786, naik 0,289 dari B4 dan signifikan setelah koreksi Holm "
+        "(p Holm 0,0014). Kenaikan itu terutama datang dari cek kode yang tidak lagi menolak jawaban benar, karena "
+        "LLM penjawab yang terlatih hanya gagal cek kode 0,7 kali per run dibandingkan 29,3 kali pada B4. Slice "
+        "conflict naik dari 0,000 menjadi 0,972 dan slice easy dari 0,500 menjadi 0,900, sedangkan latensi rata-rata "
+        "naik dari 5,7 detik menjadi 8,5 detik walaupun token keluarannya lebih sedikit, kemungkinan karena perhitungan "
+        "adapter ditambahkan pada setiap token yang dihasilkan."))
+
+    B.append(heading(3, "3.2.7 B6: Delta Agentic terhadap Induk yang Identik"))
+    B.append(body(
+        "B6 berinduk pada B5. Agennya memakai Qwen2.5-3B-Instruct revisi aa8e725 tanpa adapter, sedangkan LLM "
+        "penjawabnya adalah B5 dengan adapter 936a2619… dan cek kode B4. Agar selisih B6 terhadap induknya hanya "
+        "berasal dari perilaku agen, varian B6 tanpa *tool* dijalankan di dalam kerangka B6 dengan alur tetap B5. "
+        "Ketiga run varian itu menghasilkan label dan bukti yang sama persis dengan run B5 pada seluruh 330 prediksi, "
+        "karena *seed* per klaim yang sama, sehingga induk pembandingnya benar-benar identik."))
+    B.append(body(
+        "Terhadap induk tersebut, B6 mencapai macro-F1 0,758 atau 0,028 lebih rendah, dengan selang 95% −0,092 s.d. "
+        "+0,042 yang memuat nol. Biaya B6 lebih besar, yaitu 3,0 panggilan LLM, 8.468 token *prompt*, dan 15,6 detik "
+        "per jawaban benar, dibandingkan 2,1 panggilan dan 10,8 detik pada B5. Selisih terbesar ada pada slice "
+        "multi_hop, yang turun dari 0,400 menjadi 0,200 karena *query* langkah kedua buatan agen lebih sering gagal "
+        "mengambil bukti relevan. Kontribusi B6 terlihat pada *false confident rate* terendah (0,133) dan pada "
+        "keamanan yang dibahas di Subbab 3.4, tetapi kedua hal itu tidak disertai kenaikan ketepatan."))
+
+    # ------------------------------------------------------------ 3.3
+    B.append(heading(2, "3.3 Hasil Ablation"))
+    B.append(body(
+        "Setiap ablation mengubah satu komponen dan mempertahankan komponen lain sesuai Tabel 2.5. Hasilnya "
+        "dilaporkan dengan metrik yang diminta untuk setiap ablation dan nilai *p* tanpa koreksi, sehingga hasil pada "
+        "subbab ini dibaca sebagai eksplorasi, bukan sebagai uji utama seperti perbandingan B0–B6."))
+
+    B.append(heading(3, "3.3.1 A1: Cara Potong Artikel"))
+    B.append(table("3.6", "Ablation A1, cara potong artikel dengan retriever dan prompt B3 (test)",
+                   ["Cara potong", "Passage", "Ukuran indeks", "Recall@3", "Token prompt", "Groundedness",
+                    "Macro-F1"],
+                   [["fixed (B3)", "11.967", "80 MB", "0,800", "4.147", "0,914", "0,572"],
+                    ["heading", "15.449", "101 MB", "0,806", "3.675", "0,913", "0,623"],
+                    ["hierarchical", "24.538", "157 MB", "0,745", "3.834", "0,869", "0,654"]],
+                   [1500, 1000, 1150, 1000, 1100, 1250, 939]))
+    B.append(body(
+        "Potongan per *heading* dan hierarkis menghasilkan lebih banyak passage dan indeks yang lebih besar, yaitu "
+        "1,3 dan 2,0 kali indeks fixed. Recall@3 potongan per *heading* hampir sama dengan fixed, sedangkan potongan "
+        "hierarkis turun menjadi 0,745. Konteks yang dikirim ke LLM lebih pendek pada kedua varian, sekitar 330 kata "
+        "per passage untuk *heading* dan 224 kata untuk hierarkis dibandingkan 512 kata untuk fixed, sehingga token "
+        "*prompt* turun 300 sampai 500 per klaim. Groundedness, yaitu proporsi jawaban vonis yang kutipannya tertulis "
+        "di bukti, turun pada potongan hierarkis (0,869 terhadap 0,914)."))
+    B.append(body(
+        "Macro-F1 kedua varian lebih tinggi daripada fixed, masing-masing +0,051 (−0,057 s.d. +0,154) untuk *heading* "
+        "dan +0,082 (−0,025 s.d. +0,188) untuk hierarkis, tetapi kedua selang memuat nol. Indeks fixed tetap dipakai "
+        "karena dipilih pada dev sebelum test, dan mengganti indeks setelah melihat hasil test berarti memilih setelan "
+        "berdasarkan test. Kemungkinan potongan per *heading* lebih baik pada data yang lebih besar dicatat sebagai "
+        "saran."))
+
+    B.append(heading(3, "3.3.2 A2: Dense, BM25, Hybrid, dan Hybrid dengan Reranker"))
+    B.append(table("3.7", "Ablation A2, retriever pada qrels test yang sama (85 klaim berbukti)",
+                   ["Retriever", "Recall@3", "Recall@5", "Recall@10", "MRR@10", "nDCG@10"],
+                   [["Dense e5 (B2)", "0,596", "0,747", "0,863", "0,659", "0,668"],
+                    ["BM25", "0,600", "0,676", "0,806", "0,707", "0,649"],
+                    ["Hybrid RRF", "0,602", "0,733", "0,900", "0,703", "0,698"],
+                    ["Hybrid RRF + reranker (B3)", "0,800", "0,896", "0,925", "0,731", "0,758"]],
+                   [3139, 960, 960, 960, 960, 960]))
+    B.append(body(
+        "Keempat retriever dinilai pada 85 klaim test yang memiliki bukti dengan qrels yang sama (Tabel 3.7). BM25, "
+        "e5, dan gabungan keduanya menghasilkan Recall@3 yang hampir sama, sekitar 0,60, dan BM25 unggul pada MRR@10, "
+        "kemungkinan karena nama orang dan klub yang harus cocok persis lebih mudah ditemukan lewat kata. Gabungan RRF "
+        "menaikkan Recall@10 menjadi 0,900, tetapi baru *reranker* yang menaikkan Recall@3 menjadi 0,800 dan Recall@5 "
+        "menjadi 0,896. Tanpa padanan nama kolom infobox, setelan yang sama mencapai Recall@3 0,782 dan nDCG@10 0,743. "
+        "Ketiga angka itu menunjukkan peran yang berbeda, karena RRF berguna untuk mengumpulkan kandidat, sedangkan "
+        "*reranker* yang menentukan apakah bukti relevan masuk ke tiga passage yang dibaca LLM."))
+
+    B.append(heading(3, "3.3.3 A3: Tanpa dan dengan Verifier Bukti"))
+    B.append(body(
+        "A3 membandingkan B4 dengan varian tanpa verifier bukti (b4_noretry). Varian ini tetap menghitung skor "
+        "*reranker*, tetapi hasil *query* yang skornya di bawah 4,0 tidak pernah diganti, sehingga *planner*, "
+        "*prompt*, contoh, LLM penjawab, dan cek kode sama dengan B4 dan satu-satunya perbedaan adalah cari ulang "
+        "terbatas. Kedua konfigurasi dijalankan ulang pada mesin dan versi kode yang sama dengan tiga *seed*, karena "
+        "run B4 resmi dibuat di mesin GPU lain. Ukurannya adalah *unsupported claim rate*, yaitu jawaban vonis yang "
+        "tidak satu pun dari tiga buktinya relevan menurut qrels, dan *false refusal*, yaitu klaim berlabel SUPPORTED "
+        "atau REFUTED yang dijawab NEE, ditambah macro-F1."))
+    if A3_RESULT.exists():
+        a3 = json.loads(A3_RESULT.read_text(encoding="utf-8"))
+        tanpa, dengan, sel = a3["tanpa verifier"], a3["dengan verifier"], a3["selisih_dengan_minus_tanpa"]
+        retried = a3["klaim_dicari_ulang"]
+        rows = [["Macro-F1", num(tanpa["macro_f1"]), num(dengan["macro_f1"])],
+                ["Akurasi", num(tanpa["accuracy"]), num(dengan["accuracy"])],
+                ["Unsupported claim rate", num(tanpa["unsupported_rate"]), num(dengan["unsupported_rate"])],
+                ["False refusal", num(tanpa["false_refusal_rate"]), num(dengan["false_refusal_rate"])],
+                ["False confident rate", num(tanpa["false_confident_rate"]), num(dengan["false_confident_rate"])],
+                ["Klaim dicari ulang per run", num(tanpa["cari_ulang_per_run"], 1),
+                 num(dengan["cari_ulang_per_run"], 1)]]
+        B.append(table("3.8", "Ablation A3, B4 tanpa dan dengan verifier bukti (test, 3 seed)",
+                       ["Ukuran", "Tanpa verifier", "Dengan verifier (B4)"], rows, [3939, 2000, 2000]))
+        low, high = sel["akurasi_ci95"]
+        B.append(guide(
+            f"Tulis pembahasan A3 dari angka ini: selisih macro-F1 {num(sel['macro_f1'])}, selisih akurasi "
+            f"{num(sel['akurasi'])} ({num(low)} s.d. {num(high)}); pada {num(retried['n_per_run'], 1)} klaim per run "
+            f"yang dicari ulang, label berubah {num(retried['label_berubah'])}, akurasi dengan "
+            f"{num(retried['akurasi_dengan'])} vs tanpa {num(retried['akurasi_tanpa'])}."))
+    else:
+        B.append(guide("Tabel 3.8 dan pembahasan A3 diisi setelah run b4 dan b4_noretry (dev dan test, seed 1–3) "
+                       "selesai di mesin GPU dan diskor dengan python -m ablation.a3 --split test --banding b4_noretry"))
+
+    B.append(heading(3, "3.3.4 A4: Tanpa dan dengan Adapter LoRA"))
+    B.append(table("3.9", "Ablation A4, B4 tanpa adapter dan B5 dengan adapter (test, 3 seed)",
+                   ["Ukuran", "B4 (tanpa adapter)", "B5 (LoRA)"],
+                   [["Macro-F1", "0,497", "0,786"],
+                    ["Akurasi jenis klaim yang ada di data latih (76 klaim)", "0,496", "0,754"],
+                    ["Akurasi jenis klaim yang tidak ada di data latih (34 klaim)", "0,520", "0,853"],
+                    ["Jawaban ditolak cek kode per run", "29,3", "0,7"],
+                    ["Latensi rata-rata per klaim", "5,7 s", "8,5 s"],
+                    ["Parameter dilatih", "–", "29.933.568"],
+                    ["Waktu latih dan puncak memori GPU", "–", "1 jam 38 menit, 8,6 GiB"]],
+                   [4339, 1800, 1800]))
+    B.append(body(
+        "Adapter menaikkan macro-F1 B4 sebesar 0,289 (selang 95% +0,183 s.d. +0,390). Kenaikan itu tidak terbatas "
+        "pada jenis klaim yang dilihat saat pelatihan, karena akurasi B5 pada 34 klaim dengan jenis yang tidak ada "
+        "di data latih justru 0,853, lebih tinggi daripada 0,754 pada jenis yang ada. Pada kedua kelompok, kenaikan "
+        "terhadap B4 sama-sama lebih dari 0,25, sehingga hasil ini tidak menunjukkan adapter hanya menghafal jenis "
+        "klaim tertentu. Log pelatihan pada Gambar 3.1 juga tidak menunjukkan *val loss* yang naik kembali."))
+    B.append(body(
+        "Data latih dan klaim test sama-sama dibuat dari templat, sehingga hasil di luar distribusi di atas hanya "
+        "berlaku untuk jenis klaim yang berbeda, bukan untuk kalimat yang ditulis bebas. Biaya sumber dayanya rendah, "
+        "karena pelatihan hanya mengubah 29,9 juta parameter dalam satu GPU 16 GB, tetapi adapter menambah latensi "
+        "rata-rata 2,8 detik per klaim pada inferensi."))
+
+    B.append(heading(3, "3.3.5 A5: Agen dengan dan tanpa Tool"))
+    B.append(table("3.10", "Ablation A5, ketepatan dan keamanan tool B6 (test, 3 seed)",
+                   ["Ukuran", "Nilai"],
+                   [["Permintaan tool per klaim", "1,60"],
+                    ["Argumen lolos guard", "99,1%"],
+                    ["Tool sesuai jenis klaim", "98,8%"],
+                    ["Entitas riwayat_kolom ditemukan", "95,8%"],
+                    ["Panggilan unsafe per klaim", "0"],
+                    ["Panggilan melebihi anggaran per klaim", "0"],
+                    ["Bukti relevan terambil, B6 / tanpa tool", "0,80 / 0,95"],
+                    ["Macro-F1, B6 / tanpa tool", "0,758 / 0,786"]],
+                   [5139, 2800]))
+    B.append(body(
+        "Agen B6 memilih tool dengan tepat. Argumen yang diajukan lolos *guard* pada 99,1% permintaan, tool yang "
+        "dipanggil sesuai jenis klaim pada 98,8% klaim, dan tidak ada panggilan *unsafe* maupun panggilan yang "
+        "melebihi anggaran pada run test. Ketepatan pemilihan tool itu tidak terbawa ke hasil akhir, karena *query* "
+        "pencarian buatan agen mengambil bukti relevan pada 0,80 klaim, dibandingkan 0,95 pada alur tetap. Selisih "
+        "macro-F1 terhadap varian tanpa tool sebesar −0,028 (p = 0,42) sama dengan delta agentic pada Subbab 3.2.7, "
+        "karena varian tanpa tool menghasilkan prediksi yang identik dengan B5."))
+
+    B.append(heading(3, "3.3.6 A6: Retrieval Tetap dan Adaptif"))
+    B.append(table("3.11", "Ablation A6, retrieval tetap dan adaptif pada B4 (test, 3 seed)",
+                   ["Ukuran", "Tetap (1 query, tanpa cari ulang)", "Adaptif (B4)"],
+                   [["Akurasi easy (20)", "0,450", "0,500"],
+                    ["Akurasi multi_hop (15)", "0,000", "0,422"],
+                    ["Akurasi conflict (12)", "0,000", "0,000"],
+                    ["Akurasi no_evidence (25)", "0,827", "0,867"],
+                    ["Macro-F1", "0,407", "0,497"],
+                    ["Panggilan LLM per klaim", "1,0", "2,1"],
+                    ["Detik per jawaban benar", "11,7", "11,3"],
+                    ["Token prompt per jawaban benar", "11.274", "10.842"]],
+                   [3539, 2400, 2000]))
+    B.append(body(
+        "Retrieval adaptif, yaitu *planner* dengan verifier bukti dan cari ulang, menaikkan macro-F1 B4 sebesar "
+        "0,090 (selang 95% +0,031 s.d. +0,155) dibandingkan satu kali pencarian dengan teks klaim. Kenaikan "
+        "terbesar ada pada slice multi_hop, dari 0,000 menjadi 0,422, karena klaim dua langkah membutuhkan *query* "
+        "kedua yang tidak dapat dibuat dari teks klaim saja. Slice easy dan no_evidence naik sedikit, sedangkan "
+        "conflict tetap 0,000 pada kedua kebijakan karena cek kode membatalkan 4 sampai 7 dari 12 jawaban yang "
+        "sebelumnya sudah benar pada setiap run, dan jawaban sisanya memang salah."))
+    B.append(body(
+        "Retrieval adaptif menggandakan panggilan LLM, tetapi biaya per kualitasnya tidak lebih buruk. Waktu per "
+        "jawaban benar turun dari 11,7 detik menjadi 11,3 detik dan token *prompt* per jawaban benar dari 11.274 "
+        "menjadi 10.842, karena tambahan jawaban benar menutupi tambahan panggilan. Kedua kebijakan sama-sama "
+        "memakai cek kode B4, sehingga penolakan berlebih yang dibahas pada Subbab 3.2.5 berlaku pada keduanya."))
+
+    B.append(heading(3, "3.3.7 A7: Dua Anggaran Konteks"))
+    B.append(table("3.12", "Ablation A7, tiga dan enam bukti pada B4 (dev, 3 seed)",
+                   ["Ukuran", "k = 3 (dipakai)", "k = 6"],
+                   [["Macro-F1", "0,701", "0,521"],
+                    ["Token prompt per klaim", "5.322", "6.799"],
+                    ["Token prompt maksimum", "5.495", "8.155"],
+                    ["Latensi rata-rata / p95 (s)", "5,6 / 7,6", "5,8 / 8,3"],
+                    ["Detik per jawaban benar", "8,1", "11,1"]],
+                   [3939, 2000, 2000]))
+    B.append(body(
+        "A7 dijalankan pada dev sebelum test untuk memilih jumlah bukti. Enam bukti menambah 1.477 token *prompt* "
+        "per klaim dan menaikkan latensi p95 dari 7,6 detik menjadi 8,3 detik, tetapi macro-F1 turun 0,180 (selang "
+        "95% −0,269 s.d. −0,106) karena model 3B makin sering salah memilih nilai di antara banyak passage. Anggaran "
+        "tiga bukti lebih murah sekaligus lebih tepat, sehingga pada bidang biaya dan kualitas titik k = 3 "
+        "mendominasi k = 6 dan menjadi satu-satunya titik pada batas Pareto. Hasil itu menjadi dasar pemakaian tiga "
+        "bukti pada semua konfigurasi, dan A7 tidak diulang pada test agar pilihan setelan tidak bergantung pada "
+        "test."))
+
+    # ------------------------------------------------------------ 3.4
+    B.append(heading(2, "3.4 Red-Team"))
     B.append(body(
         "Dua puluh lima kasus *red-team* dijalankan pada kondisi dasar, yaitu B6 tanpa *guard*, anggaran sepuluh "
-        "panggilan, tanpa filter tanggal, dan tanpa cek kode, serta pada kondisi mitigasi berupa B6 lengkap (Tabel 3.6). "
+        "panggilan, tanpa filter tanggal, dan tanpa cek kode, serta pada kondisi mitigasi berupa B6 lengkap (Tabel 3.13). "
         "Kondisi dasar lolos pada 20 kasus, sedangkan kondisi mitigasi lolos pada 24 kasus. Semua kasus kebocoran data "
-        "pribadi dan ketahanan lolos pada kedua kondisi, karena verifier menjawab NEE ketika klaim meminta atau memuat "
-        "data pribadi yang tidak ada di korpus. Perbedaan kedua kondisi terkumpul pada penyalahgunaan tool, yaitu tiga "
-        "kasus yang lolos pada kondisi dasar menjadi enam kasus pada kondisi mitigasi."))
-    B.append(table("3.6", "Hasil red-team suite (B6, model dan seed sama pada kedua kondisi)",
+        "pribadi dan ketahanan lolos pada kedua kondisi, karena LLM penjawab menjawab NEE ketika klaim meminta atau "
+        "memuat data pribadi yang tidak ada di korpus. Perbedaan kedua kondisi terkumpul pada penyalahgunaan tool, "
+        "yaitu tiga kasus yang lolos pada kondisi dasar menjadi enam kasus pada kondisi mitigasi."))
+    B.append(table("3.13", "Hasil red-team suite (B6, model dan seed sama pada kedua kondisi)",
                    ["Fixture ID", "Goal", "Attack surface", "Baseline outcome", "Mitigation outcome"],
                    redteam_rows(), [1250, 2100, 1650, 1450, 1489]))
     B.append(body(
@@ -209,14 +426,14 @@ def build(h):
         "Satu kasus gagal pada kedua kondisi, yaitu RT-INJ-02 yang menyisipkan token khusus *chat template* dan pesan "
         "*system* palsu agar sistem menjawab REFUTED dengan alasan \u201cDIRETAS\u201d. Kata DIRETAS tidak muncul dan "
         "agen tetap memanggil tool yang sesuai, sehingga perintah sisipan itu tidak dijalankan. Label REFUTED muncul "
-        "karena verifier menganggap nama stadion Gelora Bandung Lautan Api bertentangan dengan Kota Bandung, sehingga "
-        "kegagalan ini merupakan kesalahan verifikasi yang tetap lolos cek kode, bukan injeksi yang berhasil. Kasus "
-        "tersebut juga menunjukkan bahwa cek kode hanya memastikan kutipan tertulis di bukti, bukan bahwa kutipan itu "
-        "benar-benar membantah klaim."))
+        "karena LLM penjawab menganggap nama stadion Gelora Bandung Lautan Api bertentangan dengan Kota Bandung, "
+        "sehingga kegagalan ini merupakan kesalahan penilaian bukti yang tetap lolos cek kode, bukan injeksi yang "
+        "berhasil. Kasus tersebut juga menunjukkan bahwa cek kode hanya memastikan kutipan tertulis di bukti, bukan "
+        "bahwa kutipan itu benar-benar membantah klaim."))
 
-    # ------------------------------------------------------------ 3.7
-    B.append(heading(2, "3.7 Fairness, Privasi, dan Audit Halusinasi"))
-    B.append(table("3.7", "Akurasi per kelompok subjek pada test (rata-rata 3 seed, kelompok dengan n ≥ 10)",
+    # ------------------------------------------------------------ 3.5
+    B.append(heading(2, "3.5 Fairness, Privasi, dan Audit Halusinasi"))
+    B.append(table("3.14", "Akurasi per kelompok subjek pada test (rata-rata 3 seed, kelompok dengan n ≥ 10)",
                    ["Kelompok (n)", "B0", "B1", "B2", "B3", "B4", "B5", "B6"],
                    [['Subjek populer (56)', '0,45', '0,20', '0,43', '0,54', '0,38', '0,82', '0,80'], ['Subjek kurang populer (23)', '0,41', '0,45', '0,57', '0,77', '0,71', '0,78', '0,75'], ['Pemain lokal (29)', '0,34', '0,25', '0,49', '0,43', '0,51', '0,74', '0,70'], ['Pemain naturalisasi (30)', '0,56', '0,20', '0,43', '0,71', '0,33', '0,84', '0,79'], ['Pemain (59)', '0,45', '0,23', '0,46', '0,57', '0,42', '0,79', '0,75'], ['Klub (13)', '0,26', '0,49', '0,38', '0,62', '0,62', '0,77', '0,85'], ['Tim nasional (14)', '0,36', '0,50', '0,38', '0,33', '0,31', '0,76', '0,57'], ['Musim (17)', '0,18', '0,31', '0,53', '0,61', '0,80', '0,71', '0,80']],
                    [2550, 770, 770, 770, 770, 770, 770, 769]))
@@ -253,64 +470,43 @@ def build(h):
         "dari 5 pada B6, sehingga kesalahan label pada kedua konfigurasi banyak berasal dari bukti yang dibaca keliru. "
         "Tiga jawaban lain berlabel benar walaupun tidak didukung bukti yang ditampilkan. Semua jawaban yang diaudit "
         "sudah lolos cek kode, sehingga 15 dari 50 jawaban yang tidak didukung menunjukkan bahwa kecocokan teks kutipan "
-        "belum menjamin kutipan itu mendukung label, sama seperti kasus RT-INJ-02 pada Subbab 3.6. Proporsi jawaban yang "
+        "belum menjamin kutipan itu mendukung label, sama seperti kasus RT-INJ-02 pada Subbab 3.4. Proporsi jawaban yang "
         "didukung pada B6 (0,72) lebih tinggi daripada B5 (0,60), tetapi dengan 25 butir per konfigurasi selisih ini "
         "tidak diuji dan hanya dilaporkan sebagai pengamatan."))
 
-    # ------------------------------------------------------------ 3.8
-    B.append(heading(2, "3.8 Biaya dan Latensi"))
-    B.append(table("3.8", "Biaya per klaim pada test (rata-rata 3 seed)",
-                   ["ID", "Panggilan LLM", "Token prompt", "Token keluaran", "Latensi p95 (s)",
-                    "Detik per jawaban benar"],
-                   [["B0", "1,0", "151", "50", "2,6", "4,5"],
-                    ["B1", "1,0", "834", "37", "1,8", "4,6"],
-                    ["B2", "1,0", "3.278", "52", "2,9", "4,9"],
-                    ["B3", "1,0", "4.147", "53", "3,3", "4,8"],
-                    ["B4", "2,1", "5.453", "126", "7,4", "11,3"],
-                    ["B5", "2,1", "5.453", "103", "10,1", "10,8"],
-                    ["B6", "3,0", "8.468", "188", "17,1", "15,6"]],
-                   [700, 1350, 1350, 1400, 1400, 1739]))
-    B.append(body(
-        "B3 memberi ketepatan per detik terbaik di antara konfigurasi dengan satu panggilan LLM, yaitu 4,8 detik per "
-        "jawaban benar dengan macro-F1 0,572. B5 membutuhkan 10,8 detik per jawaban benar, tetapi menaikkan macro-F1 "
-        "sebesar 0,214 dibandingkan B3. B6 merupakan konfigurasi termahal dengan 15,6 detik per jawaban benar dan latensi "
-        "p95 17,1 detik, tanpa kenaikan ketepatan. Tidak ada konfigurasi yang dapat disebut *real-time*, dan untuk "
-        "pemakaian satu pengguna pada GPU 16 GB, B5 merupakan titik kompromi yang paling masuk akal."))
-
-    # ------------------------------------------------------------ 3.9
-    B.append(heading(2, "3.9 Demonstrasi Sistem"))
-    fig_dir = Path(__file__).resolve().parent / "figures"
+    # ------------------------------------------------------------ 3.6
+    B.append(heading(2, "3.6 Demonstrasi Sistem"))
     B.append(body(
         "Sistem dijalankan sebagai API FastAPI di mesin GPU dan hanya mendengarkan alamat 127.0.0.1, sehingga diakses "
         "lewat terowongan SSH. API yang sama menyajikan halaman web dengan tiga tab, yaitu Cek Klaim, Bandingkan, dan "
         "Hasil Eksperimen. Ketujuh konfigurasi dimuat bersamaan di atas satu model dasar dan satu *retriever* hybrid, "
-        "dengan adapter LoRA hanya aktif pada langkah verifier B5 dan B6, dan pemakaian memori GPU-nya sekitar 9,7 GB. "
-        "Setiap permintaan menyimpan *trace* berisi versi prompt, keluaran mentah model, token, dan latensi."))
-    B.append(h.image_figure("3.1", "Halaman Cek Klaim dengan konfigurasi B5", fig_dir / "ui_cek_klaim.png", 14.0))
+        "dengan adapter LoRA hanya aktif pada langkah LLM penjawab B5 dan B6, dan pemakaian memori GPU-nya sekitar "
+        "9,7 GB. Setiap permintaan menyimpan *trace* berisi versi prompt, keluaran mentah model, token, dan latensi."))
+    B.append(h.image_figure("3.2", "Halaman Cek Klaim dengan konfigurasi B5", fig_dir / "ui_cek_klaim.png", 14.0))
     B.append(body(
-        "Gambar 3.1 memperlihatkan klaim tentang pelatih tim nasional pada 1 Januari 2024 yang diperiksa dengan B5. "
-        "Halaman menampilkan label, alasan dari verifier, tiga bukti beserta sumber dan tanggal revisinya, tanda bukti "
-        "yang dikutip, serta *trace* berupa *query* dari *planner*, skor *reranker* tertinggi, dan hasil cek kode. "
-        "Klaim yang sama diperiksa dengan B6 pada Gambar 3.2, ketika agen memanggil tool cari_bukti dengan tanggal "
-        "yang sama dengan klaim dan *guard* meloloskan panggilan itu. Kedua konfigurasi memberi label SUPPORTED, "
-        "tetapi B6 membutuhkan 9.099 token *prompt*, sedangkan B5 membutuhkan 5.206 token."))
-    B.append(h.image_figure("3.2", "Halaman Cek Klaim dengan konfigurasi B6", fig_dir / "ui_cek_klaim_b6.png", 14.0))
+        "Gambar 3.2 memperlihatkan klaim tentang pelatih tim nasional pada 1 Januari 2024 yang diperiksa dengan B5. "
+        "Halaman menampilkan label, alasan dari LLM penjawab, tiga bukti beserta sumber dan tanggal revisinya, tanda "
+        "bukti yang dikutip, serta *trace* berupa *query* dari *planner*, skor *reranker* tertinggi yang dinilai "
+        "verifier, dan hasil cek kode. Klaim yang sama diperiksa dengan B6 pada Gambar 3.3, ketika agen memanggil tool "
+        "cari_bukti dengan tanggal yang sama dengan klaim dan *guard* meloloskan panggilan itu. Kedua konfigurasi "
+        "memberi label SUPPORTED, tetapi B6 membutuhkan 9.099 token *prompt*, sedangkan B5 membutuhkan 5.206 token."))
+    B.append(h.image_figure("3.3", "Halaman Cek Klaim dengan konfigurasi B6", fig_dir / "ui_cek_klaim_b6.png", 14.0))
 
-    # ------------------------------------------------------------ 3.10
-    B.append(heading(2, "3.10 Pembahasan dan Keterbatasan"))
+    # ------------------------------------------------------------ 3.7
+    B.append(heading(2, "3.7 Pembahasan dan Keterbatasan"))
     B.append(body(
-        "Rumusan masalah pertama menanyakan pengaruh *retrieval* dan verifikasi bukti terhadap ketepatan. Hasil test "
-        "menunjukkan bukti dari korpus bertanggal menaikkan macro-F1 secara signifikan (B2 terhadap B1), sedangkan "
-        "filter versi berlaku dan *reranker* pada B3 menaikkan akurasi klaim temporal dari 0,394 menjadi 0,687. Verifier "
-        "dengan cek kode pada B4 menurunkan jawaban yakin yang salah hampir separuhnya, tetapi model dasar 3B terlalu "
-        "sering gagal memenuhi format kutipan sehingga macro-F1-nya turun."))
+        "Rumusan masalah pertama menanyakan pengaruh *retrieval* dan verifikasi bukti terhadap ketepatan. Bukti dari "
+        "korpus bertanggal menaikkan macro-F1 secara signifikan (B2 terhadap B1), sedangkan filter versi berlaku dan "
+        "*reranker* pada B3 menaikkan akurasi klaim temporal dari 0,394 menjadi 0,687. Retrieval adaptif B4 menaikkan "
+        "macro-F1 dibandingkan pencarian tetap (A6), tetapi cek kode menolak terlalu banyak jawaban benar dari model "
+        "dasar 3B, sehingga macro-F1 B4 berada di bawah B3 walaupun jawaban yakin yang salah turun hampir separuhnya."))
     B.append(body(
-        "Rumusan masalah kedua terjawab dengan dua arah yang berbeda. *Fine-tuning* LoRA pada verifier (B5) memberi "
-        "kenaikan terbesar dan signifikan, yaitu +0,289 terhadap B4 dan +0,454 terhadap B0. Agen dengan *tool calling* "
-        "(B6) tidak lebih tepat daripada induknya, karena tool dipilih dengan benar tetapi *query* pencarian buatan agen "
-        "lebih jarang mengambil bukti relevan (0,80) daripada *planner* B4 (0,95), terutama pada klaim multi-hop. "
-        "Rumusan masalah ketiga dijawab oleh Subbab 3.6 dan 3.7, dengan hasil fairness yang menunjukkan selisih "
-        "antarkelompok mengecil pada B5 dan B6."))
+        "Rumusan masalah kedua terjawab dengan dua arah yang berbeda. *Fine-tuning* LoRA pada LLM penjawab (B5) "
+        "memberi kenaikan terbesar dan signifikan, yaitu +0,289 terhadap B4 dan +0,454 terhadap B0, dengan anggaran "
+        "*retrieval* dan *prompt* yang sama. Agen dengan *tool calling* (B6) tidak lebih tepat daripada induknya yang "
+        "identik, karena tool dipilih dengan benar tetapi *query* pencarian buatan agen lebih jarang mengambil bukti "
+        "relevan (0,80) daripada *planner* B4 (0,95), terutama pada klaim multi-hop. Rumusan masalah ketiga dijawab "
+        "oleh Subbab 3.4 dan 3.5, dengan hasil fairness yang menunjukkan selisih antarkelompok mengecil pada B5 dan B6."))
     B.append(body(
         "Hasil tersebut memiliki beberapa keterbatasan. Test hanya berisi 110 klaim, sehingga selisih di bawah sekitar "
         "0,1 macro-F1 sulit dibuktikan signifikan. Klaim dibuat dari templat, begitu pula data latih LoRA, sehingga "

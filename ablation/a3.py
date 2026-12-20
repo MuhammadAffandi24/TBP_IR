@@ -1,9 +1,16 @@
-"""Ablation A3: B4 tanpa vs dengan cek verifier, dihitung dari trace run B4 (tanpa GPU, tanpa run baru).
+"""Ablation A3 dan analisis cek kode B4.
+
+A3 (verifier bukti): B4 tanpa vs dengan verifier. Verifier B4 adalah reranker: query yang skor teratasnya < 4,0
+dianggap buktinya belum cukup dan dicari ulang sekali dengan teks klaim (bounded repair). Pembandingnya run
+b4_noretry (pipeline.b4.B4NoRetry), yang sama persis dengan B4 kecuali cari ulang itu. Kedua stage harus di-run
+di mesin dan commit yang sama; --sejak memilih run yang dibuat pada atau setelah stempel waktu itu.
+
+    python -m ablation.a3 --split test --banding b4_noretry --sejak 20261221
+
+Cek kode (dipakai di Subbab B4 sebagai kegagalan): dihitung dari trace run B4 tanpa run baru. Trace B4 menyimpan
+label dari LLM penjawab sebelum cek kode. "Tanpa cek" = label itu; "dengan cek" = label akhir B4.
 
     python -m ablation.a3 --split dev
-
-Trace B4 menyimpan label dari model sebelum cek kode. "Tanpa cek" = label model itu; "dengan cek" = label akhir B4.
-Hanya cek verifier yang berbeda; planner, pencarian, bukti, dan jawaban model sama persis.
 
 Ukuran:
 - unsupported: jawaban SUPPORTED/REFUTED yang tidak satu pun dari 3 buktinya relevan menurut qrels
@@ -11,8 +18,7 @@ Ukuran:
 - false refusal: kunci SUPPORTED/REFUTED tetapi dijawab NOT_ENOUGH_EVIDENCE
 - salah tapi yakin: jawaban SUPPORTED/REFUTED yang salah
 
-Batasan: "bounded repair" di B4 adalah cari ulang sebelum verifier; tidak bisa dimatikan dari trace,
-jadi tidak diukur di sini.
+- cari ulang: klaim yang minimal satu query-nya diganti pencarian teks klaim (trace.retry)
 """
 
 from __future__ import annotations
@@ -65,7 +71,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=GOLD, required=True)
     parser.add_argument("--stage", default="b4")
+    parser.add_argument("--banding", help="stage pembanding A3, mis. b4_noretry; tanpa ini = analisis cek kode")
+    parser.add_argument("--sejak", default="", help="hanya run dengan nama folder >= nilai ini, mis. 20261221")
     args = parser.parse_args()
+    if args.banding:
+        return compare_stages(args)
 
     path, field = GOLD[args.split]
     gold = {r["claim_id"]: r[field] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
@@ -95,6 +105,56 @@ def main() -> None:
     out = ROOT / "runs/ablation/a3"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{args.split}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+
+
+def load_runs(stage: str, split: str, since: str = "") -> list[list[dict]]:
+    dirs = [d for d in sorted(glob.glob(str(ROOT / "runs" / stage / split / "*_seed*"))) if Path(d).name >= since]
+    dirs = dirs[-3:]
+    if len(dirs) < 3:
+        raise SystemExit(f"{stage}/{split}: butuh 3 run sejak {since!r}, ada {len(dirs)}")
+    print(f"{stage}: " + ", ".join(Path(d).name for d in dirs))
+    return [[json.loads(line) for line in Path(d, "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
+            for d in dirs]
+
+
+def compare_stages(args) -> None:
+    """A3: label akhir B4 (dengan verifier) vs label akhir stage pembanding (tanpa verifier), seed dipasangkan."""
+    path, field = GOLD[args.split]
+    gold = {r["claim_id"]: r[field] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    qrels = load_qrels(args.split)
+    runs = {"tanpa verifier": load_runs(args.banding, args.split, args.sejak),
+            "dengan verifier": load_runs(args.stage, args.split, args.sejak)}
+    final = lambda r: r["label"]
+    summary = {}
+    for name, rs in runs.items():
+        per_run = [measure(rows, gold, qrels, final) for rows in rs]
+        summary[name] = {k: mean(m[k] for m in per_run) for k in per_run[0]}
+        summary[name]["cari_ulang_per_run"] = mean(sum(bool(r["trace"].get("retry")) for r in rows) for rows in rs)
+    by_claim = lambda rs: [{r["claim_id"]: r for r in rows} for rows in rs]
+    without, with_ = by_claim(runs["tanpa verifier"]), by_claim(runs["dengan verifier"])
+    claims = sorted(with_[0])
+    diff = [mean((w[c]["label"] == gold[c]) - (o[c]["label"] == gold[c]) for w, o in zip(with_, without))
+            for c in claims]
+    low, high = bootstrap(diff)
+    f1_diff = summary["dengan verifier"]["macro_f1"] - summary["tanpa verifier"]["macro_f1"]
+    summary["selisih_dengan_minus_tanpa"] = {"macro_f1": f1_diff, "akurasi": mean(diff),
+                                             "akurasi_ci95": [low, high]}
+    # Klaim yang dicari ulang saja: di sinilah kedua stage boleh berbeda.
+    retried = [(c, w[c], o[c]) for w, o in zip(with_, without) for c in claims if w[c]["trace"].get("retry")]
+    summary["klaim_dicari_ulang"] = {
+        "n_per_run": len(retried) / len(with_),
+        "label_berubah": mean(w["label"] != o["label"] for _, w, o in retried) if retried else 0.0,
+        "akurasi_dengan": mean(w["label"] == gold[c] for c, w, _ in retried) if retried else 0.0,
+        "akurasi_tanpa": mean(o["label"] == gold[c] for c, _, o in retried) if retried else 0.0,
+    }
+    print(f"{args.split}, 3 run per stage, {len(claims)} klaim")
+    print(f"{'':<22}{'tanpa':>12}{'dengan':>12}")
+    for key in summary["tanpa verifier"]:
+        print(f"{key:<22}{summary['tanpa verifier'][key]:>12.3f}{summary['dengan verifier'][key]:>12.3f}")
+    print(json.dumps({k: summary[k] for k in ("selisih_dengan_minus_tanpa", "klaim_dicari_ulang")}, indent=2))
+    out = ROOT / "runs/ablation/a3"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{args.split}_verifier.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

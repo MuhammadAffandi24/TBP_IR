@@ -4,6 +4,26 @@ Catatan kerja: keputusan, temuan, dan hal yang perlu diingat. Yang terbaru di at
 
 ---
 
+## 2026-12-21: Verifier = reranker, Bab III ikut struktur PDF, mesin GPU baru
+
+**Keputusan pengguna.** Verifier B4 adalah *reranker* (bge-reranker-v2-m3). Skor teratas query < 4,0 berarti bukti belum cukup, lalu cari ulang sekali dengan teks klaim (bounded repair). Langkah LLM terakhir disebut "LLM penjawab", bukan verifier. Sistem tidak berubah, hanya istilah. Nama di kode (`prompt_verifier_v2`, tahap `verify`) sengaja tidak diganti karena ikut hash run resmi.
+
+**Yang diganti istilahnya:** bab2.py (Tabel 2.3, 2.5.3, 2.5.4, Tabel 2.5 baris A3, Tabel 2.6), make_figures.py (Gambar 2.2 kolom "Jawaban", B4/B5/B6), abstrak dan rumusan masalah 2 di build_template.py, bab4.py, lampiran.py (ringkasan ADR). ADR-0010/0011 dan README pipeline belum diganti.
+
+**A3 baru.** A3 lama (tanpa/dengan cek kode, dari trace) dipindah ke Subbab 3.2.5 sebagai "kegagalan B4". A3 baru = `b4` vs `b4_noretry` (pipeline.b4.B4NoRetry, min_score -inf). Keduanya harus di-run ulang di mesin GPU baru dengan commit yang sama, karena B4 resmi dibuat di mesin lama. Skor: `python -m ablation.a3 --split test --banding b4_noretry --sejak <stempel>` → runs/ablation/a3/test_verifier.json. Mode ini sudah dicoba dengan `--banding b4_fixed`: keluar 0,407 vs 0,497, sama dengan A6 (output uji dihapus).
+
+**Angka baru di Bab III dan asalnya:**
+- runs/stats/b4_trace_test.json (evaluation/b4_trace.py): cari ulang 29,7 klaim/run (89 total), query < 4,0 36,3/run (109), dibatalkan cek kode 29,3/run (88), yang sebelumnya sudah benar 17,7/run (53, semuanya "nilai_klaim tidak ada di klaim"), planner tidak terbaca 1,7/run (5).
+- Slice conflict B4 = 0: dicek dari predictions, sebelum cek kode 4/7/6 dari 12 sudah benar (b4_fixed 7/7/7), lalu semuanya dibatalkan cek kode.
+- Pelatihan LoRA: runs/lora/b5_v1/manifest.json (04:15–05:52 UTC = 1 jam 38 menit), runs/ablation/a4/test.json (VRAM puncak 8,64 GiB, loss latih akhir 0,0050, val terbaik 0,00417), berkas adapter 119.801.528 byte. Gambar 3.1 = laporan/figures/kurva_lora.py dari train_log.jsonl.
+- Distribusi label per stage dari metrics.json `predicted` (B0: NEE 58,3, REFUTED 46,0, SUPPORTED 5,7 per run). format_error_rate dan invalid_rate 0 di semua stage test.
+
+**Mesin GPU baru (bolacek-gpu2).** Langkah 9: B5 10/10 identik dengan run lama, B4 9/10. Beda di DEV-0008, mulai dari token pertama planner: "klub Nadeo Argawinata" (6,47, NEE) vs "riwayat klub Nadeo Argawinata" (3,87, retry, SUPPORTED). Hash prompt/few-shot/index/adapter sama. Kode berubah di 7 file sejak run resmi, tapi tidak ada yang menyentuh planner. Kesimpulan: variasi sampling karena GPU beda (RTX 5090/cu132 vs A4000). Angka resmi B0–B6 tetap dari mesin lama. Laporan setup agen: /root/bolacek-setup-report.md di mesin GPU. Catatan keamanan: port 8888 (JupyterLab) dan 8080 terbuka ke 0.0.0.0 sejak sebelum setup.
+
+**Laporan v9** (73 halaman): Bab III = 3.1 Data, 3.2 B0–B6 (3.2.1–3.2.7), 3.3 A1–A7 (3.3.1–3.3.7), 3.4 Red-Team, 3.5 Fairness/Privasi/Audit, 3.6 Demo, 3.7 Pembahasan. Tabel 3.8 (A3) masih placeholder. Laporan_BolaCek.docx/pdf final masih v8.
+
+---
+
 ## 2026-12-21 — Alasan ambang reranker 4,0 masuk laporan (Tabel 2.4)
 
 - Tidak ada paper yang memberi angka ambang untuk `bge-reranker-v2-m3`: skornya logit tanpa batas dan skalanya bergantung model. CRAG (Yan dkk., 2024) juga menetapkan ambang **secara empiris per dataset** (lampiran paper: (0.59, -0.99) PopQA, (0.5, -0.91) PubQA/ARC, (0.95, -0.91) Bio), dicek langsung di `papers/md/14_Yan2024_CorrectiveRAG.md`.

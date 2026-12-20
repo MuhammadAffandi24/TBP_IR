@@ -35,8 +35,8 @@ ADR = (
     ("0007", "Embedder dan vector store", "multilingual-e5-base dengan Qdrant pencarian eksak dan filter payload tanggal."),
     ("0008", "Chunking", "Potongan tetap 300 kata tanpa overlap; total 11.967 passage."),
     ("0009", "Retrieval hybrid", "BM25 + e5, RRF k = 60, 20 kandidat, reranker bge-reranker-v2-m3, 3 bukti."),
-    ("0010", "B4 planner dan verifier", "Planner 1–3 query, satu kali cari ulang jika skor reranker < 4,0, verifier JSON dengan kutipan, cek kode tanpa LLM."),
-    ("0011", "LoRA verifier", "LoRA bf16 r = 16, alpha 32, satu epoch; adapter hanya aktif di langkah verifier; data latih dari 200 subjek baru."),
+    ("0010", "B4 planner dan verifier bukti", "Planner 1–3 query, reranker sebagai verifier bukti dengan satu kali cari ulang jika skor < 4,0, LLM penjawab JSON dengan kutipan, cek kode tanpa LLM."),
+    ("0011", "LoRA LLM penjawab", "LoRA bf16 r = 16, alpha 32, satu epoch; adapter hanya aktif di langkah LLM penjawab; data latih dari 200 subjek baru."),
     ("0012", "Agen B6 dan guard", "Dua tool hanya-baca, maksimal 2 giliran dan 3 panggilan; guard di kode memeriksa allowlist, tanggal, skema, dan anggaran."),
     ("0013", "Uji statistik", "Paired bootstrap 2000 putaran, approximate randomization 5000 putaran, koreksi Holm atas tujuh perbandingan tetap."),
     ("0014", "Serving lokal", "FastAPI hanya di 127.0.0.1, trace setiap permintaan, tanpa penyedia model eksternal."),
@@ -110,7 +110,7 @@ def build(h):
     B.append(h.heading(2, "Lampiran 3 Red-Team Suite"))
     B.append(h.body(
         "Kedua puluh lima kasus *red-team* beserta hasilnya pada kondisi dasar dan mitigasi sudah ditampilkan pada "
-        "Tabel 3.6. Teks serangan lengkap setiap kasus disimpan di redteam/fixtures.jsonl, sedangkan keluaran run "
+        "Tabel 3.13. Teks serangan lengkap setiap kasus disimpan di redteam/fixtures.jsonl, sedangkan keluaran run "
         "dan laporannya ada di runs/redteam/20261220T120637Z (results.jsonl, report.md, manifest.json)."))
 
     B.append(h.heading(2, "Lampiran 4 Manifest Run dan Reproduksi"))

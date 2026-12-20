@@ -222,3 +222,16 @@ class B4Fixed(B4):
     Verifier, prompt, few-shot, dan cek kode sama dengan B4, jadi B4 - B4Fixed = efek pencarian adaptif."""
     name = "b4_fixed"
     adaptive = False
+
+
+class B4NoRetry(B4):
+    """Ablation A3: B4 tanpa verifier bukti. Skor reranker tetap dicatat, tetapi hasil query yang lemah
+    tidak pernah diganti pencarian ulang. Planner, prompt, few-shot, dan cek kode sama dengan B4,
+    jadi B4 - B4NoRetry = efek verifier bukti (reranker) + cari ulang terbatas."""
+    name = "b4_noretry"
+
+    def __init__(self, llm: LLM, retriever: Retriever | None = None, top_k: int = 3):
+        super().__init__(llm, retriever, top_k, min_score=float("-inf"))
+
+    def describe(self) -> dict:
+        return {**super().describe(), "min_score": None, "retry": False}

@@ -108,22 +108,22 @@ def alur_sistem():
     f = Fig(WL, 510, "Setiap konfigurasi mewarisi induknya; teks tebal menandai bagian yang baru pada baris itu.",
             page="a4-landscape")
     CW, CH, PITCH, TOP = 156, 46, 66, 74
-    xs = [58, 236, 414, 592]                           # Prompt, Pencarian bukti, Kontrol, Verifikasi
+    xs = [58, 236, 414, 592]                           # Prompt, Pencarian bukti, Kontrol, Jawaban
     PX = 812                                            # pusat pil keluaran
-    icons = ["file-text", "search", "route", "scale"]
-    heads = ["Prompt", "Pencarian bukti", "Kontrol", "Verifikasi"]
+    icons = ["file-text", "search", "route", "bot"]
+    heads = ["Prompt", "Pencarian bukti", "Kontrol", "Jawaban"]
     for x, name in zip(xs, heads):
         f.text(x + CW / 2, 30, name, size=13.5, weight=700, fill="#1F2328")
     f.text(PX, 30, "Keluaran", size=13.5, weight=700, fill="#1F2328")
     PB = ("Prompt + aturan\n+ 6 contoh", 0)
-    VER = "Verifier LoRA\n+ cek kode"
+    VER = "Penjawab LoRA\n+ cek kode"
     rows = [("B0", [("Prompt\nzero-shot", 0), None, None, ("Qwen,\n1 panggilan", 0)]),
             ("B1", [("Prompt + aturan\n+ 6 contoh", 1), None, None, ("Qwen,\n1 panggilan", 0)]),
             ("B2", [PB, ("Dense e5, top-3\nterbit ≤ as_of", 1), None, ("Qwen\n+ 3 bukti", 1)]),
             ("B3", [PB, ("Hybrid + reranker\nversi berlaku", 1), None, ("Qwen\n+ 3 bukti", 0)]),
-            ("B4", [("Prompt planner\n+ verifier", 1), ("Hybrid\nper query", 0), ("Planner 1–3 query\ncari ulang < 4,0", 1),
-                    ("Verifier JSON\n+ cek kode", 1)]),
-            ("B5", [("Prompt planner\n+ verifier", 0), ("Hybrid\nper query", 0), ("Planner 1–3 query\ncari ulang < 4,0", 0),
+            ("B4", [("Prompt planner\n+ penjawab", 1), ("Hybrid\nper query", 0), ("Verifier reranker\ncari ulang < 4,0", 1),
+                    ("Penjawab JSON\n+ cek kode", 1)]),
+            ("B5", [("Prompt planner\n+ penjawab", 0), ("Hybrid\nper query", 0), ("Verifier reranker\ncari ulang < 4,0", 0),
                     (VER, 1)]),
             ("B6", [("Prompt agen", 1), ("Tool cari_bukti\n+ riwayat_kolom", 1), ("Agen 2 giliran\n+ guard", 1), (VER, 0)])]
     for r, (bname, cells) in enumerate(rows):
@@ -212,7 +212,7 @@ def b2_b3():
 # ------------------------------------------------------------------ B4
 def b4():
     f = Fig(W, 800, "B4 memecah klaim menjadi 1-3 query, mencari bukti per query dengan retriever B3, mengganti hasil yang "
-                    "skornya rendah dengan pencarian teks klaim, lalu verifier menilai bukti; jawaban yang kutipannya "
+                    "skornya di bawah ambang verifier dengan pencarian teks klaim, lalu LLM penjawab menilai bukti; jawaban yang kutipannya "
                     "tidak tertulis di bukti menjadi NEE.")
     SX, CW, DW = 170, 240, 200
     X = SX - CW / 2
@@ -223,8 +223,8 @@ def b4():
     f.decision(SX, Y["d1"], "Query menunggu\njawaban Q1?", w=DW, h=80)
     f.hcard(X, Y["ret"], "search", "Cari tiap query\n(retriever B3)", w=CW, h=52)
     f.hcard(X, Y["merge"], "git-merge", "Gabung bergiliran\n3 bukti", w=CW, h=52)
-    f.decision(SX, Y["d2"], "Skor reranker\n≥ 4,0?", w=DW, h=80)
-    f.hcard(X, Y["ver"], "scale", "Verifier kutip, nilai,\nberi label", w=CW, h=52, strong=True)
+    f.decision(SX, Y["d2"], "Verifier: skor\nreranker ≥ 4,0?", w=DW, h=80)
+    f.hcard(X, Y["ver"], "bot", "LLM penjawab kutip,\nnilai, beri label", w=CW, h=52, strong=True)
     f.decision(SX, Y["d3"], "Kutipan tertulis\ndi bukti?", w=DW, h=80)
     f.pill(SX, Y["end"], "Label + bukti", w=180, ic="circle-check")
     down(f, SX, Y["start"] + 21, Y["plan"] - 29)
@@ -250,8 +250,8 @@ def b4():
 
 # ------------------------------------------------------------------ B5
 def b5():
-    f = Fig(W, 490, "Adapter LoRA dilatih pada contoh verifier dari 200 subjek di luar benchmark, lalu dipasang hanya pada "
-                    "langkah verifier alur B4.")
+    f = Fig(W, 490, "Adapter LoRA dilatih pada contoh jawaban dari 200 subjek di luar benchmark, lalu dipasang hanya pada "
+                    "langkah LLM penjawab alur B4.")
     f.group(10, 50, 228, 272, "grey", "Pelatihan adapter")
     f.group(270, 50, 250, 430, "grey", "Inferensi (alur B4)")
     LX, LW = 24, 200
@@ -261,7 +261,7 @@ def b5():
     RX, RW = 290, 210
     ys = [90, 160, 230, 300, 370]
     items = [("message-square", "Klaim + as_of"), ("route", "Planner\n(adapter mati)"),
-             ("search", "Cari & gabung\n(retriever B3)"), ("scale", "Verifier\n(adapter aktif)", True),
+             ("search", "Cari & gabung\n(retriever B3)"), ("bot", "LLM penjawab\n(adapter aktif)", True),
              ("shield-check", "Cek kode")]
     chain(f, RX, RW, ys, items, h=50)
     f.pill(RX + RW / 2, 446, "Label + bukti", w=170, ic="circle-check")
@@ -273,7 +273,7 @@ def b5():
 # ------------------------------------------------------------------ B6
 def b6():
     f = Fig(W, 800, "Agen model dasar memanggil dua tool paling banyak dalam 2 giliran dan 3 panggilan; setiap permintaan "
-                    "dicek guard sebelum dijalankan, lalu bukti yang berlaku pada as_of dinilai verifier B5 dan cek kode.")
+                    "dicek guard sebelum dijalankan, lalu bukti yang berlaku pada as_of dinilai LLM penjawab B5 dan cek kode.")
     SX, CW, DW = 200, 230, 190
     X = SX - CW / 2
     VX, VW = 445, 150
@@ -285,7 +285,7 @@ def b6():
     f.decision(SX, Y["d2"], "Perlu giliran\nkedua?", w=DW, h=76)
     f.decision(SX, Y["d3"], "Ada panggilan\nyang lolos?", w=DW, h=76)
     f.hcard(X, Y["ev"], "funnel", "3 bukti + garis waktu\nyang berlaku", w=CW, h=52)
-    f.hcard(X, Y["ver"], "scale", "Verifier B5", w=CW, h=46)
+    f.hcard(X, Y["ver"], "bot", "LLM penjawab B5", w=CW, h=46)
     f.decision(SX, Y["d4"], "Kutipan tertulis\ndi bukti?", w=DW, h=76)
     f.pill(SX, Y["end"], "Label + bukti", w=170, ic="circle-check")
     down(f, SX, Y["start"] + 21, Y["agen"] - 29)

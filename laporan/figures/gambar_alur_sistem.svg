@@ -4,7 +4,7 @@
 <text x="136.0" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Prompt</text>
 <text x="314.0" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Pencarian bukti</text>
 <text x="492.0" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Kontrol</text>
-<text x="670.0" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Verifikasi</text>
+<text x="670.0" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Jawaban</text>
 <text x="812" y="30" dy="0.35em" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2328">Keluaran</text>
 <text x="26" y="74" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">B0</text>
 <path d="M40,74 L55,74" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
@@ -14,7 +14,7 @@
 <text x="105" y="66.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Prompt</text>
 <text x="105" y="82.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">zero-shot</text>
 <rect x="592" y="51.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,64.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<g transform="translate(605.0,64.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
 <text x="639" y="66.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Qwen,</text>
 <text x="639" y="82.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">1 panggilan</text>
 <path d="M748,74 L769,74" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
@@ -29,7 +29,7 @@
 <text x="105" y="132.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Prompt + aturan</text>
 <text x="105" y="148.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ 6 contoh</text>
 <rect x="592" y="117.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,130.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<g transform="translate(605.0,130.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
 <text x="639" y="132.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Qwen,</text>
 <text x="639" y="148.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">1 panggilan</text>
 <path d="M748,140 L769,140" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
@@ -49,7 +49,7 @@
 <text x="283" y="198.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Dense e5, top-3</text>
 <text x="283" y="214.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">terbit ≤ as_of</text>
 <rect x="592" y="183.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,196.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<g transform="translate(605.0,196.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
 <text x="639" y="198.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Qwen</text>
 <text x="639" y="214.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ 3 bukti</text>
 <path d="M748,206 L769,206" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
@@ -69,7 +69,7 @@
 <text x="283" y="264.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Hybrid + reranker</text>
 <text x="283" y="280.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">versi berlaku</text>
 <rect x="592" y="249.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,262.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<g transform="translate(605.0,262.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
 <text x="639" y="264.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Qwen</text>
 <text x="639" y="280.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">+ 3 bukti</text>
 <path d="M748,272 L769,272" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
@@ -84,18 +84,18 @@
 <rect x="58" y="315.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(71.0,328.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
 <text x="105" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Prompt planner</text>
-<text x="105" y="346.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ verifier</text>
+<text x="105" y="346.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ penjawab</text>
 <rect x="236" y="315.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(249.0,328.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
 <text x="283" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Hybrid</text>
 <text x="283" y="346.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">per query</text>
 <rect x="414" y="315.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(427.0,328.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></g>
-<text x="461" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Planner 1–3 query</text>
+<text x="461" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Verifier reranker</text>
 <text x="461" y="346.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">cari ulang &lt; 4,0</text>
 <rect x="592" y="315.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,328.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
-<text x="639" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Verifier JSON</text>
+<g transform="translate(605.0,328.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="639" y="330.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Penjawab JSON</text>
 <text x="639" y="346.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ cek kode</text>
 <path d="M748,338 L769,338" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
 <rect x="772.0" y="321.0" width="80" height="34" rx="17.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
@@ -109,18 +109,18 @@
 <rect x="58" y="381.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(71.0,394.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
 <text x="105" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Prompt planner</text>
-<text x="105" y="412.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">+ verifier</text>
+<text x="105" y="412.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">+ penjawab</text>
 <rect x="236" y="381.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(249.0,394.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
 <text x="283" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Hybrid</text>
 <text x="283" y="412.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">per query</text>
 <rect x="414" y="381.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
 <g transform="translate(427.0,394.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></g>
-<text x="461" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Planner 1–3 query</text>
+<text x="461" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Verifier reranker</text>
 <text x="461" y="412.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">cari ulang &lt; 4,0</text>
 <rect x="592" y="381.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,394.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
-<text x="639" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Verifier LoRA</text>
+<g transform="translate(605.0,394.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="639" y="396.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Penjawab LoRA</text>
 <text x="639" y="412.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ cek kode</text>
 <path d="M748,404 L769,404" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
 <rect x="772.0" y="387.0" width="80" height="34" rx="17.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
@@ -143,8 +143,8 @@
 <text x="461" y="462.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">Agen 2 giliran</text>
 <text x="461" y="478.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="650" fill="#2E3238">+ guard</text>
 <rect x="592" y="447.0" width="156" height="46" rx="2" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>
-<g transform="translate(605.0,460.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
-<text x="639" y="462.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Verifier LoRA</text>
+<g transform="translate(605.0,460.0) scale(0.8333)" fill="none" stroke="#2E3238" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></g>
+<text x="639" y="462.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">Penjawab LoRA</text>
 <text x="639" y="478.0" dy="0.35em" text-anchor="start" font-size="13" font-weight="500" fill="#2E3238">+ cek kode</text>
 <path d="M748,470 L769,470" fill="none" stroke="#5B616B" stroke-width="1.3" marker-end="url(#m5B616B)"/>
 <rect x="772.0" y="453.0" width="80" height="34" rx="17.0" fill="#FFFFFF" stroke="#2E3238" stroke-width="1.0"/>

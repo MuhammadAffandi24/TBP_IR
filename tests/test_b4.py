@@ -3,7 +3,7 @@
 import unittest
 import unittest.mock
 
-from pipeline.b4 import B4, B4Fixed
+from pipeline.b4 import B4, B4Fixed, B4NoRetry
 from pipeline.b4.b4 import merge, quote_found, read_plan
 from pipeline.common import Claim, Generation
 from tests.test_b2 import passage
@@ -114,6 +114,16 @@ class B4Test(unittest.TestCase):
         self.assertEqual(retriever.queries, [CLAIM.text])
         self.assertEqual([step for step, _ in llm.steps], ["pemeriksa fakta"])
         self.assertFalse(result.trace["retry"])
+
+    def test_noretry_variant_keeps_weak_query(self):
+        weak = hit("lemah", "Teks lain.", score=0.5)
+        llm = ScriptedLLM('{"query": ["klub Ricky", "riwayat Ricky"]}', VERIFY)
+        retriever = TableRetriever({"klub Ricky": [CLUB], "riwayat Ricky": [weak], CLAIM.text: [GROUND]})
+        result = B4NoRetry(llm, retriever).predict(CLAIM, 1)
+        self.assertEqual(retriever.queries, ["klub Ricky", "riwayat Ricky"])
+        self.assertFalse(result.trace["retry"])
+        self.assertEqual(result.trace["best_scores"][1], 0.5)
+        self.assertIn("lemah", [p["passage_id"] for p in result.evidence])
 
     def test_quote_missing_from_evidence_abstains(self):
         made_up = VERIFY.replace("Stadion Internasional Banten", "Stadion Jakarta")
