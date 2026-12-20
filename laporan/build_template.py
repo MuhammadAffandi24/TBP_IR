@@ -428,6 +428,8 @@ REFS = (
     "REtrieval Conference (TREC-8), NIST Special Publication 500-246, hlm. 77\u201382.",
     "Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R. dan Wei, F. (2024) \u2018Multilingual E5 text embeddings: A "
     "technical report\u2019, arXiv:2402.05672.",
+    "Youden, W.J. (1950) \u2018Index for rating diagnostic tests\u2019, Cancer, 3(1), hlm. 32\u201335. "
+    "doi:10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3.",
     "Yan, S.-Q., Gu, J.-C., Zhu, Y. dan Ling, Z.-H. (2024) \u2018Corrective retrieval augmented generation\u2019, "
     "arXiv:2401.15884.",
 )

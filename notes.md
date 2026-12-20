@@ -4,6 +4,15 @@ Catatan kerja: keputusan, temuan, dan hal yang perlu diingat. Yang terbaru di at
 
 ---
 
+## 2026-12-21 — Alasan ambang reranker 4,0 masuk laporan (Tabel 2.4)
+
+- Tidak ada paper yang memberi angka ambang untuk `bge-reranker-v2-m3`: skornya logit tanpa batas dan skalanya bergantung model. CRAG (Yan dkk., 2024) juga menetapkan ambang **secara empiris per dataset** (lampiran paper: (0.59, -0.99) PopQA, (0.5, -0.91) PubQA/ARC, (0.95, -0.91) Bio), dicek langsung di `papers/md/14_Yan2024_CorrectiveRAG.md`.
+- Ambang 4,0 dulu dipilih di dev dengan aturan "semua klaim NEE di bawah ambang" (skor NEE tertinggi 3,93). Youden J dihitung **sesudahnya** sebagai pembanding: J tertinggi 0,778 di 3,94; J pada 4,0 = 0,764; AUC 0,882. Laporan menulis urutan ini apa adanya (bukan seolah dipilih dengan Youden).
+- Skrip `evaluation/ambang_reranker.py` -> `runs/stats/ambang_reranker_dev.json` (B3 dev seed 1, tanpa data test).
+- Laporan: paragraf + Tabel 2.4 di 2.5.3; tabel Bab II sesudahnya bergeser (2.5–2.7). Rujukan baru Youden (1950), Cancer 3(1):32–35, DOI diverifikasi lewat pencarian web. Laporan final = v8 (65 halaman).
+
+---
+
 ## 2026-12-20 — Struktur repo dirapikan, README ditulis ulang
 
 - Skrip di root dipindah (git mv, isi kode sama): `ablation_a1..a5.py` → `ablation/a1..a5.py`, `ablation_cost.py` → `ablation/cost.py`, `fairness_report.py` → `ablation/fairness.py`, `privacy_scan.py` → `ablation/privacy.py`, `audit_halusinasi.py` → `ablation/halusinasi.py`; `run_eval`, `score_test`, `eval_retrieval`, `compare_runs`, `compare_embedders`, `stats_report` → `evaluation/`; `train_lora.py` → `pipeline/b5/train_lora.py`; `run_all.log` → `data/manifests/corpus_v1_run.log`.

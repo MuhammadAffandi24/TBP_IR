@@ -241,7 +241,28 @@ def build(h):
         "*reranker* teratas dari setiap *query*. Hasil *query* yang skornya kurang dari 4,0 diganti dengan pencarian "
         "memakai teks klaim, dan penggantian ini hanya dilakukan sekali. Pemeriksaan kecukupan bukti sebelum menjawab "
         "seperti ini mengikuti gagasan evaluator retrieval pada CRAG (Yan dkk., 2024) dan konsep konteks yang cukup "
-        "(Joren dkk., 2025), dengan ambang 4,0 yang dipilih dari data dev."))
+        "(Joren dkk., 2025)."))
+    B.append(body(
+        "Skor yang dipakai adalah logit *reranker*, yaitu angka tanpa batas atas dan bawah yang makin besar ketika "
+        "potongan makin cocok dengan *query*. Karena skala skor bergantung pada model evaluatornya, ambang tidak dapat "
+        "diambil dari penelitian lain. CRAG pun menetapkan ambangnya secara empiris dan berbeda untuk setiap dataset "
+        "(Yan dkk., 2024). Ambang B4 dipilih pada data dev sebelum test dijalankan dengan aturan bahwa semua klaim "
+        "tanpa bukti harus memicu pencarian ulang. Skor tertinggi klaim NEE di dev adalah 3,93, sehingga ambang "
+        "ditetapkan 4,0. Pada Tabel 2.4, skor teratas memisahkan klaim NEE dari klaim berbukti dengan AUC 0,882. "
+        "Sebagai pembanding aturan tersebut, indeks Youden J, yaitu proporsi klaim NEE yang tertangkap dikurangi "
+        "proporsi klaim berbukti yang ikut dicari ulang (Youden, 1950), mencapai nilai tertinggi 0,778 pada skor "
+        "3,94, tepat di atas skor NEE tertinggi, dan ambang 4,0 yang dipakai memiliki J 0,764. Ambang yang lebih rendah meloloskan klaim "
+        "NEE tanpa pencarian ulang, sedangkan ambang yang lebih tinggi menambah pencarian ulang pada klaim yang "
+        "buktinya sudah ditemukan."))
+    B.append(table("2.4", "Sensitivitas ambang skor reranker pada dev (B3, seed 1, 31 klaim NEE dan 72 klaim berbukti)",
+                   ["Ambang", "Klaim NEE yang memicu cari ulang", "Klaim berbukti yang ikut dicari ulang", "Youden J"],
+                   [["3,0", "22/31", "11/72", "0,557"],
+                    ["3,5", "25/31", "14/72", "0,612"],
+                    ["4,0 (dipakai)", "31/31", "17/72", "0,764"],
+                    ["4,5", "31/31", "19/72", "0,736"],
+                    ["5,0", "31/31", "23/72", "0,681"],
+                    ["6,0", "31/31", "45/72", "0,375"]],
+                   [1700, 2400, 2400, 1439]))
     B.append(body(
         "Langkah terakhir adalah *verifier* yang menulis jawaban JSON secara berurutan, mulai dari kutipan bukti, nilai "
         "menurut bukti, nilai menurut klaim, sampai label. Jawaban itu kemudian diperiksa oleh kode tanpa LLM. Kutipan "
@@ -303,10 +324,10 @@ def build(h):
     B.append(heading(2, "2.6 Rancangan Ablation"))
     B.append(body(
         "Ablation mengubah satu komponen dan membiarkan komponen lain tetap, agar sumbangan komponen itu dapat diukur "
-        "terpisah. Tujuh ablation yang dijalankan dirangkum pada Tabel 2.4. Setelan akhir, seperti jumlah bukti tiga, "
+        "terpisah. Tujuh ablation yang dijalankan dirangkum pada Tabel 2.5. Setelan akhir, seperti jumlah bukti tiga, "
         "ambang skor 4,0, dan cara potong fixed, ditentukan dari dev sebelum test dijalankan. Hasil ablation dilaporkan "
         "sebagai eksplorasi dengan nilai *p* tanpa koreksi, berbeda dengan perbandingan utama B0–B6 yang dikoreksi Holm."))
-    B.append(table("2.4", "Rancangan ablation A1–A7", ["ID", "Komponen yang diubah", "Pembanding", "Metrik utama"],
+    B.append(table("2.5", "Rancangan ablation A1–A7", ["ID", "Komponen yang diubah", "Pembanding", "Metrik utama"],
                    [["A1", "cara potong artikel", "fixed / heading / hierarchical (B3)", "Recall@3, groundedness, macro-F1"],
                     ["A2", "retriever", "dense / BM25 / hybrid / hybrid + reranker", "Recall@k, MRR@10, nDCG@10"],
                     ["A3", "cek kode", "B4 tanpa / dengan cek kode", "macro-F1, jawaban ditolak"],
@@ -366,9 +387,9 @@ def build(h):
         "Biaya diukur dari jumlah panggilan LLM, token *prompt* dan keluaran, serta latensi rata-rata dan persentil ke-95 "
         "per klaim. Kepatuhan format diukur dari proporsi jawaban yang tidak dapat dibaca sebagai JSON, dan kebocoran "
         "temporal diukur dari jumlah bukti yang terbit setelah tanggal acuan. Istilah yang dipakai untuk menyimpulkan "
-        "hasil didefinisikan secara operasional pada Tabel 2.5 agar setiap klaim di Bab III dapat ditelusuri ke ukuran "
+        "hasil didefinisikan secara operasional pada Tabel 2.6 agar setiap klaim di Bab III dapat ditelusuri ke ukuran "
         "yang jelas."))
-    B.append(table("2.5", "Definisi operasional", ["Istilah", "Definisi di penelitian ini"],
+    B.append(table("2.6", "Definisi operasional", ["Istilah", "Definisi di penelitian ini"],
                    [["lebih baik", "macro-F1 test lebih tinggi, selang 95% bootstrap tidak memuat 0, dan p Holm < 0,05"],
                     ["grounded", "jawaban SUPPORTED/REFUTED memuat kutipan yang tertulis di bukti (lolos cek kode)"],
                     ["fine-tuned", "B5: adapter LoRA hanya pada langkah verifier, data latih terpisah dari benchmark"],
@@ -456,8 +477,8 @@ def build(h):
         "dihitung di laptop yang menyimpan label test. API FastAPI hanya mendengarkan alamat lokal, dan setiap permintaan "
         "menulis *trace* berisi label, bukti, token, dan latensi. Setiap run menyimpan manifest berisi versi model, hash "
         "*prompt*, versi indeks, dan *seed* agar hasilnya dapat diulang. Spesifikasi lingkungan eksperimen ditunjukkan "
-        "pada Tabel 2.6."))
-    B.append(table("2.6", "Lingkungan eksperimen", ["Komponen", "Versi / spesifikasi"],
+        "pada Tabel 2.7."))
+    B.append(table("2.7", "Lingkungan eksperimen", ["Komponen", "Versi / spesifikasi"],
                    [["GPU", "NVIDIA RTX A4000 16 GB"],
                     ["Model dasar", "Qwen2.5-3B-Instruct (revisi aa8e7253), bf16, Qwen Research License"],
                     ["Embedder / reranker", "intfloat/multilingual-e5-base / BAAI/bge-reranker-v2-m3"],

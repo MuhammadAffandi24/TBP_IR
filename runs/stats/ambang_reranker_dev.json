@@ -1,0 +1,123 @@
+{
+  "sumber": "runs/b3/dev/20261220T012030Z_seed1",
+  "n_nee": 31,
+  "n_berbukti": 72,
+  "auc": 0.8823924731182796,
+  "skor_nee_tertinggi": 3.92578125,
+  "youden_terbaik": {
+    "ambang": 3.939453125,
+    "nee_tertangkap": 31,
+    "berbukti_ikut": 16,
+    "youden_j": 0.7777777777777778
+  },
+  "dipakai": {
+    "ambang": 4.0,
+    "nee_tertangkap": 31,
+    "berbukti_ikut": 17,
+    "youden_j": 0.7638888888888888
+  },
+  "grid": [
+    {
+      "ambang": 0.0,
+      "nee_tertangkap": 7,
+      "berbukti_ikut": 2,
+      "youden_j": 0.19802867383512546
+    },
+    {
+      "ambang": 0.5,
+      "nee_tertangkap": 8,
+      "berbukti_ikut": 2,
+      "youden_j": 0.23028673835125446
+    },
+    {
+      "ambang": 1.0,
+      "nee_tertangkap": 10,
+      "berbukti_ikut": 3,
+      "youden_j": 0.28091397849462363
+    },
+    {
+      "ambang": 1.5,
+      "nee_tertangkap": 11,
+      "berbukti_ikut": 7,
+      "youden_j": 0.25761648745519716
+    },
+    {
+      "ambang": 2.0,
+      "nee_tertangkap": 13,
+      "berbukti_ikut": 9,
+      "youden_j": 0.29435483870967744
+    },
+    {
+      "ambang": 2.5,
+      "nee_tertangkap": 13,
+      "berbukti_ikut": 10,
+      "youden_j": 0.28046594982078854
+    },
+    {
+      "ambang": 3.0,
+      "nee_tertangkap": 22,
+      "berbukti_ikut": 11,
+      "youden_j": 0.556899641577061
+    },
+    {
+      "ambang": 3.5,
+      "nee_tertangkap": 25,
+      "berbukti_ikut": 14,
+      "youden_j": 0.6120071684587813
+    },
+    {
+      "ambang": 4.0,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 17,
+      "youden_j": 0.7638888888888888
+    },
+    {
+      "ambang": 4.5,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 19,
+      "youden_j": 0.7361111111111112
+    },
+    {
+      "ambang": 5.0,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 23,
+      "youden_j": 0.6805555555555556
+    },
+    {
+      "ambang": 5.5,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 32,
+      "youden_j": 0.5555555555555556
+    },
+    {
+      "ambang": 6.0,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 45,
+      "youden_j": 0.375
+    },
+    {
+      "ambang": 6.5,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 51,
+      "youden_j": 0.29166666666666663
+    },
+    {
+      "ambang": 7.0,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 55,
+      "youden_j": 0.23611111111111116
+    },
+    {
+      "ambang": 7.5,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 58,
+      "youden_j": 0.19444444444444442
+    },
+    {
+      "ambang": 8.0,
+      "nee_tertangkap": 31,
+      "berbukti_ikut": 63,
+      "youden_j": 0.125
+    }
+  ]
+}
