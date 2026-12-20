@@ -1,6 +1,23 @@
+# Data dan corpus (data_prep/)
 requests
 mwparserfromhell
 rank_bm25
 sentence-transformers
-faiss-cpu
 numpy
+faiss-cpu            # opsional; tanpa FAISS dipakai pencarian cosine numpy
+
+# Model, retrieval, LoRA (pipeline/, evaluation/). Versi sesuai manifest run test.
+torch==2.15.0
+transformers==5.27.1
+peft==0.22.0
+qdrant-client==1.20.1
+
+# Lembar anotasi dan audit (benchmark/, ablation/halusinasi.py)
+openpyxl
+markdown
+
+# API dan halaman web
+-r serving/requirements.txt
+
+# Laporan (laporan/)
+pillow

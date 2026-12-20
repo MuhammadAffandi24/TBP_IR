@@ -19,4 +19,4 @@ Di dev, B2 gagal di multi-hop (0 dari 16 klaim punya bukti asal di 3 teratas) da
 - (−) Latensi naik karena reranker; numerik turun (0,833 → 0,583).
 
 ## Bukti
-`pipeline/b3/README.md`, `runs/retrieval/a2/`, `eval_retrieval.py`; `notes.md` (entri "Kode jersey dibuang…", "B3 selesai").
+`pipeline/b3/README.md`, `runs/retrieval/a2/`, `evaluation/eval_retrieval.py`; `notes.md` (entri "Kode jersey dibuang…", "B3 selesai").

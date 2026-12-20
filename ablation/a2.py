@@ -1,8 +1,8 @@
 """Ablation A2: vektor vs BM25 vs hybrid vs hybrid + reranker, tanpa LLM.
 
-    python ablation_a2.py run --split dev      cari dan simpan peringkat (butuh GPU, tidak butuh server Qdrant)
-    python ablation_a2.py score --split dev    hitung metrik dan selang 95%
-    python ablation_a2.py compare --split test A1: bandingkan varian chunking (setelan final B3)
+    python -m ablation.a2 run --split dev      cari dan simpan peringkat (butuh GPU, tidak butuh server Qdrant)
+    python -m ablation.a2 score --split dev    hitung metrik dan selang 95%
+    python -m ablation.a2 compare --split test A1: bandingkan varian chunking (setelan final B3)
 
 Ablation A1 memakai script yang sama dengan --variant heading|hierarchical (hanya split test,
 karena qrels per varian chunking hanya ada untuk test). Panjang konteks = rata-rata kata 3 bukti teratas.
@@ -19,12 +19,12 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from compare_embedders import bootstrap
-from eval_retrieval import CLAIMS, load_qrels, measure, read_jsonl
+from evaluation.compare_embedders import bootstrap
+from evaluation.eval_retrieval import CLAIMS, load_qrels, measure, read_jsonl
 from pipeline.b3.hybrid import DEPTH, HybridRetriever, Reranker
 from pipeline.retrieval import Embedder
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runs/retrieval/a2"
 POOLS = (10, 20, 30, 50)
 

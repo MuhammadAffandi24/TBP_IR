@@ -20,4 +20,4 @@ PDF: B5 = B4 + LoRA/QLoRA dengan generator, retrieval, dan budget prompt yang sa
 - (−) Dev naik lebih kecil (B5 − B4 = +0,115, p_holm 0,069). Template kalimat latih dan benchmark mirip (≥56/110 klaim test berbagi kerangka kalimat, subjek berbeda), jadi hasil dibaca sebagai adaptasi tugas/format, bukan generalisasi bebas. Latihan hanya 1 run.
 
 ## Bukti
-`train_lora.py`, `runs/lora/b5_v1/` (manifest, train_log), `data_train/lora_v1_stats.json`, `runs/ablation/a4/`, `pipeline/b5/README.md`.
+`pipeline/b5/train_lora.py`, `runs/lora/b5_v1/` (manifest, train_log), `data_train/lora_v1_stats.json`, `runs/ablation/a4/`, `pipeline/b5/README.md`.

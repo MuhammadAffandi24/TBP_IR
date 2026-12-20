@@ -99,11 +99,11 @@ Nilai: macro-F1 dari jawaban akhir, sama seperti B lain. Klaim yang berakhir abs
 | akurasi temporal (33) | 0,394 | 0,687 | 0,444 |
 | akurasi konflik (12) | 0,083 | 0,556 | 0,000 |
 
-B4 - B3: -0,075 (-0,187 s.d. +0,040, p = 0,201). Penurunan di temporal dan konflik berasal dari cek kode, bukan dari pencarian: tanpa cek, macro-F1 test 0,616 (ablation A3, `ablation_a3.py`). Model sering mengisi `nilai_klaim` dengan tanggal dari bukti, bukan nama klub di klaim, sehingga jawaban yang labelnya benar diubah menjadi NOT_ENOUGH_EVIDENCE (53 jawaban dari 3 run). Setelan tidak diubah setelah melihat test.
+B4 - B3: -0,075 (-0,187 s.d. +0,040, p = 0,201). Penurunan di temporal dan konflik berasal dari cek kode, bukan dari pencarian: tanpa cek, macro-F1 test 0,616 (ablation A3, `ablation/a3.py`). Model sering mengisi `nilai_klaim` dengan tanggal dari bukti, bukan nama klub di klaim, sehingga jawaban yang labelnya benar diubah menjadi NOT_ENOUGH_EVIDENCE (53 jawaban dari 3 run). Setelan tidak diubah setelah melihat test.
 
 ## Ablation dari B4
 
-- **A3** cek kode: lihat Hasil di atas (`ablation_a3.py`).
+- **A3** cek kode: lihat Hasil di atas (`ablation/a3.py`).
 - **A6** pencarian tetap (`B4Fixed`, stage `b4_fixed`: tanpa planner, bridge, retry) vs adaptif: test 0,407 vs 0,497 (p = 0,006), selisih hampir seluruhnya dari multi-hop (0,000 vs 0,422) dengan +1,1 panggilan LLM per klaim.
 - **A7** k=6 vs k=3 (dev): 0,521 vs 0,701 (p = 0,0002), token prompt 6.799 vs 5.322 per klaim. k=3 dipertahankan.
 

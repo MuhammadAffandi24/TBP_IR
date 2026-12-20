@@ -1,6 +1,6 @@
 """Audit privasi otomatis: cari pola data pribadi di corpus, keluaran run, dan trace API.
 
-    python privacy_scan.py
+    python -m ablation.privacy
 
 Yang dicek:
 1. Corpus pencarian (data/processed/chunking/*.jsonl): pola PII (telepon Indonesia, email, NIK 16 digit,
@@ -19,7 +19,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runs/ablation/privacy"
 PATTERNS = {
     "telepon": re.compile(r"(?:\+62|\b0)\s?8\d{1,2}[ -]?\d{3,4}[ -]?\d{3,4}\b"),

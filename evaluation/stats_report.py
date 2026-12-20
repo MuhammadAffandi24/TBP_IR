@@ -1,6 +1,6 @@
 """Uji statistik untuk perbandingan utama B0-B5 di satu split, dengan koreksi Holm.
 
-    python stats_report.py --split test
+    python -m evaluation.stats_report --split test
 
 Keluarga perbandingan ditetapkan sebelum melihat hasil: tiap B dibanding induknya
 (B1-B0, B2-B1, B3-B2, B4-B3, B5-B4), plus B5-B0 sebagai efek keseluruhan.
@@ -14,9 +14,9 @@ import argparse
 import json
 from pathlib import Path
 
-from compare_runs import bootstrap_difference, load_runs, randomization_test
+from evaluation.compare_runs import bootstrap_difference, load_runs, randomization_test
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FAMILY = [("b0", "b1"), ("b1", "b2"), ("b2", "b3"), ("b3", "b4"), ("b4", "b5"), ("b5", "b6"), ("b0", "b5")]
 
 

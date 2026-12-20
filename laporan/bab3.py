@@ -2,8 +2,8 @@
 
 Dipanggil dari build_template.py: B.extend(bab3.build(modul_builder)).
 Sumber angka (semua test, rata-rata 3 seed kecuali disebut lain):
-- runs/<b>/test/*/metrics.json (skor lokal score_test.py), runs/stats/test.json (stats_report.py)
-- runs/ablation/cost/test_b0_b1_b2_b3_b4_b5_b6.json (ablation_cost.py), runs/ablation/a1|a3|a4|a5/test.json
+- runs/<b>/test/*/metrics.json (skor lokal evaluation/score_test.py), runs/stats/test.json (evaluation/stats_report.py)
+- runs/ablation/cost/test_b0_b1_b2_b3_b4_b5_b6.json (ablation/cost.py), runs/ablation/a1|a3|a4|a5/test.json
 - runs/ablation/cost/test_b4_fixed_b4.json (A6), runs/ablation/cost/dev_b4_b4_k6.json (A7, dev)
 - runs/retrieval/a2/test_metrics.json, runs/retrieval/a2/test_a1_compare.json
 - runs/ablation/fairness/test.json, runs/ablation/privacy/scan.json, runs/redteam/<run>/ (red-team)

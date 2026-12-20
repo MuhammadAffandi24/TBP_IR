@@ -1,6 +1,6 @@
 """Uji kecil: multilingual-e5-base vs bge-m3 di dev, tanpa LLM.
 
-    python compare_embedders.py
+    python -m evaluation.compare_embedders
 
 Potongan teks, filter tanggal, dan pencariannya (eksak) sama; yang berbeda hanya embedder.
 Hasil: runs/retrieval/embedder/dev.json. Vektor bge-m3: data/index_chunking/fixed_bge-m3/.
@@ -20,10 +20,10 @@ import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-from eval_retrieval import CLAIMS, DEPTH, load_qrels, measure, read_jsonl, without_version
+from evaluation.eval_retrieval import CLAIMS, DEPTH, load_qrels, measure, read_jsonl, without_version
 from pipeline.retrieval import EMBED_MODEL, EMBED_REVISION, rank
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CHUNKS = ROOT / "data/processed/chunking"
 INDEX = ROOT / "data/index_chunking"
 OUT = ROOT / "runs/retrieval/embedder/dev.json"

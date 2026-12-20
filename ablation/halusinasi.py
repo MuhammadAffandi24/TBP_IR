@@ -1,8 +1,8 @@
 """Audit halusinasi manual untuk jawaban SUPPORTED/REFUTED B5 dan B6 (test, seed 1).
 
 Dua langkah:
-  python audit_halusinasi.py buat   -> lembar_audit.xlsx (buta: sistem disembunyikan) + kunci_audit.json
-  python audit_halusinasi.py skor   -> hasil.json (ringkasan per sistem, dibuka dengan kunci)
+  python -m ablation.halusinasi buat   -> lembar_audit.xlsx (buta: sistem disembunyikan) + kunci_audit.json
+  python -m ablation.halusinasi skor   -> hasil.json (ringkasan per sistem, dibuka dengan kunci)
 
 Sumber butir: runs/ablation/halusinasi/sheet.jsonl (50 butir, 25 B5 + 25 B6, diambil acak seed 2026).
 Penilai membaca klaim, kutipan, alasan, dan teks bukti, lalu memilih satu nilai:
@@ -24,7 +24,7 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "runs/ablation/halusinasi"
 SHEET = DIR / "sheet.jsonl"
 XLSX = DIR / "lembar_audit.xlsx"

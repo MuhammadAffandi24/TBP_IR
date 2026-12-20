@@ -1,11 +1,11 @@
 """Kualitas vs biaya untuk ablation A6 (pencarian tetap vs adaptif) dan A7 (anggaran konteks).
 
-    python ablation_cost.py --split dev b4_fixed b4          # A6
-    python ablation_cost.py --split dev b4 b4_k6             # A7
+    python -m ablation.cost --split dev b4_fixed b4          # A6
+    python -m ablation.cost --split dev b4 b4_k6             # A7
 
 Per B (rata-rata atas seed): macro-F1, akurasi per slice, panggilan LLM, token prompt dan keluaran per klaim,
 latensi rata-rata dan p95, serta biaya per jawaban benar (detik dan token prompt). B pertama menjadi
-pembanding: selisih macro-F1 dengan selang 95% dan p, seperti compare_runs.py.
+pembanding: selisih macro-F1 dengan selang 95% dan p, seperti evaluation/compare_runs.py.
 Hasil: runs/ablation/cost/{split}_{b1}_{b2}....json
 """
 
@@ -16,9 +16,9 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from compare_runs import bootstrap_difference, load_runs, randomization_test
+from evaluation.compare_runs import bootstrap_difference, load_runs, randomization_test
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runs/ablation/cost"
 
 

@@ -64,7 +64,7 @@ def evaluate(golds: list[dict], predictions: list[Prediction]) -> dict:
 
 
 def _evidence_metrics(golds: list[dict], predictions: list[Prediction]) -> dict:
-    """Hanya untuk B yang mencari bukti. Recall bukti dihitung terpisah di eval_retrieval.py."""
+    """Hanya untuk B yang mencari bukti. Recall bukti dihitung terpisah di evaluation/eval_retrieval.py."""
     firm = [p for p in predictions if p.label in LABELS[:2]]
     return {
         "retrieval_mean_s": mean(p.retrieval_s for p in predictions),

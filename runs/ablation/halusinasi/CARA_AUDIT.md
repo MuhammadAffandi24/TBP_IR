@@ -23,7 +23,7 @@ Yang dinilai adalah **keterkaitan label + kutipan + alasan dengan teks bukti**, 
 6. Simpan file (tetap .xlsx, jangan ganti nama).
 7. Jalankan dari folder proyek:
    ```
-   python audit_halusinasi.py skor --penilai "Annotator A" --file runs/ablation/halusinasi/lembar_audit_terisi.xlsx
+   python -m ablation.halusinasi skor --penilai "Annotator A" --file runs/ablation/halusinasi/lembar_audit_terisi.xlsx
    ```
    Hasilnya `hasil.json` (ringkasan per B5/B6 + kategori). Kalau ada baris kosong, script menyebut ID-nya.
 8. Kabari Claude → angka dimasukkan ke Subbab 2.9 (metode), 3.7 (hasil), dan butir 3 Kesimpulan.

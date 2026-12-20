@@ -4,6 +4,17 @@ Catatan kerja: keputusan, temuan, dan hal yang perlu diingat. Yang terbaru di at
 
 ---
 
+## 2026-12-20 — Struktur repo dirapikan, README ditulis ulang
+
+- Skrip di root dipindah (git mv, isi kode sama): `ablation_a1..a5.py` → `ablation/a1..a5.py`, `ablation_cost.py` → `ablation/cost.py`, `fairness_report.py` → `ablation/fairness.py`, `privacy_scan.py` → `ablation/privacy.py`, `audit_halusinasi.py` → `ablation/halusinasi.py`; `run_eval`, `score_test`, `eval_retrieval`, `compare_runs`, `compare_embedders`, `stats_report` → `evaluation/`; `train_lora.py` → `pipeline/b5/train_lora.py`; `run_all.log` → `data/manifests/corpus_v1_run.log`.
+- Yang diubah hanya import, `ROOT` (naik satu/dua folder), dan rujukan nama di dokumen. Perintah sekarang `python -m evaluation.run_eval`, `python -m ablation.cost`, dst.
+- Cek: semua modul baru bisa di-import, unittest test_stats/test_chunking/test_redteam lulus (8 tes), dan `stats_report`, `ablation.cost`, `ablation.fairness` dijalankan ulang menghasilkan file yang identik dengan sebelumnya.
+- Manifest run lama dan entri lama di notes ini sengaja tidak diubah karena mencatat perintah yang benar-benar dijalankan saat itu.
+- README ditulis ulang (hasil B0–B6, struktur, cara menjalankan). `requirements.txt` dilengkapi; versi torch 2.15.0, transformers 5.27.1, peft 0.22.0 diambil dari manifest run, sisanya tidak dipin karena versinya tidak tercatat.
+- Laporan final = v7 (hanya perintah di Lampiran yang berubah).
+
+---
+
 ## 2026-12-20 — Gambar 2.2 gaya baru, halaman landscape, nama sampul
 
 - **Gambar 2.2** digambar ulang mengikuti gambar contoh dari pengguna: kartu putih dengan ikon Lucide, garis tipis, tulisan tebal = bagian baru, kolom Keluaran berisi pill "Label", garis putus-putus antarbaris. Kode: `alur_sistem()` di `laporan/figures/make_figures.py` (flowchartmaker, tema teknis, lebar 858 px). Teks terkecil 9,7 pt.

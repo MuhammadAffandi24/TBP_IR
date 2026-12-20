@@ -25,4 +25,4 @@ PDF: B6 = B4/B5 terkuat (dipilih di dev) + structured tool args, **authorization
 - (+) Guard: argumen lolos 99,1%, unsafe 0, budget 0, as_of_violations 0 di test.
 
 ## Bukti
-`pipeline/b6/` (README, tools.py, timeline.py), `ablation_a5.py`, `redteam/`, `tests/test_b6.py`; `notes.md` (entri "Rancangan B6", "B6 dibuat").
+`pipeline/b6/` (README, tools.py, timeline.py), `ablation/a5.py`, `redteam/`, `tests/test_b6.py`; `notes.md` (entri "Rancangan B6", "B6 dibuat").

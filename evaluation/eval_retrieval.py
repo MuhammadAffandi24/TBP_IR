@@ -1,7 +1,7 @@
 """Nilai pencarian bukti saja, tanpa LLM.
 
-    python eval_retrieval.py search --split dev    di mesin GPU: simpan 10 bukti teratas per klaim
-    python eval_retrieval.py score  --split dev    di laptop ini: hitung Recall, MRR, nDCG
+    python -m evaluation.eval_retrieval search --split dev    di mesin GPU: simpan 10 bukti teratas per klaim
+    python -m evaluation.eval_retrieval score  --split dev    di laptop ini: hitung Recall, MRR, nDCG
 
 Kunci dev = potongan asal klaim (draf). Kunci test = qrels dari kutipan annotator.
 """
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = {"dev": ROOT / "benchmark/claims/dev_claims.jsonl", "test": ROOT / "benchmark/test_blind.jsonl"}
 QRELS = ROOT / "benchmark/qrels/fixed_test.tsv"
 DEPTH = 10

@@ -1,6 +1,6 @@
 # Uji statistik BolaCek
 
-Semua perbandingan antar-B memakai klaim yang sama (berpasangan). Skor tiap sistem adalah macro-F1 yang dirata-rata atas 3 seed. Kode: `compare_runs.py` (dua sistem) dan `stats_report.py` (perbandingan utama dengan koreksi Holm). Test: `tests/test_stats.py`.
+Semua perbandingan antar-B memakai klaim yang sama (berpasangan). Skor tiap sistem adalah macro-F1 yang dirata-rata atas 3 seed. Kode: `evaluation/compare_runs.py` (dua sistem) dan `evaluation/stats_report.py` (perbandingan utama dengan koreksi Holm). Test: `tests/test_stats.py`.
 
 ## 1. Selang kepercayaan 95%: paired bootstrap
 

@@ -19,4 +19,4 @@ Klaim "lebih baik" harus punya definisi jelas. Test hanya 110 klaim dan setiap k
 - (−) Kekuatan uji rendah untuk selisih kecil (±0,05).
 
 ## Bukti
-`compare_runs.py`, `stats_report.py`, `docs/uji_statistik.md` (referensi metode).
+`evaluation/compare_runs.py`, `evaluation/stats_report.py`, `docs/uji_statistik.md` (referensi metode).

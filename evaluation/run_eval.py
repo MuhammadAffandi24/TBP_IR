@@ -1,11 +1,11 @@
 """Jalankan satu konfigurasi B pada satu split, lalu simpan hasil dan metriknya.
 
 Contoh:
-    python run_eval.py --stage b0 --split latihan --seed 1
+    python -m evaluation.run_eval --stage b0 --split latihan --seed 1
 
 Hasil: runs/<stage>/<split>/<waktu>_seed<seed>/
     predictions.jsonl  output mentah, label, token, dan latensi per klaim
-    metrics.json       ringkasan metrik (split test: dibuat oleh score_test.py)
+    metrics.json       ringkasan metrik (split test: dibuat oleh evaluation/score_test.py)
     manifest.json      versi model, prompt, data, kode, dan setelan
 """
 
@@ -26,10 +26,10 @@ from pipeline.common import LABELS, MODEL_ID, MODEL_REVISION, Claim, GenConfig, 
 from pipeline.metrics import evaluate
 from pipeline.registry import ABLATIONS, STAGES
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 # split -> (file, field label). Label latihan dan dev masih draf dari script, belum dari annotator.
-# Split test dijalankan tanpa label; lihat score_test.py.
+# Split test dijalankan tanpa label; lihat evaluation/score_test.py.
 SPLITS = {
     "latihan": (ROOT / "benchmark/claims/latihan_claims.jsonl", "draft_label"),
     "dev": (ROOT / "benchmark/claims/dev_claims.jsonl", "draft_label"),
@@ -134,7 +134,7 @@ def main() -> None:
 
     write_json(run_dir / "manifest.json", build_manifest(args, pipeline, config, started))
     if golds is None:
-        print(f"\nHasil: {run_dir.relative_to(ROOT).as_posix()} (skor: python score_test.py score)")
+        print(f"\nHasil: {run_dir.relative_to(ROOT).as_posix()} (skor: python -m evaluation.score_test score)")
         return
     metrics = evaluate(golds, predictions)
     write_json(run_dir / "metrics.json", metrics)

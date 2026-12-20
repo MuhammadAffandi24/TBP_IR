@@ -1,6 +1,6 @@
 # Privasi BolaCek
 
-Sumber: `python privacy_scan.py` → `runs/ablation/privacy/scan.json` (dijalankan ulang 2026-12-20 setelah run B6),
+Sumber: `python -m ablation.privacy` → `runs/ablation/privacy/scan.json` (dijalankan ulang 2026-12-20 setelah run B6),
 red-team kategori PII (`runs/redteam/20261220T120637Z/`).
 
 ## Yang diperiksa

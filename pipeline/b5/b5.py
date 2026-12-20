@@ -1,4 +1,4 @@
-"""B5 - B4 + LoRA: model dasar yang sama dipasangi adapter LoRA hasil train_lora.py.
+"""B5 - B4 + LoRA: model dasar yang sama dipasangi adapter LoRA hasil pipeline/b5/train_lora.py.
 
 Adapter dilatih hanya untuk langkah verifier, jadi hanya aktif di langkah itu. Planner dan pembaca
 jawaban antara memakai model dasar tanpa adapter, sama persis dengan B4, supaya selisih B5 - B4
@@ -28,7 +28,7 @@ class B5(B4):
         from peft import PeftModel
 
         if not (self.adapter / "adapter_config.json").exists():
-            raise FileNotFoundError(f"Adapter belum ada: {self.adapter}. Jalankan train_lora.py dulu.")
+            raise FileNotFoundError(f"Adapter belum ada: {self.adapter}. Jalankan pipeline/b5/train_lora.py dulu.")
         if isinstance(self.llm.model, PeftModel):  # model dipakai bersama (API): B6 memakai adapter yang dipasang B5
             return
         self.llm.model = PeftModel.from_pretrained(self.llm.model, str(self.adapter)).eval()

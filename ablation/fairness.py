@@ -1,7 +1,7 @@
 """Fairness: apakah kinerja sistem merata antar kelompok subjek klaim?
 
-    python fairness_report.py --split test
-    python fairness_report.py --split test --stages b0 b3 b5 b6
+    python -m ablation.fairness --split test
+    python -m ablation.fairness --split test --stages b0 b3 b5 b6
 
 Kelompok subjek diambil dari kolom `groups` dan `entity_type` corpus (diisi saat membangun corpus v1 dari
 config/seed_list.csv), bukan ditebak dari klaim. Dimensi:
@@ -27,9 +27,9 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from compare_runs import load_runs, macro_f1
+from evaluation.compare_runs import load_runs, macro_f1
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = ROOT / "benchmark/claims"
 CORPUS = [ROOT / "data/processed/chunking" / f for f in ("wikipedia_infobox.jsonl", "wikipedia_fixed.jsonl",
                                                          "wikidata.jsonl")]

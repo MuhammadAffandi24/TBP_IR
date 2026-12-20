@@ -1,7 +1,7 @@
 """Pisahkan label test dari mesin yang menjalankan model.
 
-    python score_test.py blind   buat benchmark/test_blind.jsonl (tanpa label) untuk mesin GPU
-    python score_test.py score   hitung metrik semua run test yang belum punya skor
+    python -m evaluation.score_test blind   buat benchmark/test_blind.jsonl (tanpa label) untuk mesin GPU
+    python -m evaluation.score_test score   hitung metrik semua run test yang belum punya skor
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 from pipeline.common import Generation, Prediction
 from pipeline.metrics import evaluate
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "benchmark/test.jsonl"
 BLIND = ROOT / "benchmark/test_blind.jsonl"
 

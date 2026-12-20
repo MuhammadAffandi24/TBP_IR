@@ -87,7 +87,7 @@ Catatan: kita **tidak** mengeluarkan skor keyakinan, jadi kalibrasi tidak diukur
 |---|---|---|---|---|
 | LoRA | B5 | Hu dkk. 2021 (16) | ADA | |
 | QLoRA (kenapa tidak dipakai: bf16 muat di 16 GB) | B5 | Dettmers dkk. 2023 (17) | ADA | |
-| Loss hanya di token jawaban, early stopping val loss | train_lora.py | belum ada rujukan; bisa merujuk praktik instruction tuning (mis. Ouyang dkk. 2022) | BELUM | P3 |
+| Loss hanya di token jawaban, early stopping val loss | pipeline/b5/train_lora.py | belum ada rujukan; bisa merujuk praktik instruction tuning (mis. Ouyang dkk. 2022) | BELUM | P3 |
 | Data latih sintetis dari template, lisensi data | data_train | belum ada rujukan khusus | BELUM | P3 |
 
 ## 7. Agen dan keamanan (B6, A5, red-team) -- belum dibangun

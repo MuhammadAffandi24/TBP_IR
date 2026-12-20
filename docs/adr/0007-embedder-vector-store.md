@@ -18,4 +18,4 @@ B2 membutuhkan dense retrieval untuk teks Indonesia, dengan filter metadata `as_
 - (−) Batas 512 token: 26% potongan artikel `fixed` terpotong ekornya saat di-embed (dicatat).
 
 ## Bukti
-`runs/retrieval/embedder/dev.json`, `compare_embedders.py`; `notes.md` (entri "Gate B2, Qdrant, dan uji embedder").
+`runs/retrieval/embedder/dev.json`, `evaluation/compare_embedders.py`; `notes.md` (entri "Gate B2, Qdrant, dan uji embedder").

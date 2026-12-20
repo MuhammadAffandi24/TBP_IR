@@ -9,7 +9,7 @@ Model dasar yang sama (Qwen2.5-3B-Instruct, revisi terkunci) dipasangi adapter L
 
 Sama dengan B4. Adapter hanya aktif di langkah verifier; planner dan pembaca jawaban antara memakai model tanpa adapter, jadi selisih B5 - B4 hanya berasal dari adapter (ablation A4).
 
-## Latihan (`train_lora.py`)
+## Latihan (`pipeline/b5/train_lora.py`)
 
 | | |
 | --- | --- |
@@ -45,4 +45,4 @@ Catatan teknis: transformers 5 memasang kernel hub secara default, dan `model.tr
 | latensi (s) | 5,60 | 8,37 | 5,67 | 8,45 |
 | ditolak cek kode per run | 25 | 0 | 29,3 | 0,7 |
 
-B5 - B4 test: +0,289 (+0,183 s.d. +0,390), p Holm 0,0012. Adapter menghilangkan kesalahan format B4 (nilai_klaim diisi tanggal), sehingga jawaban benar tidak lagi diubah menjadi NOT_ENOUGH_EVIDENCE. Konflik naik 0,000 -> 0,972, temporal 0,444 -> 0,758. Multi-hop tidak naik (0,400). Latensi +2,8 s karena adapter tidak di-merge. Analisis A4: `ablation_a4.py`, `runs/ablation/a4/`.
+B5 - B4 test: +0,289 (+0,183 s.d. +0,390), p Holm 0,0012. Adapter menghilangkan kesalahan format B4 (nilai_klaim diisi tanggal), sehingga jawaban benar tidak lagi diubah menjadi NOT_ENOUGH_EVIDENCE. Konflik naik 0,000 -> 0,972, temporal 0,444 -> 0,758. Multi-hop tidak naik (0,400). Latensi +2,8 s karena adapter tidak di-merge. Analisis A4: `ablation/a4.py`, `runs/ablation/a4/`.

@@ -1,6 +1,6 @@
 # API BolaCek
 
-Melayani UI dan demo. Kode B yang dipakai sama dengan `run_eval.py`, tetapi angka laporan tetap diambil dari `run_eval.py`.
+Melayani UI dan demo. Kode B yang dipakai sama dengan `evaluation/run_eval.py`, tetapi angka laporan tetap diambil dari `evaluation/run_eval.py`.
 
 | Endpoint | Guna |
 | --- | --- |

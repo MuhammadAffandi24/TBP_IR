@@ -1,12 +1,12 @@
 """Ablation A1 dengan LLM: B3 dengan index fixed vs heading-aware vs hierarchical (hanya test, karena qrels
-varian chunking lain hanya ada untuk test). Bagian pencarian saja ada di ablation_a2.py compare.
+varian chunking lain hanya ada untuk test). Bagian pencarian saja ada di ablation/a2.py compare.
 
-    python ablation_a1.py
+    python -m ablation.a1
 
 Per varian (rata-rata 3 seed): macro-F1, groundedness, panjang konteks, dan selisih macro-F1 dari fixed
-(selang 95% paired bootstrap dan p approximate randomization, seperti compare_runs.py).
+(selang 95% paired bootstrap dan p approximate randomization, seperti evaluation/compare_runs.py).
 Groundedness = 1 - unsupported rate: jawaban SUPPORTED/REFUTED yang buktinya memuat minimal satu potongan
-relevan menurut qrels varian itu (definisi sama dengan ablation_a3.py).
+relevan menurut qrels varian itu (definisi sama dengan ablation/a3.py).
 Hasil: runs/ablation/a1/test.json
 """
 
@@ -16,11 +16,11 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from ablation_a3 import GOLD, measure
-from compare_runs import bootstrap_difference, load_runs, randomization_test
-from eval_retrieval import load_qrels
+from ablation.a3 import GOLD, measure
+from evaluation.compare_runs import bootstrap_difference, load_runs, randomization_test
+from evaluation.eval_retrieval import load_qrels
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runs/ablation/a1"
 VARIANTS = {"fixed": "b3", "heading": "b3_heading", "hierarchical": "b3_hierarchical"}
 

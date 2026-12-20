@@ -53,13 +53,13 @@ MANIFEST = (
 )
 COMMANDS = (
     "# mesin GPU (test tanpa label); ulangi untuk b0..b6 dan seed 1..3",
-    "python run_eval.py --stage b5 --split test --seed 1",
+    "python -m evaluation.run_eval --stage b5 --split test --seed 1",
     "python redteam/run_redteam.py run",
     "# laptop (label test hanya ada di sini)",
-    "python score_test.py score",
-    "python stats_report.py --split test",
-    "python ablation_cost.py --split test b0 b1 b2 b3 b4 b5 b6",
-    "python fairness_report.py --split test",
+    "python -m evaluation.score_test score",
+    "python -m evaluation.stats_report --split test",
+    "python -m ablation.cost --split test b0 b1 b2 b3 b4 b5 b6",
+    "python -m ablation.fairness --split test",
     "python redteam/run_redteam.py report runs/redteam/<folder>",
 )
 

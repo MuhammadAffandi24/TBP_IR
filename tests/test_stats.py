@@ -2,8 +2,8 @@
 
 import unittest
 
-from compare_runs import randomization_test
-from stats_report import holm
+from evaluation.compare_runs import randomization_test
+from evaluation.stats_report import holm
 
 
 def runs(gold, *seeds):

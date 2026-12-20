@@ -20,7 +20,7 @@ Nama kolom infobox berbahasa Inggris diberi padanan Indonesia (`Coach` menjadi `
 
 ## Pemilihan setelan (ablation A2, dev, 72 klaim berbukti)
 
-`python ablation_a2.py run --split dev`, lalu `score`. Hasil: `runs/retrieval/a2/`.
+`python -m ablation.a2 run --split dev`, lalu `score`. Hasil: `runs/retrieval/a2/`.
 
 | | Recall@3 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
 | --- | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Bukti lengkap naik hampir dua kali, tetapi model sering salah membacanya. Contoh
 
 A2 dengan chunking fixed: dense R@3 0,596, BM25 0,600, hybrid 0,602, hybrid+kolom 0,692, setelan B3 0,800. Urutannya sama dengan dev.
 
-A1 (setelan B3, tiap varian dengan qrels-nya sendiri, 85 klaim; `python ablation_a2.py compare --split test`):
+A1 (setelan B3, tiap varian dengan qrels-nya sendiri, 85 klaim; `python -m ablation.a2 compare --split test`):
 
 | | fixed | heading | hierarchical |
 |---|---|---|---|
@@ -96,7 +96,7 @@ A1 (setelan B3, tiap varian dengan qrels-nya sendiri, 85 klaim; `python ablation
 | Recall@5 | 0,896 | 0,898 | 0,837 |
 | kata di 3 bukti | 512 | 330 | 224 (anak) |
 
-Heading setara dengan fixed (R@3 +0,006, -0,041 s.d. +0,055) dengan konteks lebih pendek. Hierarchical lebih buruk (R@5 -0,059, -0,100 s.d. -0,022). Varian B3 dengan index lain (`chunking.py`, stage `b3_heading`, `b3_hierarchical`, hanya untuk ablation), test 3 seed (`ablation_a1.py`): macro-F1 fixed 0,572, heading 0,623, hierarchical 0,654; groundedness 0,914 / 0,913 / 0,869. Selisih dari fixed tidak signifikan (p 0,33 dan 0,14). Setelan tetap fixed.
+Heading setara dengan fixed (R@3 +0,006, -0,041 s.d. +0,055) dengan konteks lebih pendek. Hierarchical lebih buruk (R@5 -0,059, -0,100 s.d. -0,022). Varian B3 dengan index lain (`chunking.py`, stage `b3_heading`, `b3_hierarchical`, hanya untuk ablation), test 3 seed (`ablation/a1.py`): macro-F1 fixed 0,572, heading 0,623, hierarchical 0,654; groundedness 0,914 / 0,913 / 0,869. Selisih dari fixed tidak signifikan (p 0,33 dan 0,14). Setelan tetap fixed.
 
 ## Batasan
 

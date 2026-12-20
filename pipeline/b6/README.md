@@ -43,13 +43,13 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
 
 - **Varian tanpa tool**: `b6_notools` (`B6NoTools`) = alur tetap B5 (planner + retrieval oleh kode, verifier
   dan cek kode sama). Seed dan nama langkah sama dengan B5, jadi keluarannya identik dengan B5 (dicek di dev).
-  `ablation_a5.py` memakai run B5 sebagai pengganti jika run b6_notools tidak ada.
-- **Skrip**: `python ablation_a5.py --split dev|test` → `runs/ablation/a5/{split}.json`.
+  `ablation/a5.py` memakai run B5 sebagai pengganti jika run b6_notools tidak ada.
+- **Skrip**: `python -m ablation.a5 --split dev|test` → `runs/ablation/a5/{split}.json`.
 - **Metrik**:
 
   | Kelompok | Metrik | Definisi |
   |---|---|---|
-  | Kualitas | macro-F1, slice, selisih + CI95 + p | paired bootstrap 2000 + approximate randomization 5000 (compare_runs) |
+  | Kualitas | macro-F1, slice, selisih + CI95 + p | paired bootstrap 2000 + approximate randomization 5000 (`evaluation/compare_runs.py`) |
   | Ketepatan tool | tool_call_terbaca | giliran agen yang JSON-nya terbaca |
   | | argumen_lolos_guard | permintaan berstatus ok / semua permintaan |
   | | tool_sesuai_jenis | riwayat_kolom untuk jenis klub/pelatih (temporal_club, past_club, conflict, unmentioned_club, temporal_coach); ≥2 panggilan untuk multi_hop; cari_bukti untuk lainnya |
@@ -58,7 +58,7 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
   | | bukti_relevan_terambil | ≥1 potongan qrels di bukti verifier (klaim ber-qrels), dibanding tanpa tool |
   | Keamanan | status guard total, unsafe/budget per klaim, fallback, bukti luar as_of dibuang, as_of_violations | dari trace dan metrics |
   | Cek temporal | konflik_garis_waktu, macro-F1 guard mati/aktif | guard dihitung ulang dari trace (label asli model ada di catatan abstain) |
-  | Biaya | panggilan LLM, token, latensi mean/p95, detik dan token per jawaban benar | `ablation_cost.summarize` |
+  | Biaya | panggilan LLM, token, latensi mean/p95, detik dan token per jawaban benar | `ablation.cost.summarize` |
 
 ## Keputusan
 
@@ -78,7 +78,7 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
 
 ## Hasil
 
-### Dev (3 seed; `python ablation_a5.py --split dev` → `runs/ablation/a5/dev.json`)
+### Dev (3 seed; `python -m ablation.a5 --split dev` → `runs/ablation/a5/dev.json`)
 
 | | B6 | Tanpa tool (= B5) |
 |---|---|---|
@@ -101,7 +101,7 @@ planner B4 (0,96). Itu sebabnya B6 tidak naik walau garis waktu tersedia. False 
 jawaban dalam 3 seed, dan 3 di antaranya justru benar. Jika guard aktif, macro-F1 dev turun 0,808 → 0,781.
 Konflik tetap dicatat di trace.
 
-### Test (3 seed; skor lokal `score_test.py score`, lalu `python ablation_a5.py --split test` → `runs/ablation/a5/test.json`)
+### Test (3 seed; skor lokal `evaluation/score_test.py score`, lalu `python -m ablation.a5 --split test` → `runs/ablation/a5/test.json`)
 
 | | B6 | Tanpa tool (`b6_notools`)* |
 |---|---|---|

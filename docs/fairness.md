@@ -1,6 +1,6 @@
 # Fairness BolaCek (test)
 
-Sumber: `python fairness_report.py --split test` → `runs/ablation/fairness/test.json`. Ukuran: akurasi per kelompok
+Sumber: `python -m ablation.fairness --split test` → `runs/ablation/fairness/test.json`. Ukuran: akurasi per kelompok
 (rata-rata 3 seed), selisih antarkelompok dengan selang 95% paired bootstrap. Kelompok dengan n < 10 hanya eksplorasi.
 Komposisi label tiap kelompok tidak sama, jadi sebagian selisih bisa berasal dari komposisi label.
 

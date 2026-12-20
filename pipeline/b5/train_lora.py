@@ -1,7 +1,7 @@
 """Latih adapter LoRA untuk verifier B4 (menjadi B5).
 
-    python train_lora.py --max-steps 20      uji memori dan kecepatan, tidak menyimpan adapter
-    python train_lora.py                     latihan penuh -> runs/lora/b5_v1/
+    python -m pipeline.b5.train_lora --max-steps 20      uji memori dan kecepatan, tidak menyimpan adapter
+    python -m pipeline.b5.train_lora                     latihan penuh -> runs/lora/b5_v1/
 
 Input latihan = pesan verifier B4 apa adanya (prompt, 6 contoh, 3 bukti), dibuat oleh kode B4 sendiri,
 supaya prompt saat latihan dan saat dipakai identik. Loss hanya dihitung di token jawaban.
@@ -25,7 +25,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 from pipeline.b4 import B4  # noqa: E402
 from pipeline.common import MODEL_ID, MODEL_REVISION, Claim  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data_train/lora_v1.jsonl"
 OUT = ROOT / "runs/lora/b5_v1"
 LORA = {"r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "target_modules": "all-linear"}

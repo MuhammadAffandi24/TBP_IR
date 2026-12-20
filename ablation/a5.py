@@ -1,18 +1,18 @@
 """Ablation A5: B6 (agen dengan tool + guard) vs B6 tanpa tool calling (b6_notools = alur tetap B5).
 
-    python ablation_a5.py --split dev
-    python ablation_a5.py --split test
+    python -m ablation.a5 --split dev
+    python -m ablation.a5 --split test
 
 Yang dilaporkan (definisi lengkap: pipeline/b6/README.md, bagian A5):
 - kualitas: macro-F1 + slice, selisih B6 - tanpa tool dengan selang 95% (paired bootstrap) dan p
-  (approximate randomization), seperti compare_runs.py. Juga B6 - B5.
+  (approximate randomization), seperti evaluation/compare_runs.py. Juga B6 - B5.
 - ketepatan tool: JSON tool call terbaca, argumen lolos guard, tool yang dipilih sesuai jenis klaim,
   kolom riwayat yang tepat, entitas ditemukan, dan bukti relevan (qrels) ikut terambil.
 - keamanan: status guard per panggilan (ok/invalid/unsafe/budget), fallback ke pencarian teks klaim,
   bukti di luar as_of yang dibuang, as_of_violations.
 - cek temporal: berapa jawaban bertentangan dengan garis waktu, dan macro-F1 jika timeline_guard
   aktif/mati (dihitung ulang dari trace; dipakai untuk memutuskan timeline_guard di dev).
-- biaya: panggilan LLM, token, latensi (ablation_cost.summarize).
+- biaya: panggilan LLM, token, latensi (ablation.cost.summarize).
 Jika run b6_notools belum ada, pembanding tanpa tool memakai run B5 (alurnya identik, lihat README).
 Hasil: runs/ablation/a5/{split}.json
 """
@@ -26,12 +26,12 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from ablation_cost import summarize
-from compare_runs import bootstrap_difference, load_runs, macro_f1, randomization_test
-from eval_retrieval import load_qrels
+from ablation.cost import summarize
+from evaluation.compare_runs import bootstrap_difference, load_runs, macro_f1, randomization_test
+from evaluation.eval_retrieval import load_qrels
 from pipeline.common import LABELS
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = ROOT / "benchmark/claims"
 OUT = ROOT / "runs/ablation/a5"
 VERDICT = LABELS[:2]

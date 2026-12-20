@@ -1,11 +1,11 @@
 """Ablation A4: B4 tanpa adapter vs B5 (B4 + LoRA di langkah verifier). Planner, pencarian, prompt, dan
 cek kode sama; B5 - B4 hanya efek adapter.
 
-    python ablation_a4.py --split dev
-    python ablation_a4.py --split test
+    python -m ablation.a4 --split dev
+    python -m ablation.a4 --split test
 
 Yang dilaporkan:
-- gain: macro-F1, selang 95% (paired bootstrap) dan p (approximate randomization), seperti compare_runs.py
+- gain: macro-F1, selang 95% (paired bootstrap) dan p (approximate randomization), seperti evaluation/compare_runs.py
 - OOD: akurasi pada jenis klaim yang ada vs tidak ada di data latih LoRA (data_train/lora_v1_stats.json)
 - format: berapa jawaban S/R yang ditolak cek kode, per alasan (masalah utama B4 di test: nilai_klaim)
 - overfit dan resource: kurva loss train/val dan VRAM dari runs/lora/b5_v1
@@ -20,9 +20,9 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from compare_runs import bootstrap_difference, load_runs, randomization_test
+from evaluation.compare_runs import bootstrap_difference, load_runs, randomization_test
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = ROOT / "benchmark/claims"
 LORA = ROOT / "runs/lora/b5_v1"
 OUT = ROOT / "runs/ablation/a4"

@@ -1,13 +1,13 @@
 """Bandingkan dua atau lebih B di split yang sama.
 
-    python compare_runs.py --split dev b0 b1
+    python -m evaluation.compare_runs --split dev b0 b1
 
 Untuk setiap seed dipakai run terbaru. B pertama menjadi pembanding.
 
 Uji statistik (berpasangan per klaim, macro-F1 dirata-rata atas seed):
 - selang 95%: paired bootstrap (Koehn 2004; Berg-Kirkpatrick dkk. 2012)
 - nilai p dua sisi: approximate randomization (Noreen 1989; Riezler & Maxwell 2005; Dror dkk. 2018)
-Koreksi untuk banyak perbandingan sekaligus ada di stats_report.py (Holm 1979).
+Koreksi untuk banyak perbandingan sekaligus ada di evaluation/stats_report.py (Holm 1979).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from statistics import mean, stdev
 from pipeline.common import LABELS
 from pipeline.metrics import INVALID, _f1
 
-RUNS = Path(__file__).resolve().parent / "runs"
+RUNS = Path(__file__).resolve().parents[1] / "runs"
 METRICS = ("macro_f1", "accuracy", "false_confident_rate", "invalid_rate", "format_error_rate", "latency_mean_s")
 
 

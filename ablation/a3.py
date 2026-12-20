@@ -1,6 +1,6 @@
 """Ablation A3: B4 tanpa vs dengan cek verifier, dihitung dari trace run B4 (tanpa GPU, tanpa run baru).
 
-    python ablation_a3.py --split dev
+    python -m ablation.a3 --split dev
 
 Trace B4 menyimpan label dari model sebelum cek kode. "Tanpa cek" = label model itu; "dengan cek" = label akhir B4.
 Hanya cek verifier yang berbeda; planner, pencarian, bukti, dan jawaban model sama persis.
@@ -24,12 +24,12 @@ import re
 from pathlib import Path
 from statistics import mean
 
-from compare_embedders import bootstrap
-from eval_retrieval import load_qrels
+from evaluation.compare_embedders import bootstrap
+from evaluation.eval_retrieval import load_qrels
 from pipeline.common import LABELS
 from pipeline.metrics import _f1
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 GOLD = {"dev": (ROOT / "benchmark/claims/dev_claims.jsonl", "draft_label"), "test": (ROOT / "benchmark/test.jsonl", "label")}
 VERDICT = LABELS[:2]
 

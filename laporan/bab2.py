@@ -1,7 +1,7 @@
 """Isi Bab II laporan BolaCek: dasar teori dan metode digabung, dengan rumus pokok dan gambar.
 
 Dipanggil dari build_template.py: B.extend(bab2.build(modul_builder)).
-Sumber fakta: docs/adr/, notes.md, pipeline/b*/README.md, docs/uji_statistik.md, eval_retrieval.py,
+Sumber fakta: docs/adr/, notes.md, pipeline/b*/README.md, docs/uji_statistik.md, evaluation/eval_retrieval.py,
 pipeline/metrics.py. Rumus dicocokkan dengan paper di papers/md/ (lihat catatan di tiap persamaan).
 """
 from pathlib import Path

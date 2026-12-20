@@ -22,4 +22,4 @@ Di B3, ketika semua bukti asal sudah masuk, jawaban hanya benar 56%: hambatan pi
 - (−) Di test, cek kode menolak 53 jawaban benar karena model menaruh tanggal di nilai_klaim (A3: tanpa cek 0,616, dengan cek 0,497). Masalah format ini yang kemudian diperbaiki LoRA (ADR-0011).
 
 ## Bukti
-`pipeline/b4/README.md`, `ablation_a3.py`, `runs/ablation/`; `notes.md` (entri "Rancangan B4", "B4 selesai", "A1 (dengan LLM), A6, A7").
+`pipeline/b4/README.md`, `ablation/a3.py`, `runs/ablation/`; `notes.md` (entri "Rancangan B4", "B4 selesai", "A1 (dengan LLM), A6, A7").
