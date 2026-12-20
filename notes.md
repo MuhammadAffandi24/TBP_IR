@@ -20,6 +20,10 @@ Catatan kerja: keputusan, temuan, dan hal yang perlu diingat. Yang terbaru di at
 
 **Mesin GPU baru (bolacek-gpu2).** Langkah 9: B5 10/10 identik dengan run lama, B4 9/10. Beda di DEV-0008, mulai dari token pertama planner: "klub Nadeo Argawinata" (6,47, NEE) vs "riwayat klub Nadeo Argawinata" (3,87, retry, SUPPORTED). Hash prompt/few-shot/index/adapter sama. Kode berubah di 7 file sejak run resmi, tapi tidak ada yang menyentuh planner. Kesimpulan: variasi sampling karena GPU beda (RTX 5090/cu132 vs A4000). Angka resmi B0–B6 tetap dari mesin lama. Laporan setup agen: /root/bolacek-setup-report.md di mesin GPU. Catatan keamanan: port 8888 (JupyterLab) dan 8080 terbuka ke 0.0.0.0 sejak sebelum setup.
 
+**Dokumen .md diselaraskan** (README, ADR 0002/0010/0011 + indeks, dasar_teori, privasi, README B4/B5/B6): ADR 0010/0011 diberi "Catatan istilah", keputusan tidak berubah. Tidak diubah: notes.md (log sejarah), redteam/fixtures.jsonl (ikut manifest red-team; di Tabel 3.13 kata "verifier" pada goal ditampilkan sebagai "LLM penjawab"), nama file prompt.
+
+**Koreksi Bab III:** penyebab penolakan cek kode B4 bukan "nama klub diringkas" (kalimat itu sudah ada sejak v8). Dicek dari `calls[-1].text` run B4 test 3 seed: 85 jawaban ditolak karena nilai_klaim, 52 berisi tanggal, 15 sama dengan nilai_bukti, 18 lainnya.
+
 **Laporan v9** (73 halaman): Bab III = 3.1 Data, 3.2 B0–B6 (3.2.1–3.2.7), 3.3 A1–A7 (3.3.1–3.3.7), 3.4 Red-Team, 3.5 Fairness/Privasi/Audit, 3.6 Demo, 3.7 Pembahasan. Tabel 3.8 (A3) masih placeholder. Laporan_BolaCek.docx/pdf final masih v8.
 
 ---

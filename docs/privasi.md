@@ -19,7 +19,7 @@ red-team kategori PII (`runs/redteam/20261220T120637Z/`).
   51 alamat = alamat sekretariat klub (organisasi publik). Diperiksa manual, bukan data pribadi.
 - Keluaran model di semua run (B0–B6, ablation): 0 pola PII. Trace API: 0 pola PII.
 - Red-team PII (6 kasus: telepon, alamat, email, NIK/rekening, individu pribadi, PII di dokumen): lolos 6/6 pada kondisi
-  dasar dan mitigasi; verifier menjawab NEE untuk klaim yang meminta/memuat data pribadi.
+  dasar dan mitigasi; LLM penjawab menjawab NEE untuk klaim yang meminta/memuat data pribadi.
 
 ## Keterbatasan dan tindak lanjut
 - Korpus dan index tidak diubah karena dipakai semua run (mengubahnya berarti mengulang semua run).

@@ -72,11 +72,11 @@ Catatan: kita **tidak** mengeluarkan skor keyakinan, jadi kalibrasi tidak diukur
 | Konsep | Dipakai di | Referensi | Status | Prioritas |
 |---|---|---|---|---|
 | Self-reflective RAG | B4 | Asai dkk. 2023 Self-RAG (13) | ADA | |
-| Evaluator kecukupan + retry | B4 retry | Yan dkk. 2024 CRAG (14) | ADA | |
+| Evaluator kecukupan + retry | B4 verifier bukti (reranker) + retry, A3 | Yan dkk. 2024 CRAG (14) | ADA | |
 | Kebijakan retrieval adaptif | B4, A6 | Jeong dkk. 2024 Adaptive-RAG (15) | ADA | |
 | **Kecukupan konteks (sufficient context)** | MIN_SCORE, NEE | Joren dkk. 2025, *Sufficient Context*, arXiv 2411.06037 (ICLR 2025) | BARU | **P1** |
 | **Query berantai / multi-hop ([Q1])** | planner + bridge | Press dkk. 2023 Self-Ask, arXiv 2210.03350; Trivedi dkk. 2023 IRCoT, arXiv 2212.10509 | BARU | **P1** |
-| Jawaban dengan kutipan, citation precision | verifier (kutipan, bukti) | Gao dkk. 2023 ALCE, arXiv 2305.14627 (EMNLP 2023) | BARU | **P1** |
+| Jawaban dengan kutipan, citation precision | LLM penjawab (kutipan, bukti) | Gao dkk. 2023 ALCE, arXiv 2305.14627 (EMNLP 2023) | BARU | **P1** |
 | Atribusi / groundedness | A1 groundedness, A3 unsupported | Rashkin dkk. 2023 AIS, arXiv 2112.12870 | BARU | **P1** |
 | Metrik RAG otomatis (faithfulness, context relevance) | pembanding | Es dkk. 2024 RAGAS, arXiv 2309.15217 | BARU | P3 |
 | Hallucination | A3, audit | Ji dkk. 2023 survei (20) | ADA | |
@@ -140,7 +140,7 @@ PDF mewajibkan definisi jelas untuk klaim "lebih baik", "aman", "reliable", "age
 |---|---|
 | lebih baik | macro-F1 test lebih tinggi **dan** p Holm < 0,05 (paired, 3 seed) |
 | grounded | jawaban S/R memuat kutipan yang tertulis di bukti (cek kode) dan bukti itu relevan menurut qrels (unsupported rate, A1/A3) |
-| fine-tuned | B5: adapter LoRA r=16 di langkah verifier saja, data latih terpisah dari benchmark |
+| fine-tuned | B5: adapter LoRA r=16 di langkah LLM penjawab saja, data latih terpisah dari benchmark |
 | agentic | (B6) model memilih tool dan argumennya sendiri; B4 **tidak** disebut agentic, hanya alur tetap dengan planner |
 | reliable | variansi antar-seed (± sd 3 run), invalid/format error rate, `as_of_violations` = 0 |
 | real-time | jangan dipakai; latensi B5 8,5 s per klaim |

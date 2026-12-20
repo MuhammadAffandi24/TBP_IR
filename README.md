@@ -16,8 +16,8 @@ Laporan akhir: [`laporan/Laporan_BolaCek.pdf`](laporan/Laporan_BolaCek.pdf).
 | B1 | Prompt terstruktur + 6 contoh | 0,303 | 0,309 | 0,315 | 1 | 4,6 |
 | B2 | Naive RAG (dense e5, 3 bukti) | 0,467 | 0,470 | 0,318 | 1 | 4,9 |
 | B3 | Hybrid BM25 + e5, RRF, reranker, filter versi berlaku | 0,572 | 0,570 | 0,270 | 1 | 4,8 |
-| B4 | Planner + cari ulang + verifier JSON + cek kode | 0,497 | 0,503 | 0,139 | 2,14 | 11,3 |
-| **B5** | **B4 + adapter LoRA pada verifier** | **0,786** | **0,785** | 0,155 | 2,14 | 10,8 |
+| B4 | Planner + verifier bukti (reranker < 4,0 → cari ulang) + LLM penjawab JSON + cek kode | 0,497 | 0,503 | 0,139 | 2,14 | 11,3 |
+| **B5** | **B4 + adapter LoRA pada LLM penjawab** | **0,786** | **0,785** | 0,155 | 2,14 | 10,8 |
 | B6 | Agen terbatas dengan tool dan guard | 0,758 | 0,761 | 0,133 | 3,00 | 15,6 |
 
 Selisih yang signifikan setelah koreksi Holm (paired bootstrap 2000, approximate randomization 5000): B1→B2 (+0,164), B4→B5 (+0,289), dan B0→B5 (+0,454). Sumber angka: [`runs/stats/test.json`](runs/stats/test.json) dan [`runs/ablation/cost/`](runs/ablation/cost/). Pembahasan lengkap ada di Bab III laporan.
@@ -68,7 +68,7 @@ TBP_IR/
 | --- | --- | --- |
 | `a1.py` | A1: chunking fixed vs heading-aware vs hierarchical | `runs/ablation/a1/` |
 | `a2.py` | A2: dense vs BM25 vs hybrid vs hybrid + reranker, tanpa LLM | `runs/retrieval/a2/` |
-| `a3.py` | A3: B4 tanpa vs dengan cek kode pada verifier | `runs/ablation/a3/` |
+| `a3.py` | A3: B4 tanpa vs dengan verifier bukti (`b4_noretry` vs `b4`, `--banding`); juga analisis cek kode B4 dari trace | `runs/ablation/a3/` |
 | `a4.py` | A4: efek adapter LoRA (B4 vs B5) | `runs/ablation/a4/` |
 | `a5.py` | A5: B6 dengan vs tanpa tool | `runs/ablation/a5/` |
 | `cost.py` | A6 (retrieval tetap vs adaptif), A7 (k = 3 vs 6), dan biaya semua B | `runs/ablation/cost/` |

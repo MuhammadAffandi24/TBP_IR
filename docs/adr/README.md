@@ -15,8 +15,8 @@ Sumber: log keputusan di `notes.md` (entri bertanggal) dan README tiap folder `p
 | [0007](0007-embedder-vector-store.md) | multilingual-e5-base + Qdrant (pencarian eksak) | Diterima |
 | [0008](0008-chunking-fixed.md) | Chunking tetap 300 kata untuk semua B | Diterima |
 | [0009](0009-retrieval-hybrid-rerank.md) | B3: BM25 + dense + RRF + reranker bge-v2-m3, 3 bukti | Diterima |
-| [0010](0010-b4-planner-verifier-cek-kode.md) | B4: planner, satu cek kecukupan, verifier mengutip, cek kode | Diterima |
-| [0011](0011-lora-verifier.md) | B5: LoRA bf16 (bukan QLoRA), adapter hanya di langkah verifier | Diterima |
+| [0010](0010-b4-planner-verifier-cek-kode.md) | B4: planner, verifier bukti (reranker) dengan satu cari ulang, LLM penjawab mengutip, cek kode | Diterima |
+| [0011](0011-lora-verifier.md) | B5: LoRA bf16 (bukan QLoRA), adapter hanya di langkah LLM penjawab | Diterima |
 | [0012](0012-b6-agen-terbatas-guard.md) | B6: agen terbatas, 2 tool hanya-baca, guard sebagai otorisasi | Diterima |
 | [0013](0013-uji-statistik.md) | Paired bootstrap + approximate randomization + Holm | Diterima |
 | [0014](0014-serving-lokal.md) | Serving FastAPI lokal (127.0.0.1), tanpa penyedia model eksternal | Diterima |

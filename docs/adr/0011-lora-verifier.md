@@ -1,4 +1,6 @@
-# ADR-0011: B5 LoRA bf16 (bukan QLoRA), adapter hanya di langkah verifier
+# ADR-0011: B5 LoRA bf16 (bukan QLoRA), adapter hanya di langkah LLM penjawab
+
+> **Catatan istilah (2026-12-21):** di laporan dan dokumen proyek, *verifier* B4 = **reranker** (`bge-reranker-v2-m3`): query dengan skor teratas < 4,0 dianggap buktinya belum cukup lalu dicari ulang sekali. Langkah LLM terakhir yang mengutip dan memberi label disebut **LLM penjawab**. Nama di kode tetap (`prompt_verifier_v2.md`, tahap `verify`) karena tercatat di hash run resmi. Keputusan di ADR ini tidak berubah, hanya istilahnya.
 
 **Status:** Diterima (2026-12-20)
 
@@ -7,12 +9,12 @@ PDF: B5 = B4 + LoRA/QLoRA dengan generator, retrieval, dan budget prompt yang sa
 
 ## Keputusan
 - **LoRA bf16**: r = 16, alpha 32, semua layer linear, lr 2e-4, 1 epoch (166 update), checkpoint val loss terbaik.
-- Adapter **hanya aktif di langkah verifier** (`disable_adapter` untuk planner dan jawaban antara), sehingga B5 − B4 murni efek adapter (A4).
+- Adapter **hanya aktif di langkah LLM penjawab** (`disable_adapter` untuk planner dan jawaban antara), sehingga B5 − B4 murni efek adapter (A4).
 - Data latih: 1.500 contoh dari **200 subjek baru** yang tidak ada di korpus, test, dev, atau few-shot; jawaban dibuat dari teks bukti (bukan LLM) dan lolos cek kode B4.
 
 ## Alternatif
 - **QLoRA 4-bit:** tujuannya menghemat memori (Dettmers dkk. 2023); kita tidak kekurangan memori (puncak 8,64 GiB), dan 4-bit mengubah label.
-- **Adapter di semua langkah:** mencampur efek planner dan verifier.
+- **Adapter di semua langkah:** mencampur efek planner dan LLM penjawab.
 - **Data latih dari subjek benchmark:** bocor.
 
 ## Konsekuensi

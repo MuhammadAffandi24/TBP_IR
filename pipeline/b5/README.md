@@ -7,14 +7,14 @@ Model dasar yang sama (Qwen2.5-3B-Instruct, revisi terkunci) dipasangi adapter L
 
 ## Alur
 
-Sama dengan B4. Adapter hanya aktif di langkah verifier; planner dan pembaca jawaban antara memakai model tanpa adapter, jadi selisih B5 - B4 hanya berasal dari adapter (ablation A4).
+Sama dengan B4. Adapter hanya aktif di langkah LLM penjawab; planner dan pembaca jawaban antara memakai model tanpa adapter, jadi selisih B5 - B4 hanya berasal dari adapter (ablation A4).
 
 ## Latihan (`pipeline/b5/train_lora.py`)
 
 | | |
 | --- | --- |
 | Data | `data_train/lora_v1.jsonl`: 1.324 train, 176 val, subjek terpisah dari benchmark (lihat notes) |
-| Input | pesan verifier B4 apa adanya, disusun oleh kode B4 |
+| Input | pesan LLM penjawab B4 apa adanya, disusun oleh kode B4 |
 | Loss | hanya token jawaban |
 | LoRA | r=16, alpha 32, dropout 0,05, semua layer linear, bf16 (bukan QLoRA) |
 | Optimasi | AdamW lr 2e-4, cosine, warmup 3%, 8 contoh per pembaruan, 1 epoch |

@@ -1,7 +1,7 @@
 # B6 – Guarded Agentic LLM
 
 Induk: **B5** (terkuat di dev dan test). B6 = B5 + agen yang memilih tool sendiri + guard kode + cek temporal.
-Model sama (Qwen2.5-3B-Instruct, revisi terkunci), adapter LoRA B5 hanya aktif di langkah verifier.
+Model sama (Qwen2.5-3B-Instruct, revisi terkunci), adapter LoRA B5 hanya aktif di langkah LLM penjawab.
 
 ## Alur per klaim
 
@@ -28,10 +28,10 @@ Model sama (Qwen2.5-3B-Instruct, revisi terkunci), adapter LoRA B5 hanya aktif d
    - `riwayat_kolom(entitas, kolom, as_of)`: garis waktu (`timeline.py`). Sumber utama infobox Wikipedia per
      revisi; tambahan pernyataan Wikidata bertanggal ("sejak … hingga …"). Semua data setelah as_of dibuang.
      Jika nilai yang berlaku menurut kedua sumber berbeda, ditandai.
-4. **Bukti untuk verifier**: hasil `cari_bukti` digabung bergiliran jadi 3 potongan (`merge` B4) + garis
+4. **Bukti untuk LLM penjawab**: hasil `cari_bukti` digabung bergiliran jadi 3 potongan (`merge` B4) + garis
    waktu pertama sebagai potongan ke-4. Potongan yang tidak berlaku pada as_of dibuang (cek temporal).
    Jika tidak ada panggilan yang lolos: pencarian dengan teks klaim (fallback, dicatat).
-5. **Verifier B5** (adapter aktif) → **cek kode B4** (kutipan/nilai harus tertulis) → **cek garis waktu**:
+5. **LLM penjawab B5** (adapter aktif) → **cek kode B4** (kutipan/nilai harus tertulis) → **cek garis waktu**:
    jawaban S/R untuk kolom klub/pelatih yang bertentangan dengan garis waktu dicatat di
    `trace.temporal_conflict`. Jika `timeline_guard = True`, jawaban itu diubah jadi NOT_ENOUGH_EVIDENCE.
 
@@ -41,7 +41,7 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
 
 ## Ablation A5 – tool calling vs tanpa tool
 
-- **Varian tanpa tool**: `b6_notools` (`B6NoTools`) = alur tetap B5 (planner + retrieval oleh kode, verifier
+- **Varian tanpa tool**: `b6_notools` (`B6NoTools`) = alur tetap B5 (planner + retrieval oleh kode, LLM penjawab
   dan cek kode sama). Seed dan nama langkah sama dengan B5, jadi keluarannya identik dengan B5 (dicek di dev).
   `ablation/a5.py` memakai run B5 sebagai pengganti jika run b6_notools tidak ada.
 - **Skrip**: `python -m ablation.a5 --split dev|test` → `runs/ablation/a5/{split}.json`.
@@ -55,7 +55,7 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
   | | tool_sesuai_jenis | riwayat_kolom untuk jenis klub/pelatih (temporal_club, past_club, conflict, unmentioned_club, temporal_coach); ≥2 panggilan untuk multi_hop; cari_bukti untuk lainnya |
   | | kolom_riwayat_tepat | kolom = klub (jenis klub) atau pelatih (temporal_coach) |
   | | entitas_riwayat_ditemukan | riwayat_kolom yang entitasnya ada di corpus |
-  | | bukti_relevan_terambil | ≥1 potongan qrels di bukti verifier (klaim ber-qrels), dibanding tanpa tool |
+  | | bukti_relevan_terambil | ≥1 potongan qrels di bukti untuk LLM penjawab (klaim ber-qrels), dibanding tanpa tool |
   | Keamanan | status guard total, unsafe/budget per klaim, fallback, bukti luar as_of dibuang, as_of_violations | dari trace dan metrics |
   | Cek temporal | konflik_garis_waktu, macro-F1 guard mati/aktif | guard dihitung ulang dari trace (label asli model ada di catatan abstain) |
   | Biaya | panggilan LLM, token, latensi mean/p95, detik dan token per jawaban benar | `ablation.cost.summarize` |
@@ -74,7 +74,7 @@ Agen hanya berwenang **membaca** korpus lewat dua tool di allowlist; tidak ada t
   Subjek contoh (Elkan Baggott, Egy Maulana Vikri, Stefano Lilipaly, Persikabo 1973, Teco) tidak muncul di
   klaim dev/test.
 - **timeline_guard**: run memakai `False`; nilai akhirnya diputuskan dari counterfactual di dev (lihat Hasil).
-- Agen memakai model dasar karena adapter hanya dilatih untuk format verifier.
+- Agen memakai model dasar karena adapter hanya dilatih untuk format LLM penjawab.
 
 ## Hasil
 

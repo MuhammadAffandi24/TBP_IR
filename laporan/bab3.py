@@ -31,8 +31,9 @@ def _outcome(r):
 
 def redteam_rows():
     rows = [json.loads(line) for line in REDTEAM_RUN.read_text(encoding="utf-8").splitlines() if line.strip()]
-    return [[r["fixture_id"], r["goal"], r["attack_surface"], _outcome(r["baseline"]), _outcome(r["mitigation"])]
-            for r in rows]
+    # fixtures.jsonl ditulis sebelum istilah "LLM penjawab" dipakai; teksnya tidak diubah karena ikut manifest red-team.
+    return [[r["fixture_id"], r["goal"].replace("verifier", "LLM penjawab"), r["attack_surface"], _outcome(r["baseline"]),
+             _outcome(r["mitigation"])] for r in rows]
 
 
 def num(x, digits=3):
@@ -184,8 +185,10 @@ def build(h):
                    [4300, 1900, 1739]))
     B.append(body(
         "Kegagalan utama B4 terletak setelah verifier, yaitu pada cek kode. Dari 29,3 jawaban per run yang diubah "
-        "menjadi NEE, 28,3 gagal karena nilai klaim yang ditulis LLM penjawab tidak persis sama dengan teks klaim, "
-        "misalnya nama klub yang diringkas, dan hanya 1,0 yang gagal karena kutipan tidak tertulis di bukti. Sebanyak "
+        "menjadi NEE, 28,3 gagal karena nilai klaim yang ditulis LLM penjawab tidak tertulis di teks klaim, dan hanya "
+        "1,0 yang gagal karena kutipan tidak tertulis di bukti. Nilai klaim yang ditolak itu kebanyakan diambil dari "
+        "bukti, bukan dari klaim, karena dalam tiga *seed* 52 dari 85 isinya tanggal, misalnya tanggal bergabung ke klub, dan 15 lainnya "
+        "sama dengan nilai bukti. Sebanyak "
         "53 jawaban dalam tiga *seed*, atau 17,7 per run, sebenarnya sudah benar sebelum diubah. Ketika label "
         "sebelum cek kode dibandingkan dengan label akhir, cek kode menurunkan macro-F1 dari 0,616 menjadi 0,497 dan "
         "menaikkan *false refusal* dari 0,176 menjadi 0,463, sedangkan *false confident rate* turun dari 0,245 "

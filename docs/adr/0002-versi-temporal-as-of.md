@@ -9,7 +9,7 @@ Klaim dinilai "pada tanggal acuan" (`as_of`). Jika sistem melihat revisi yang te
 - Satu dokumen = satu revisi dari satu halaman atau item. `valid_from` = waktu revisi, `valid_to` = revisi berikutnya di korpus, `exact_valid_to` = edit berikutnya di sumber.
 - B2 (naive RAG) hanya memfilter `valid_from <= as_of` (passage sudah terbit). B3–B6 memfilter `valid_from <= as_of < valid_to` (versi yang berlaku) sebelum ranking. *(Koreksi 2026-12-20: versi awal ADR ini menulis semua B2–B6 memakai filter penuh, padahal B2 hanya sisi kiri; lihat `pipeline/retrieval.py`.)*
 - `as_of` klaim gold dipilih di rentang `[valid_from, exact_valid_to)` supaya isi sumber pasti sesuai revisi.
-- Metrik `as_of_violations` dicatat di setiap run; di B6, bukti di luar `as_of` dibuang lagi sebelum verifier dan `as_of` argumen tool wajib sama dengan tanggal klaim.
+- Metrik `as_of_violations` dicatat di setiap run; di B6, bukti di luar `as_of` dibuang lagi sebelum LLM penjawab dan `as_of` argumen tool wajib sama dengan tanggal klaim.
 
 ## Alternatif
 - **Hanya revisi terbaru + tanggal di teks:** model harus menalar tanggal sendiri dan bocor masa depan.

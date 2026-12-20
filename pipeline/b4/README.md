@@ -1,6 +1,8 @@
 # B4: Self-corrective RAG
 
-Query planner, skor kecukupan bukti, pencarian ulang yang dibatasi, verifier klaim, abstain.
+Query planner, verifier bukti (skor reranker), pencarian ulang yang dibatasi, LLM penjawab, abstain.
+
+Istilah: **verifier** = reranker yang menilai kecukupan bukti per query (skor < 4,0 → cari ulang sekali). **LLM penjawab** = langkah LLM terakhir. File prompt-nya tetap bernama `prompt_verifier_*` karena tercatat di hash run.
 
 - **Induk:** B3 (model, index, dan pencarian sama)
 - **Status:** Kode dan 14 test selesai (`tests/test_b4.py`). Run dev sedang berjalan.
@@ -14,9 +16,9 @@ klaim + as_of
   2. cari query mandiri bersamaan; query yang bergantung menunggu
        ada [Q1]? -> [LLM] baca jawaban Q1 -> isi ke query -> cari
   3. gabungkan jadi 3 bukti
-  4. cek skor bukti per query (reranker, tanpa LLM)
+  4. verifier: cek skor bukti per query (reranker, tanpa LLM)
        skor teratas < 4,0 -> hasil query itu diganti pencarian klaim asli (1x) -> gabungkan lagi
-  5. [LLM] verifier: kutip fakta -> bandingkan -> label + alasan + nomor bukti
+  5. [LLM] LLM penjawab: kutip fakta -> bandingkan -> label + alasan + nomor bukti
        bukti tidak cukup -> NOT_ENOUGH_EVIDENCE (abstain)
 ```
 
@@ -45,7 +47,7 @@ Kolom B4 adalah hasil yang diharapkan, bukan hasil uji.
 - Semua pencarian memakai cara B3: filter versi berlaku, vektor + BM25, RRF, reranker. Reranker berjalan sekali per query.
 - Pembagian 3 tempat bukti: 1 query = 3 teratas; 2 query = teratas Q1, teratas Q2, kedua Q1; 3 query = teratas masing-masing. Potongan identik diganti urutan berikutnya.
 - Bukti yang bertentangan dengan klaim tidak pernah dibuang.
-- Verifier menulis kutipan dan dua nilai sebelum label. Kode lalu mengecek, tanpa LLM: kutipan atau nilai_bukti tertulis di salah satu dari 3 bukti, dan nilai_klaim tertulis di kalimat klaim. Jika SUPPORTED/REFUTED gagal cek, jawaban menjadi NOT_ENOUGH_EVIDENCE.
+- LLM penjawab menulis kutipan dan dua nilai sebelum label. Kode lalu mengecek, tanpa LLM: kutipan atau nilai_bukti tertulis di salah satu dari 3 bukti, dan nilai_klaim tertulis di kalimat klaim. Jika SUPPORTED/REFUTED gagal cek, jawaban menjadi NOT_ENOUGH_EVIDENCE.
 - Jawaban antara (langkah 3) dipakai hanya jika tertulis di bukti; jika tidak, query lanjutan diganti klaim asli.
 
 ## Jika ada yang gagal
@@ -54,7 +56,7 @@ Kolom B4 adalah hasil yang diharapkan, bukan hasil uji.
 | --- | --- |
 | JSON planner rusak | klaim asli menjadi satu-satunya query |
 | Jawaban Q1 kosong | query lanjutan diganti klaim asli |
-| JSON verifier rusak | dihitung sebagai format salah, sama seperti B lain |
+| JSON LLM penjawab rusak | dihitung sebagai format salah, sama seperti B lain |
 
 ## Keputusan dari data dev (sebelum run penuh)
 
@@ -99,11 +101,11 @@ Nilai: macro-F1 dari jawaban akhir, sama seperti B lain. Klaim yang berakhir abs
 | akurasi temporal (33) | 0,394 | 0,687 | 0,444 |
 | akurasi konflik (12) | 0,083 | 0,556 | 0,000 |
 
-B4 - B3: -0,075 (-0,187 s.d. +0,040, p = 0,201). Penurunan di temporal dan konflik berasal dari cek kode, bukan dari pencarian: tanpa cek, macro-F1 test 0,616 (ablation A3, `ablation/a3.py`). Model sering mengisi `nilai_klaim` dengan tanggal dari bukti, bukan nama klub di klaim, sehingga jawaban yang labelnya benar diubah menjadi NOT_ENOUGH_EVIDENCE (53 jawaban dari 3 run). Setelan tidak diubah setelah melihat test.
+B4 - B3: -0,075 (-0,187 s.d. +0,040, p = 0,201). Penurunan di temporal dan konflik berasal dari cek kode, bukan dari pencarian: tanpa cek, macro-F1 test 0,616 (analisis cek kode, `ablation/a3.py`). Model sering mengisi `nilai_klaim` dengan tanggal dari bukti, bukan nama klub di klaim, sehingga jawaban yang labelnya benar diubah menjadi NOT_ENOUGH_EVIDENCE (53 jawaban dari 3 run). Setelan tidak diubah setelah melihat test.
 
 ## Ablation dari B4
 
-- **A3** cek kode: lihat Hasil di atas (`ablation/a3.py`).
+- **A3** verifier bukti: `b4` vs `b4_noretry` (`B4NoRetry`: skor tetap dicatat, tetapi query lemah tidak pernah dicari ulang). Kedua stage di-run ulang di mesin GPU yang sama; skor dengan `python -m ablation.a3 --split test --banding b4_noretry --sejak <stempel>`. Analisis cek kode (tanpa vs dengan, dari trace) tetap ada di `ablation/a3.py` tanpa `--banding` dan dibahas di Subbab 3.2.5 laporan.
 - **A6** pencarian tetap (`B4Fixed`, stage `b4_fixed`: tanpa planner, bridge, retry) vs adaptif: test 0,407 vs 0,497 (p = 0,006), selisih hampir seluruhnya dari multi-hop (0,000 vs 0,422) dengan +1,1 panggilan LLM per klaim.
 - **A7** k=6 vs k=3 (dev): 0,521 vs 0,701 (p = 0,0002), token prompt 6.799 vs 5.322 per klaim. k=3 dipertahankan.
 
