@@ -4,6 +4,17 @@ Catatan kerja: keputusan, temuan, dan hal yang perlu diingat. Yang terbaru di at
 
 ---
 
+## 2026-12-21: Hasil A3 (verifier bukti)
+
+Run di bolacek-gpu2, commit e6ce750, 12 run (b4 dan b4_noretry, dev dan test, seed 1–3), 35 menit. Manifest sama kecuali `min_score`/`retry`. Folder disalin ke laptop lewat scp. Run B4 baru dipindah ke `runs/b4_a3/` karena stats_report, cost, fairness, a4, b4_trace mengambil 3 run terakhir di `runs/b4/` dan akan diam-diam memakai run baru. Test diskor di laptop (`evaluation.score_test score`).
+
+- Test: dengan verifier 0,505, tanpa 0,526; selisih −0,021 (bootstrap −0,055 s.d. +0,005; AR p = 0,208). Dev: 0,702 vs 0,716 (p = 0,351). `runs/ablation/a3/{test,dev}_verifier.json`.
+- Klaim dicari ulang 30/run. Pada klaim itu bukti lebih relevan (ada passage qrels 1,00 vs 0,80, 41 pasang klaim-seed ber-qrels) tetapi akurasi 0,511 vs 0,600. Per label (90 pasang): NEE 0,816 vs 0,898; SUPPORTED 0,222 vs 0,444; REFUTED 0,087 vs 0,087. Pada klaim non-NEE, NEE dari LLM sendiri 10 vs 3, NEE dari cek kode 25 vs 22.
+- Penafsiran di laporan: kenaikan A6 berasal dari planner, bukan cari ulang. Verifier tetap dipakai karena dipilih di dev sebelum test dan selisihnya tidak signifikan.
+- B4 ulang di mesin baru 0,505 vs resmi 0,497.
+
+---
+
 ## 2026-12-21: Verifier = reranker, Bab III ikut struktur PDF, mesin GPU baru
 
 **Keputusan pengguna.** Verifier B4 adalah *reranker* (bge-reranker-v2-m3). Skor teratas query < 4,0 berarti bukti belum cukup, lalu cari ulang sekali dengan teks klaim (bounded repair). Langkah LLM terakhir disebut "LLM penjawab", bukan verifier. Sistem tidak berubah, hanya istilah. Nama di kode (`prompt_verifier_v2`, tahap `verify`) sengaja tidak diganti karena ikut hash run resmi.

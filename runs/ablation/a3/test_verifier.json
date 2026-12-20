@@ -1,0 +1,39 @@
+{
+  "tanpa verifier": {
+    "macro_f1": 0.5258759765116592,
+    "accuracy": 0.5363636363636364,
+    "unsupported_rate": 0.07725546058879393,
+    "verdict_rate": 0.4727272727272727,
+    "false_refusal_rate": 0.40784313725490196,
+    "false_confident_rate": 0.14848484848484847,
+    "cari_ulang_per_run": 0
+  },
+  "dengan verifier": {
+    "macro_f1": 0.504991155004955,
+    "accuracy": 0.5121212121212121,
+    "unsupported_rate": 0.08724580939850027,
+    "verdict_rate": 0.45454545454545453,
+    "false_refusal_rate": 0.4470588235294118,
+    "false_confident_rate": 0.14242424242424243,
+    "cari_ulang_per_run": 30
+  },
+  "selisih_dengan_minus_tanpa": {
+    "macro_f1": -0.020884821506704232,
+    "macro_f1_ci95": [
+      -0.054864706428333354,
+      0.004648366220049827
+    ],
+    "p": 0.20795840831833634,
+    "akurasi": -0.024242424242424242,
+    "akurasi_ci95": [
+      -0.06060606060606061,
+      0.0030303030303030303
+    ]
+  },
+  "klaim_dicari_ulang": {
+    "n_per_run": 30.0,
+    "label_berubah": 0.2,
+    "akurasi_dengan": 0.5111111111111111,
+    "akurasi_tanpa": 0.6
+  }
+}

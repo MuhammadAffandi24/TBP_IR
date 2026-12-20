@@ -14,7 +14,9 @@ def build(h):
         "(p = 0,025). Filter versi berlaku dan *reranker* pada B3 menaikkan macro-F1 menjadi 0,572 serta akurasi klaim "
         "temporal dari 0,39 menjadi 0,69, walaupun kenaikan terhadap B2 belum signifikan. *Planner*, verifier bukti, "
         "dan cek kode pada B4 menurunkan proporsi jawaban yakin yang salah dari 0,270 menjadi 0,139, tetapi macro-F1-nya turun "
-        "menjadi 0,497 karena model 3B sering gagal memenuhi format kutipan.",
+        "menjadi 0,497 karena model 3B sering gagal memenuhi format kutipan. Verifier bukti dengan cari ulang "
+        "terbatas tidak menaikkan macro-F1 B4 (selisih −0,021, p = 0,21), sehingga sumbangan pencarian adaptif "
+        "berasal dari *planner*.",
         "*Fine-tuning* LoRA pada LLM penjawab (B5) memberi kenaikan terbesar dengan macro-F1 0,786, atau +0,289 terhadap "
         "B4 dan +0,454 terhadap B0, dan keduanya signifikan setelah koreksi Holm. Agen dengan *tool calling* (B6) "
         "mencapai 0,758 dan tidak berbeda signifikan dari B5 (selisih −0,028, selang 95% [−0,092; 0,042]), padahal "

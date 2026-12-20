@@ -105,7 +105,7 @@ B4 - B3: -0,075 (-0,187 s.d. +0,040, p = 0,201). Penurunan di temporal dan konfl
 
 ## Ablation dari B4
 
-- **A3** verifier bukti: `b4` vs `b4_noretry` (`B4NoRetry`: skor tetap dicatat, tetapi query lemah tidak pernah dicari ulang). Kedua stage di-run ulang di mesin GPU yang sama; skor dengan `python -m ablation.a3 --split test --banding b4_noretry --sejak <stempel>`. Analisis cek kode (tanpa vs dengan, dari trace) tetap ada di `ablation/a3.py` tanpa `--banding` dan dibahas di Subbab 3.2.5 laporan.
+- **A3** verifier bukti: `b4` vs `b4_noretry` (`B4NoRetry`: skor tetap dicatat, tetapi query lemah tidak pernah dicari ulang). Kedua stage di-run ulang di mesin GPU baru (commit e6ce750); run B4-nya disimpan di `runs/b4_a3/` agar tidak menggantikan run B4 resmi. Skor: `python -m ablation.a3 --split test --stage b4_a3 --banding b4_noretry`. Hasil test: dengan verifier 0,505, tanpa 0,526 (selisih −0,021, selang 95% −0,055 s.d. +0,005, p = 0,21); dev 0,702 vs 0,716. Analisis cek kode (tanpa vs dengan, dari trace) tetap ada di `ablation/a3.py` tanpa `--banding` dan dibahas di Subbab 3.2.5 laporan.
 - **A6** pencarian tetap (`B4Fixed`, stage `b4_fixed`: tanpa planner, bridge, retry) vs adaptif: test 0,407 vs 0,497 (p = 0,006), selisih hampir seluruhnya dari multi-hop (0,000 vs 0,422) dengan +1,1 panggilan LLM per klaim.
 - **A7** k=6 vs k=3 (dev): 0,521 vs 0,701 (p = 0,0002), token prompt 6.799 vs 5.322 per klaim. k=3 dipertahankan.
 

@@ -40,6 +40,10 @@ def num(x, digits=3):
     return f"{x:.{digits}f}".replace(".", ",")
 
 
+def signed(x, digits=3):
+    return ("+" if x >= 0 else "\u2212") + num(abs(x), digits)
+
+
 def build(h):
     B = []
     body, heading, table, guide = h.body, h.heading, h.table, h.guide
@@ -310,12 +314,30 @@ def build(h):
                  num(dengan["cari_ulang_per_run"], 1)]]
         B.append(table("3.8", "Ablation A3, B4 tanpa dan dengan verifier bukti (test, 3 seed)",
                        ["Ukuran", "Tanpa verifier", "Dengan verifier (B4)"], rows, [3939, 2000, 2000]))
-        low, high = sel["akurasi_ci95"]
-        B.append(guide(
-            f"Tulis pembahasan A3 dari angka ini: selisih macro-F1 {num(sel['macro_f1'])}, selisih akurasi "
-            f"{num(sel['akurasi'])} ({num(low)} s.d. {num(high)}); pada {num(retried['n_per_run'], 1)} klaim per run "
-            f"yang dicari ulang, label berubah {num(retried['label_berubah'])}, akurasi dengan "
-            f"{num(retried['akurasi_dengan'])} vs tanpa {num(retried['akurasi_tanpa'])}."))
+        low, high = sel["macro_f1_ci95"]
+        B.append(body(
+            f"Verifier bukti beserta cari ulangnya tidak menaikkan ketepatan B4. Macro-F1 dengan verifier "
+            f"{num(dengan['macro_f1'])}, sedangkan tanpa verifier {num(tanpa['macro_f1'])}, sehingga selisihnya "
+            f"{signed(sel['macro_f1'])} dengan selang 95% {signed(low)} s.d. {signed(high)} "
+            f"(p = {num(sel['p'], 2)}). Arah yang sama terlihat pada dev, yaitu 0,702 dengan verifier dan 0,716 tanpa "
+            f"verifier. Run B4 ulang ini mencapai {num(dengan['macro_f1'])} pada test, dekat dengan run B4 resmi "
+            f"(0,497), sehingga perbandingan di mesin baru tetap mewakili B4 yang dilaporkan pada Subbab 3.2.5."))
+        B.append(body(
+            "Verifier memicu cari ulang pada 30 klaim per run, dan pada klaim-klaim itu cari ulang memang memperbaiki "
+            "bukti. Dari klaim yang dicari ulang dan memiliki qrels, semua mendapat minimal satu passage relevan "
+            "dengan cari ulang, dibandingkan 0,80 tanpa cari ulang. Akurasinya justru turun dari 0,600 menjadi 0,511 "
+            "dan *unsupported claim rate* naik dari 0,077 menjadi 0,087. Pada klaim berlabel NEE, bukti baru itu "
+            "membuat LLM penjawab lebih sering memberi vonis, sedangkan pada klaim berlabel SUPPORTED atau REFUTED, "
+            "LLM penjawab lebih sering menjawab NEE sendiri, 10 kali dibandingkan 3 kali dalam tiga *seed*, di luar "
+            "jawaban yang ditolak cek kode. Jumlah klaim per kelompok kecil, sehingga pola ini dibaca sebagai "
+            "pengamatan, tetapi temuan tersebut menunjukkan bahwa model 3B belum memanfaatkan bukti yang lebih "
+            "relevan dengan baik."))
+        B.append(body(
+            "Hasil A3 juga memperjelas A6. Kenaikan retrieval adaptif sebesar 0,090 terhadap pencarian tetap tidak "
+            "berasal dari cari ulang, karena cari ulang sendiri tidak memberi kenaikan, sehingga sumbangannya datang "
+            "dari *planner* yang memecah klaim, terutama pada klaim multi_hop. Verifier tetap dipertahankan pada B4 "
+            "dan B5 karena setelan ini dipilih pada dev sebelum test, dan selisihnya terhadap varian tanpa verifier "
+            "tidak signifikan."))
     else:
         B.append(guide("Tabel 3.8 dan pembahasan A3 diisi setelah run b4 dan b4_noretry (dev dan test, seed 1–3) "
                        "selesai di mesin GPU dan diskor dengan python -m ablation.a3 --split test --banding b4_noretry"))
@@ -501,7 +523,8 @@ def build(h):
         "Rumusan masalah pertama menanyakan pengaruh *retrieval* dan verifikasi bukti terhadap ketepatan. Bukti dari "
         "korpus bertanggal menaikkan macro-F1 secara signifikan (B2 terhadap B1), sedangkan filter versi berlaku dan "
         "*reranker* pada B3 menaikkan akurasi klaim temporal dari 0,394 menjadi 0,687. Retrieval adaptif B4 menaikkan "
-        "macro-F1 dibandingkan pencarian tetap (A6), tetapi cek kode menolak terlalu banyak jawaban benar dari model "
+        "macro-F1 dibandingkan pencarian tetap (A6) melalui *planner*, sedangkan verifier bukti dengan cari ulang "
+        "tidak memberi kenaikan (A3) walaupun bukti yang diambilnya lebih relevan. Cek kode menolak terlalu banyak jawaban benar dari model "
         "dasar 3B, sehingga macro-F1 B4 berada di bawah B3 walaupun jawaban yakin yang salah turun hampir separuhnya."))
     B.append(body(
         "Rumusan masalah kedua terjawab dengan dua arah yang berbeda. *Fine-tuning* LoRA pada LLM penjawab (B5) "

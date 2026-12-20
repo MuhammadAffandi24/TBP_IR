@@ -5,7 +5,10 @@ dianggap buktinya belum cukup dan dicari ulang sekali dengan teks klaim (bounded
 b4_noretry (pipeline.b4.B4NoRetry), yang sama persis dengan B4 kecuali cari ulang itu. Kedua stage harus di-run
 di mesin dan commit yang sama; --sejak memilih run yang dibuat pada atau setelah stempel waktu itu.
 
-    python -m ablation.a3 --split test --banding b4_noretry --sejak 20261221
+    python -m ablation.a3 --split test --stage b4_a3 --banding b4_noretry
+
+Run B4 untuk A3 disimpan di runs/b4_a3/ (bukan runs/b4/) supaya skrip lain yang membaca 3 run B4 terakhir
+tetap memakai run B4 resmi.
 
 Cek kode (dipakai di Subbab B4 sebagai kegagalan): dihitung dari trace run B4 tanpa run baru. Trace B4 menyimpan
 label dari LLM penjawab sebelum cek kode. "Tanpa cek" = label itu; "dengan cek" = label akhir B4.
@@ -31,6 +34,8 @@ from pathlib import Path
 from statistics import mean
 
 from evaluation.compare_embedders import bootstrap
+from evaluation.compare_runs import bootstrap_difference, randomization_test
+from evaluation.compare_runs import load_runs as load_scored
 from evaluation.eval_retrieval import load_qrels
 from pipeline.common import LABELS
 from pipeline.metrics import _f1
@@ -137,8 +142,12 @@ def compare_stages(args) -> None:
             for c in claims]
     low, high = bootstrap(diff)
     f1_diff = summary["dengan verifier"]["macro_f1"] - summary["tanpa verifier"]["macro_f1"]
-    summary["selisih_dengan_minus_tanpa"] = {"macro_f1": f1_diff, "akurasi": mean(diff),
-                                             "akurasi_ci95": [low, high]}
+    # Uji macro-F1 sama seperti ablation lain: paired bootstrap 2000 dan approximate randomization 5000.
+    base, other = load_scored(args.banding, args.split), load_scored(args.stage, args.split)
+    f1_low, f1_high = bootstrap_difference(base, other)
+    _, p_value = randomization_test(base, other)
+    summary["selisih_dengan_minus_tanpa"] = {"macro_f1": f1_diff, "macro_f1_ci95": [f1_low, f1_high], "p": p_value,
+                                             "akurasi": mean(diff), "akurasi_ci95": [low, high]}
     # Klaim yang dicari ulang saja: di sinilah kedua stage boleh berbeda.
     retried = [(c, w[c], o[c]) for w, o in zip(with_, without) for c in claims if w[c]["trace"].get("retry")]
     summary["klaim_dicari_ulang"] = {
