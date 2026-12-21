@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  STAGES, STAGE_NAME, clubName, clubNote, dec, fmt, fmtShort, kitOf, load, sameName, shortTitle, snapIndex, stadiumPhoto,
+  STAGES, STAGE_NAME, clubName, clubNote, dec, fmt, fmtShort, kitOf, lastClub, load, sameName, shortTitle, snapIndex, stadiumPhoto,
 } from "./data.js";
-import { Crest, Cutout, Pitch, TimeMachine, Verdict, facts, usePeriods } from "./ui.jsx";
+import { Crest, Cutout, Pitch, TimeMachine, Verdict, facts, useClubStatus, usePeriods } from "./ui.jsx";
 
 const FEATURED = ["rizky-ridho", "shayne-pattynama", "asnawi-mangkualam", "marselino-ferdinan", "jordi-amat", "witan-sulaeman",
   "yakob-sayuri", "ramadhan-sananta", "marc-klok", "saddil-ramdani"];
@@ -25,10 +25,20 @@ function Stats({ subject, date }) {
   return <dl className="stats">{rows.map(([k, v]) => <div key={k}><dd key={v}>{v}</dd><dt>{k}</dt></div>)}</dl>;
 }
 
-function ClubNow({ snap, children }) {
+function ClubNow({ subject, snap, children }) {
+  const byRev = useClubStatus(subject);
+  const info = byRev?.[snap?.rev];
+  const idle = info?.status === "free_agent" || info?.status === "pensiun";
+  const text = !snap ? (byRev ? "Artikel belum ada di dataset" : "Belum ada data")
+    : idle ? info.label
+      : info?.status === "data_gagal_terbaca" ? `${clubName(info.klub)} (dipulihkan)`
+        : clubName(snap.club) || "Klub tidak tercatat";
   return (
-    <p className="club" key={snap?.club ?? "-"}>
-      {snap ? clubName(snap.club) || "Klub tidak tercatat" : "Belum ada data"}{children}
+    <p className={`club ${idle ? "idle" : ""}`} key={text}>
+      {info?.perlu_dicek && <span className="warn" role="img" aria-label="Perlu dicek" title={info.catatan_cek}>⚠️ </span>}
+      {text}
+      {idle && info.klub_terakhir && <small>Klub terakhir: {lastClub(info)}</small>}
+      {children}
     </p>
   );
 }
@@ -51,7 +61,7 @@ export function Home({ app, subjects, media, claims, go }) {
           <Cutout key={player.id} media={media} subject={player} className="hero-man" />
           <div className="hero-now" aria-live="polite">
             <p className="who">{player.title}</p>
-            <ClubNow snap={snap} />
+            <ClubNow subject={player} snap={snap} />
             {snap?.pos && <p className="sub">{snap.pos}{/^\d+$/.test(snap.no ?? "") ? `, nomor ${snap.no}` : ""}</p>}
             <Stats subject={player} date={date} />
           </div>
@@ -220,8 +230,10 @@ function Career({ subject, date }) {
 export function Profile({ id, app, subjects, media, claims }) {
   const subject = subjects.find((s) => s.id === id);
   const periods = usePeriods(subject);
+  const byRev = useClubStatus(subject);
   if (!subject) return <Missing />;
   const snap = subject.snaps[snapIndex(subject, app.date)];
+  const status = byRev?.[snap?.rev]?.status;
   const mine = claims.filter((c) => c.subject === id);
   return (
     <main>
@@ -233,8 +245,8 @@ export function Profile({ id, app, subjects, media, claims }) {
           </div>
           <Cutout media={media} subject={subject} className="hero-man" />
           <div className="hero-now" aria-live="polite">
-            <ClubNow snap={snap} />
-            {clubNote(snap?.club) && <p className="sub">{clubNote(snap.club)}</p>}
+            <ClubNow subject={subject} snap={snap} />
+            {(!status || status === "ada_klub") && clubNote(snap?.club) && <p className="sub">{clubNote(snap.club)}</p>}
             <Stats subject={subject} date={app.date} />
           </div>
         </div>
@@ -369,7 +381,7 @@ export function Result({ id, app, subjects, media }) {
         </div>
         {player && (
           <div className="now-row">
-            <ClubNow snap={snap}>
+            <ClubNow subject={subject} snap={snap}>
               {vs && snap?.club && periods.some((p) => p.name && (sameName(p.name, vs[2]) || sameName(p.name, vs[1])))
                 && <small>{sameName(vs[2], clubName(snap.club)) ? "Sama dengan klaim" : "Beda dengan klaim"}</small>}
             </ClubNow>

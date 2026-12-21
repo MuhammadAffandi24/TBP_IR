@@ -50,8 +50,8 @@ export function MusicPlayer() {
     return () => removeEventListener("pointerdown", away);
   }, []);
 
-  if (!songs.length) return null;
-  const song = songs[index];
+  // AbortError: di-skip sebelum sempat berbunyi. NotAllowedError: browser menunggu interaksi pengunjung.
+  const onError = (e) => !["AbortError", "NotAllowedError"].includes(e.name) && setFailed(true);
   const start = (to) => {
     const i = (to + songs.length) % songs.length; // setelah lagu terakhir kembali ke lagu pertama
     setIndex(i);
@@ -59,13 +59,32 @@ export function MusicPlayer() {
     audio.current.src = `./music/${encodeURIComponent(songs[i].file)}`;
     audio.current.play().then(
       () => setToast({ ...songs[i], id: Date.now() }),
-      (e) => e.name !== "AbortError" && setFailed(true), // AbortError: di-skip sebelum sempat berbunyi
+      onError,
     );
   };
+
+  // Putar saat halaman dibuka. Jika browser memblokir suara, mulai pada klik, ketukan, atau tombol pertama.
+  useEffect(() => {
+    if (!songs.length) return undefined;
+    const a = audio.current;
+    const events = ["pointerup", "click", "keydown"];
+    const stop = () => events.forEach((n) => removeEventListener(n, first, true));
+    const first = (e) => {
+      if (box.current?.contains(e.target)) stop(); // tombol pemutar mengurus dirinya sendiri
+      else if (a.paused) start(0);
+    };
+    events.forEach((n) => addEventListener(n, first, true));
+    a.addEventListener("playing", stop, { once: true });
+    start(0);
+    return () => { stop(); a.removeEventListener("playing", stop); };
+  }, [songs]);
+
+  if (!songs.length) return null;
+  const song = songs[index];
   const toggle = () => {
     const a = audio.current;
     if (!a.src || failed) start(index);
-    else if (a.paused) a.play().catch(() => setFailed(true));
+    else if (a.paused) a.play().catch(onError);
     else a.pause();
   };
   return (

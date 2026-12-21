@@ -1,0 +1,5117 @@
+{
+ "versi": "2026-12-21",
+ "sumber": "status_klub_pemain_frontend.csv",
+ "catatan": "Kunci = rev (id revisi Wikipedia), sama dengan snaps[].rev di subjects.json. Periode sebelum snaps[0].from = tidak_ada_data.",
+ "by_rev": {
+  "14508801": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "16747262": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17213285": {
+   "status": "ada_klub",
+   "label": "Persipura Jayapura",
+   "klub": "Persipura Jayapura",
+   "klub_terakhir": null,
+   "tahun_karier": "2005–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "17231199": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17247119": {
+   "status": "ada_klub",
+   "label": "Swansea City",
+   "klub": "Swansea City",
+   "klub_terakhir": null,
+   "tahun_karier": "2013–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17259625": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17259713": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17259737": {
+   "status": "ada_klub",
+   "label": "PS TIRA",
+   "klub": "PS TIRA",
+   "klub_terakhir": null,
+   "tahun_karier": "2015–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17259854": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "PSIM Yogyakarta (2019)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17271136": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2017",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17271174": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17274787": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17276996": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17277582": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17293790": {
+   "status": "ada_klub",
+   "label": "Fiorentina",
+   "klub": "Fiorentina",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17294135": {
+   "status": "ada_klub",
+   "label": "Kalteng Putra",
+   "klub": "Kalteng Putra",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17322153": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17357214": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17361371": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17366383": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17407781": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17489621": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2011-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17537769": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2020",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17547987": {
+   "status": "ada_klub",
+   "label": "Lechia Gdańsk",
+   "klub": "Lechia Gdańsk",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17600896": {
+   "status": "ada_klub",
+   "label": "Persija",
+   "klub": "Persija",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17630249": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17638002": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2020-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17638007": {
+   "status": "ada_klub",
+   "label": "FK Radnik Surdulica",
+   "klub": "FK Radnik Surdulica",
+   "klub_terakhir": null,
+   "tahun_karier": "2020-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17684221": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2017– sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17688097": {
+   "status": "ada_klub",
+   "label": "Ipswich Town",
+   "klub": "Ipswich Town",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17737075": {
+   "status": "ada_klub",
+   "label": "Persija",
+   "klub": "Persija",
+   "klub_terakhir": null,
+   "tahun_karier": "2020",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "17755556": {
+   "status": "ada_klub",
+   "label": "Madura United",
+   "klub": "Madura United",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–2020",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18086143": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18158111": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18169744": {
+   "status": "ada_klub",
+   "label": "Kalteng Putra",
+   "klub": "Kalteng Putra",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18244202": {
+   "status": "ada_klub",
+   "label": "Persipura Jayapura",
+   "klub": "Persipura Jayapura",
+   "klub_terakhir": null,
+   "tahun_karier": "2005–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "18326287": {
+   "status": "ada_klub",
+   "label": "Fiorentina",
+   "klub": "Fiorentina",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18338063": {
+   "status": "ada_klub",
+   "label": "Swansea City",
+   "klub": "Swansea City",
+   "klub_terakhir": null,
+   "tahun_karier": "2013–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18399042": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2017",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18402555": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18434390": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18437427": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18449754": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18471138": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18472059": {
+   "status": "ada_klub",
+   "label": "Lechia Gdańsk",
+   "klub": "Lechia Gdańsk",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18502926": {
+   "status": "data_gagal_terbaca",
+   "label": "Bhayangkara (dipulihkan)",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": "sumber: parameter currentclub dihapus",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18503493": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18530371": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18534472": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18538136": {
+   "status": "ada_klub",
+   "label": "SC Cambuur",
+   "klub": "SC Cambuur",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18539215": {
+   "status": "ada_klub",
+   "label": "RANS Cilegon FC",
+   "klub": "RANS Cilegon FC",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18555664": {
+   "status": "ada_klub",
+   "label": "Ansan Greeners",
+   "klub": "Ansan Greeners",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18560512": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18563093": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18565400": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18565420": {
+   "status": "ada_klub",
+   "label": "King's Lynn Town(pinjaman dari Ipswich Town)",
+   "klub": "King's Lynn Town(pinjaman dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18568693": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2020",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18570594": {
+   "status": "ada_klub",
+   "label": "Radnik Surdulica",
+   "klub": "Radnik Surdulica",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18571021": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18571624": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–2021",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18585090": {
+   "status": "data_gagal_terbaca",
+   "label": "Bali United (dipulihkan)",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "sumber: header infobox terhapus (kemungkinan vandalisme)",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18588774": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18593233": {
+   "status": "data_gagal_terbaca",
+   "label": "Persib Bandung (dipulihkan)",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "sumber: seluruh infobox hilang di revisi ini",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "18914526": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19048137": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19050010": {
+   "status": "ada_klub",
+   "label": "SC Cambuur",
+   "klub": "SC Cambuur",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19154920": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19290866": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19349043": {
+   "status": "ada_klub",
+   "label": "Kalteng Putra",
+   "klub": "Kalteng Putra",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19428987": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19430704": {
+   "status": "ada_klub",
+   "label": "Persikabo 1973",
+   "klub": "Persikabo 1973",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19435534": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19477057": {
+   "status": "ada_klub",
+   "label": "F.C Copenhagen",
+   "klub": "F.C Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19493309": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "19545423": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19545482": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19551602": {
+   "status": "data_gagal_terbaca",
+   "label": "FK Senica (dipulihkan)",
+   "klub": "FK Senica",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": "sumber: currentclub dikosongkan editor",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19553125": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19564526": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19582034": {
+   "status": "ada_klub",
+   "label": "K.A.S. Eupen",
+   "klub": "K.A.S. Eupen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19583410": {
+   "status": "ada_klub",
+   "label": "Ansan Greeners",
+   "klub": "Ansan Greeners",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19587429": {
+   "status": "ada_klub",
+   "label": "Sabah F.A",
+   "klub": "Sabah F.A",
+   "klub_terakhir": null,
+   "tahun_karier": "2021",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19600557": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19601032": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19603629": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19604827": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19610904": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19613266": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19615192": {
+   "status": "ada_klub",
+   "label": "Lechia Gdańsk",
+   "klub": "Lechia Gdańsk",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19615846": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2017",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19616518": {
+   "status": "ada_klub",
+   "label": "King's Lynn Town(pinjaman dari Ipswich Town)",
+   "klub": "King's Lynn Town(pinjaman dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19618049": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19619407": {
+   "status": "ada_klub",
+   "label": "RANS Cilegon FC",
+   "klub": "RANS Cilegon FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19625131": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "19630596": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20489061": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20489291": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20489885": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20523814": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20706429": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20898248": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20911525": {
+   "status": "ada_klub",
+   "label": "Persikabo 1973",
+   "klub": "Persikabo 1973",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "20989310": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21006267": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21027040": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21032031": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21032255": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022 -",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21039489": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21095585": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21115999": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21128149": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21140874": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21180202": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21212644": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21214383": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21218427": {
+   "status": "ada_klub",
+   "label": "Sabah FC",
+   "klub": "Sabah FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21218428": {
+   "status": "data_gagal_terbaca",
+   "label": "RANS Cilegon FC (dipulihkan)",
+   "klub": "RANS Cilegon FC",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "parser: Infobox football biography di dalam Infobox person tidak terbaca",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21223381": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21239259": {
+   "status": "ada_klub",
+   "label": "F.C Copenhagen",
+   "klub": "F.C Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21240312": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21249430": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "21253583": {
+   "status": "ada_klub",
+   "label": "Tokyo Verdy",
+   "klub": "Tokyo Verdy",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21254672": {
+   "status": "ada_klub",
+   "label": "Ansan Greeners",
+   "klub": "Ansan Greeners",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21273617": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21286017": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21292809": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21296592": {
+   "status": "ada_klub",
+   "label": "Go Ahead Eagles",
+   "klub": "Go Ahead Eagles",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21296742": {
+   "status": "ada_klub",
+   "label": "Viking",
+   "klub": "Viking",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21299530": {
+   "status": "ada_klub",
+   "label": "Ipswich Town",
+   "klub": "Ipswich Town",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21301024": {
+   "status": "ada_klub",
+   "label": "Lechia Gdańsk'",
+   "klub": "Lechia Gdańsk'",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21301656": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21303091": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "FK Senica (2021–2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21306614": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2020-sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "21311332": {
+   "status": "free_agent",
+   "label": "Klub tidak tercatat (kemungkinan sedang pindah)",
+   "klub": null,
+   "klub_terakhir": "Eupen (2020–2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bertentangan dengan Wikidata: Johor Darul Ta'zim mulai 2022-07-01 (dicatat di Wikidata sejak revisi 2025-06-02). Kemungkinan sedang pindah, bukan free agent"
+  },
+  "21986102": {
+   "status": "ada_klub",
+   "label": "F.C Copenhagen",
+   "klub": "F.C Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22002081": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22133770": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22134442": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2022-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22147966": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22152822": {
+   "status": "ada_klub",
+   "label": "Viking",
+   "klub": "Viking",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22181183": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22189365": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22280681": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22309409": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22322160": {
+   "status": "data_gagal_terbaca",
+   "label": "PSIM Yogyakarta (pinjaman) (dipulihkan)",
+   "klub": "PSIM Yogyakarta (pinjaman)",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "parser: Infobox football biography di dalam Infobox person tidak terbaca",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22336608": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22361195": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22372613": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22373910": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22382580": {
+   "status": "ada_klub",
+   "label": "Persikabo 1973",
+   "klub": "Persikabo 1973",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22430624": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22455114": {
+   "status": "ada_klub",
+   "label": "ViOn Zlaté Moravce",
+   "klub": "ViOn Zlaté Moravce",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22458368": {
+   "status": "ada_klub",
+   "label": "Ipswich Town",
+   "klub": "Ipswich Town",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22461818": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22468755": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "22468870": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22468997": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22469096": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22478687": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22479318": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22480299": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22500247": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22510328": {
+   "status": "ada_klub",
+   "label": "Go Ahead Eagles",
+   "klub": "Go Ahead Eagles",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22513464": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514718": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514725": {
+   "status": "ada_klub",
+   "label": "Ansan Greeners",
+   "klub": "Ansan Greeners",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514755": {
+   "status": "ada_klub",
+   "label": "Tokyo Verdy",
+   "klub": "Tokyo Verdy",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514765": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514771": {
+   "status": "ada_klub",
+   "label": "Trenčín",
+   "klub": "Trenčín",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514790": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514805": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514832": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514878": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22514904": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22521250": {
+   "status": "data_gagal_terbaca",
+   "label": "Sabah FC (dipulihkan)",
+   "klub": "Sabah FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–2022",
+   "penyebab": "sumber: currentclub kosong + entri janggal \"Mainz 05 2023\" (kemungkinan vandalisme)",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "22817053": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23082303": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23166959": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23171212": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23198120": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23291946": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23357868": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23401503": {
+   "status": "ada_klub",
+   "label": "Go Ahead Eagles",
+   "klub": "Go Ahead Eagles",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23455553": {
+   "status": "ada_klub",
+   "label": "F.C Copenhagen",
+   "klub": "F.C Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23550444": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23579623": {
+   "status": "ada_klub",
+   "label": "Wolverhampton Wanderers",
+   "klub": "Wolverhampton Wanderers",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23595527": {
+   "status": "ada_klub",
+   "label": "Cheltenham Town(dipinjam dari Ipswich Town)",
+   "klub": "Cheltenham Town(dipinjam dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23635932": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23641496": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "23650265": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23650293": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23660944": {
+   "status": "ada_klub",
+   "label": "Sampdoria",
+   "klub": "Sampdoria",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23664346": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23673023": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23687720": {
+   "status": "ada_klub",
+   "label": "Indonesia",
+   "klub": "Indonesia",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23694134": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": "2021-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23695237": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23697283": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23706540": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23714481": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23714490": {
+   "status": "ada_klub",
+   "label": "Tokyo Verdy",
+   "klub": "Tokyo Verdy",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23714496": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23714504": {
+   "status": "ada_klub",
+   "label": "Deinze",
+   "klub": "Deinze",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23714510": {
+   "status": "ada_klub",
+   "label": "Persikabo 1973",
+   "klub": "Persikabo 1973",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23724979": {
+   "status": "ada_klub",
+   "label": "ADO Den Haag",
+   "klub": "ADO Den Haag",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23725177": {
+   "status": "ada_klub",
+   "label": "Arema FC",
+   "klub": "Arema FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23726873": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23727875": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23734371": {
+   "status": "ada_klub",
+   "label": "Viking",
+   "klub": "Viking",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23736629": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23747979": {
+   "status": "ada_klub",
+   "label": "Jeonnam Dragons",
+   "klub": "Jeonnam Dragons",
+   "klub_terakhir": null,
+   "tahun_karier": "2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23748138": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23749421": {
+   "status": "data_gagal_terbaca",
+   "label": "PSIM Yogyakarta (pinjaman) (dipulihkan)",
+   "klub": "PSIM Yogyakarta (pinjaman)",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "parser: Infobox football biography di dalam Infobox person tidak terbaca",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23756307": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23759529": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23763464": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "23766442": {
+   "status": "ada_klub",
+   "label": "Sabah FC",
+   "klub": "Sabah FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24251234": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24278898": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24567006": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24735837": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24894630": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24943553": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24943569": {
+   "status": "ada_klub",
+   "label": "Persikabo 1973",
+   "klub": "Persikabo 1973",
+   "klub_terakhir": null,
+   "tahun_karier": "2016–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24944596": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24944795": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24944876": {
+   "status": "ada_klub",
+   "label": "Persik Kediri",
+   "klub": "Persik Kediri",
+   "klub_terakhir": null,
+   "tahun_karier": "2023-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24945049": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24945136": {
+   "status": "ada_klub",
+   "label": "Deinze",
+   "klub": "Deinze",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24945330": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24945772": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24946269": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24961783": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24962683": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "24978025": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25009887": {
+   "status": "ada_klub",
+   "label": "Sabah",
+   "klub": "Sabah",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25018263": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25035480": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25035644": {
+   "status": "ada_klub",
+   "label": "Persewar Waropen",
+   "klub": "Persewar Waropen",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "25037048": {
+   "status": "data_gagal_terbaca",
+   "label": "PSIM Yogyakarta (pinjaman) (dipulihkan)",
+   "klub": "PSIM Yogyakarta (pinjaman)",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": "parser: Infobox football biography di dalam Infobox person tidak terbaca",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25045826": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25050635": {
+   "status": "ada_klub",
+   "label": "Inter Milan(dipinjamkan dari Sampdoria)",
+   "klub": "Inter Milan(dipinjamkan dari Sampdoria)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25063868": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25063889": {
+   "status": "free_agent",
+   "label": "Klub tidak tercatat (kemungkinan sedang pindah)",
+   "klub": null,
+   "klub_terakhir": "Viking (2021–2023)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bertentangan dengan Wikidata: Viking FK sampai 2024-02-01, lalu K.A.S. Eupen mulai 2024-02-01 (dicatat di Wikidata sejak revisi 2025-06-06). Kemungkinan masih di Viking, bukan free agent"
+  },
+  "25063919": {
+   "status": "ada_klub",
+   "label": "Borneo FC",
+   "klub": "Borneo FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25063991": {
+   "status": "ada_klub",
+   "label": "Utrecht U-20",
+   "klub": "Utrecht U-20",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25064160": {
+   "status": "ada_klub",
+   "label": "ADO Den Haag",
+   "klub": "ADO Den Haag",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25064198": {
+   "status": "ada_klub",
+   "label": "Mechelen",
+   "klub": "Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25065712": {
+   "status": "ada_klub",
+   "label": "Swansea City",
+   "klub": "Swansea City",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25069024": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25073880": {
+   "status": "ada_klub",
+   "label": "Ipswich Town",
+   "klub": "Ipswich Town",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25076447": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25080188": {
+   "status": "ada_klub",
+   "label": "Venezia",
+   "klub": "Venezia",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25081899": {
+   "status": "ada_klub",
+   "label": "FC Dallas",
+   "klub": "FC Dallas",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25081904": {
+   "status": "ada_klub",
+   "label": "Copenhagen",
+   "klub": "Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25083968": {
+   "status": "ada_klub",
+   "label": "Fortuna Sittard(dipinjamkan dari Groningen)",
+   "klub": "Fortuna Sittard(dipinjamkan dari Groningen)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25084677": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25084682": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25085750": {
+   "status": "ada_klub",
+   "label": "Heerenveen",
+   "klub": "Heerenveen",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25086265": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang(pinjaman dari Arema FC)",
+   "klub": "PSIS Semarang(pinjaman dari Arema FC)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25091193": {
+   "status": "ada_klub",
+   "label": "Wolverhampton Wanderers",
+   "klub": "Wolverhampton Wanderers",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25101976": {
+   "status": "ada_klub",
+   "label": "Dewa United FC",
+   "klub": "Dewa United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25101981": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25103660": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Jeonnam Dragons (2021–2023)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Kolom klub \"–\" tapi tabel karier memuat \"Persija Jakarta 2024–2027\"; revisi berikutnya Port F.C."
+  },
+  "25104411": {
+   "status": "ada_klub",
+   "label": "Tokyo Verdy",
+   "klub": "Tokyo Verdy",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25209081": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25287817": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25405871": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25482212": {
+   "status": "ada_klub",
+   "label": "Dewa United FC",
+   "klub": "Dewa United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25482225": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25482231": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25514806": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25541941": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25576374": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25653200": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25752217": {
+   "status": "ada_klub",
+   "label": "Sabah",
+   "klub": "Sabah",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25761088": {
+   "status": "ada_klub",
+   "label": "K.A.S. Eupen",
+   "klub": "K.A.S. Eupen",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25764875": {
+   "status": "ada_klub",
+   "label": "Persik Kediri",
+   "klub": "Persik Kediri",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25800496": {
+   "status": "ada_klub",
+   "label": "Fortuna Sittard(dipinjamkan dari Groningen)",
+   "klub": "Fortuna Sittard(dipinjamkan dari Groningen)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25801050": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25803851": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2018-",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25818415": {
+   "status": "ada_klub",
+   "label": "Suwon FC",
+   "klub": "Suwon FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25818727": {
+   "status": "ada_klub",
+   "label": "PSM Makassar",
+   "klub": "PSM Makassar",
+   "klub_terakhir": null,
+   "tahun_karier": "2020−",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25818729": {
+   "status": "ada_klub",
+   "label": "Port F.C.",
+   "klub": "Port F.C.",
+   "klub_terakhir": null,
+   "tahun_karier": "2024",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25820845": {
+   "status": "ada_klub",
+   "label": "ADO Den Haag",
+   "klub": "ADO Den Haag",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25822039": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25832841": {
+   "status": "ada_klub",
+   "label": "Venezia",
+   "klub": "Venezia",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25834587": {
+   "status": "ada_klub",
+   "label": "Deinze",
+   "klub": "Deinze",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25835372": {
+   "status": "ada_klub",
+   "label": "Copenhagen",
+   "klub": "Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25835724": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25844547": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25845981": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25851869": {
+   "status": "ada_klub",
+   "label": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25884005": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25884767": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25889892": {
+   "status": "ada_klub",
+   "label": "Heerenveen(dipinjamkan dari Swansea City)",
+   "klub": "Heerenveen(dipinjamkan dari Swansea City)",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25892134": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25896727": {
+   "status": "ada_klub",
+   "label": "West Bromwich Albion",
+   "klub": "West Bromwich Albion",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Kolom klub \"West Bromwich Albion\" tidak cocok dengan tabel karier (Persik Kediri 2024–); kemungkinan vandalisme"
+  },
+  "25898198": {
+   "status": "ada_klub",
+   "label": "Persewar Waropen",
+   "klub": "Persewar Waropen",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "25898872": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25900794": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25908064": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25913834": {
+   "status": "ada_klub",
+   "label": "Inter Milan(pinjaman dari Sampdoria)",
+   "klub": "Inter Milan(pinjaman dari Sampdoria)",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25915611": {
+   "status": "ada_klub",
+   "label": "FC Dallas",
+   "klub": "FC Dallas",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25927736": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25949706": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "→ PSIM Yogyakarta (pinjaman) (2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir PSIM Yogyakarta (pinjaman) 2022; data tidak menyebut pensiun",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25954356": {
+   "status": "ada_klub",
+   "label": "NEC",
+   "klub": "NEC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25959671": {
+   "status": "ada_klub",
+   "label": "Dordrecht",
+   "klub": "Dordrecht",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25966708": {
+   "status": "ada_klub",
+   "label": "Heerenveen",
+   "klub": "Heerenveen",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25966720": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "25972706": {
+   "status": "ada_klub",
+   "label": "Cerezo Osaka",
+   "klub": "Cerezo Osaka",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26212134": {
+   "status": "ada_klub",
+   "label": "PSIS Semarang",
+   "klub": "PSIS Semarang",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26400647": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26529101": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26534393": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "→ PSIM Yogyakarta (pinjaman) (2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir PSIM Yogyakarta (pinjaman) 2022; data tidak menyebut pensiun",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26543494": {
+   "status": "ada_klub",
+   "label": "Dordrecht",
+   "klub": "Dordrecht",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26624416": {
+   "status": "ada_klub",
+   "label": "FC Bekasi City",
+   "klub": "FC Bekasi City",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26644987": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26668845": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26668948": {
+   "status": "ada_klub",
+   "label": "Malut United FC",
+   "klub": "Malut United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26669134": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26669671": {
+   "status": "ada_klub",
+   "label": "Dewa United FC",
+   "klub": "Dewa United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26669812": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26670029": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26670173": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671294": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671487": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671605": {
+   "status": "ada_klub",
+   "label": "Persik Kediri",
+   "klub": "Persik Kediri",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671733": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671735": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26671810": {
+   "status": "ada_klub",
+   "label": "Persewar Waropen",
+   "klub": "Persewar Waropen",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "26671896": {
+   "status": "ada_klub",
+   "label": "Port F.C.",
+   "klub": "Port F.C.",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26675763": {
+   "status": "ada_klub",
+   "label": "Persis Solo",
+   "klub": "Persis Solo",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26675769": {
+   "status": "ada_klub",
+   "label": "Suwon FC",
+   "klub": "Suwon FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26675803": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26678781": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26686267": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26693559": {
+   "status": "ada_klub",
+   "label": "Wolverhampton Wanderers",
+   "klub": "Wolverhampton Wanderers",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–2024",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694046": {
+   "status": "ada_klub",
+   "label": "Almere City",
+   "klub": "Almere City",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694054": {
+   "status": "ada_klub",
+   "label": "NEC",
+   "klub": "NEC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694094": {
+   "status": "ada_klub",
+   "label": "PEC Zwolle",
+   "klub": "PEC Zwolle",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694102": {
+   "status": "ada_klub",
+   "label": "KV Mechelen",
+   "klub": "KV Mechelen",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694106": {
+   "status": "ada_klub",
+   "label": "Copenhagen",
+   "klub": "Copenhagen",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694176": {
+   "status": "ada_klub",
+   "label": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694215": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694664": {
+   "status": "ada_klub",
+   "label": "Brisbane Roar FC",
+   "klub": "Brisbane Roar FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26694934": {
+   "status": "ada_klub",
+   "label": "FC Dallas",
+   "klub": "FC Dallas",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26695306": {
+   "status": "ada_klub",
+   "label": "Eupen",
+   "klub": "Eupen",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26697309": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26697387": {
+   "status": "ada_klub",
+   "label": "Como 1907",
+   "klub": "Como 1907",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26697872": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2023–2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bisa jadi sudah pensiun; data tidak menyebut"
+  },
+  "26698509": {
+   "status": "ada_klub",
+   "label": "Venezia",
+   "klub": "Venezia",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26701812": {
+   "status": "ada_klub",
+   "label": "Swansea City",
+   "klub": "Swansea City",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26703222": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26703487": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26707887": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26708818": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26711589": {
+   "status": "ada_klub",
+   "label": "Dender",
+   "klub": "Dender",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26712741": {
+   "status": "ada_klub",
+   "label": "Utrecht",
+   "klub": "Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26716587": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26716983": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26717001": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26717505": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "26931592": {
+   "status": "ada_klub",
+   "label": "Dordrecht U-21",
+   "klub": "Dordrecht U-21",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27057779": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27109807": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27228107": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2010–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27286539": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27286656": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2023–2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bisa jadi sudah pensiun; data tidak menyebut"
+  },
+  "27286714": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403051": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2022-Sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403063": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403166": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403303": {
+   "status": "ada_klub",
+   "label": "DPMM FC",
+   "klub": "DPMM FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403460": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27403490": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414334": {
+   "status": "ada_klub",
+   "label": "FC Dallas",
+   "klub": "FC Dallas",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414336": {
+   "status": "ada_klub",
+   "label": "Dender",
+   "klub": "Dender",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414343": {
+   "status": "ada_klub",
+   "label": "Twente",
+   "klub": "Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414346": {
+   "status": "ada_klub",
+   "label": "PEC Zwolle",
+   "klub": "PEC Zwolle",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414364": {
+   "status": "ada_klub",
+   "label": "Palermo (dipinjam dari Como)",
+   "klub": "Palermo (dipinjam dari Como)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414383": {
+   "status": "ada_klub",
+   "label": "NEC",
+   "klub": "NEC",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414392": {
+   "status": "ada_klub",
+   "label": "Swansea City",
+   "klub": "Swansea City",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414454": {
+   "status": "ada_klub",
+   "label": "Yokohama F. Marinos",
+   "klub": "Yokohama F. Marinos",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27414599": {
+   "status": "ada_klub",
+   "label": "Johor Darul Ta'zim",
+   "klub": "Johor Darul Ta'zim",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415462": {
+   "status": "ada_klub",
+   "label": "PSS Sleman",
+   "klub": "PSS Sleman",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415549": {
+   "status": "ada_klub",
+   "label": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2024",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415550": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415578": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415581": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415616": {
+   "status": "ada_klub",
+   "label": "Persipura Jayapura",
+   "klub": "Persipura Jayapura",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "27415739": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27415747": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27420958": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "→ PSIM Yogyakarta (pinjaman) (2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir PSIM Yogyakarta (pinjaman) 2022; data tidak menyebut pensiun",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27434437": {
+   "status": "ada_klub",
+   "label": "Malut United",
+   "klub": "Malut United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27440829": {
+   "status": "ada_klub",
+   "label": "Brisbane Roar FC",
+   "klub": "Brisbane Roar FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27441753": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–2022",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27465276": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27466630": {
+   "status": "ada_klub",
+   "label": "Borussia Mönchengladbach",
+   "klub": "Borussia Mönchengladbach",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27467851": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27469294": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27469375": {
+   "status": "ada_klub",
+   "label": "Almere City",
+   "klub": "Almere City",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–2025",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27471043": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27471176": {
+   "status": "ada_klub",
+   "label": "Dewa United FC",
+   "klub": "Dewa United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27471179": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–2025",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27471180": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27471433": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27472878": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27472970": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27473526": {
+   "status": "ada_klub",
+   "label": "Bangkok United",
+   "klub": "Bangkok United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27474620": {
+   "status": "ada_klub",
+   "label": "Venezia",
+   "klub": "Venezia",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27475343": {
+   "status": "ada_klub",
+   "label": "Port",
+   "klub": "Port",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27477445": {
+   "status": "ada_klub",
+   "label": "Buriram United",
+   "klub": "Buriram United",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27479285": {
+   "status": "ada_klub",
+   "label": "Wolverhampton Wanderers",
+   "klub": "Wolverhampton Wanderers",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27661412": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27795971": {
+   "status": "ada_klub",
+   "label": "PSIM",
+   "klub": "PSIM",
+   "klub_terakhir": null,
+   "tahun_karier": "2025",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "27797636": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "→ PSIM Yogyakarta (pinjaman) (2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir PSIM Yogyakarta (pinjaman) 2022; data tidak menyebut pensiun",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28211885": {
+   "status": "ada_klub",
+   "label": "F.C. København",
+   "klub": "F.C. København",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28302836": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2022-Sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28322623": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28344397": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Kalteng Putra (2018)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Kalteng Putra 2018",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28344542": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28351613": {
+   "status": "ada_klub",
+   "label": "Buriram United",
+   "klub": "Buriram United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28390021": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28409758": {
+   "status": "ada_klub",
+   "label": "Port",
+   "klub": "Port",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28414527": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28415633": {
+   "status": "ada_klub",
+   "label": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub": "Bristol Rovers (dipinjamkan dari Ipswich Town)",
+   "klub_terakhir": null,
+   "tahun_karier": "2024",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28428280": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28429510": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2023–2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bisa jadi sudah pensiun; data tidak menyebut"
+  },
+  "28430047": {
+   "status": "ada_klub",
+   "label": "Jong Utrecht",
+   "klub": "Jong Utrecht",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28441263": {
+   "status": "ada_klub",
+   "label": "Persipura Jayapura",
+   "klub": "Persipura Jayapura",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": true,
+   "catatan_cek": "Teks artikel masih menulis \"berstatus tanpa klub setelah hengkang dari Persipura\" (usang), bertentangan dengan infobox"
+  },
+  "28458091": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28459416": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28465101": {
+   "status": "ada_klub",
+   "label": "Arema",
+   "klub": "Arema",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28466868": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28490208": {
+   "status": "ada_klub",
+   "label": "Dewa United FC",
+   "klub": "Dewa United FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28531249": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2019–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28599452": {
+   "status": "ada_klub",
+   "label": "Sassuolo",
+   "klub": "Sassuolo",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28629545": {
+   "status": "ada_klub",
+   "label": "Malut United",
+   "klub": "Malut United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28629546": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28629548": {
+   "status": "ada_klub",
+   "label": "Bangkok United",
+   "klub": "Bangkok United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28629551": {
+   "status": "ada_klub",
+   "label": "Dewa United",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28629553": {
+   "status": "ada_klub",
+   "label": "DPMM FC",
+   "klub": "DPMM FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28633571": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2021–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28633586": {
+   "status": "ada_klub",
+   "label": "Dender",
+   "klub": "Dender",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28679264": {
+   "status": "ada_klub",
+   "label": "FC Dallas",
+   "klub": "FC Dallas",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28679270": {
+   "status": "ada_klub",
+   "label": "Lille",
+   "klub": "Lille",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680095": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680103": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680240": {
+   "status": "ada_klub",
+   "label": "Buriram United",
+   "klub": "Buriram United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680248": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680291": {
+   "status": "ada_klub",
+   "label": "Fortuna Sittard",
+   "klub": "Fortuna Sittard",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28680324": {
+   "status": "ada_klub",
+   "label": "Cremonese (dipinjam dari Como)",
+   "klub": "Cremonese (dipinjam dari Como)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28687330": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28692652": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28697472": {
+   "status": "ada_klub",
+   "label": "Persita Tangerang",
+   "klub": "Persita Tangerang",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28710689": {
+   "status": "ada_klub",
+   "label": "Malut United FC (dipinjamdari Persib Bandung)",
+   "klub": "Malut United FC (dipinjamdari Persib Bandung)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28739249": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28739715": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28743838": {
+   "status": "ada_klub",
+   "label": "Persebaya",
+   "klub": "Persebaya",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28747049": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–2022",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28750595": {
+   "status": "ada_klub",
+   "label": "Borussia Mönchengladbach",
+   "klub": "Borussia Mönchengladbach",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28751319": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28751705": {
+   "status": "data_gagal_terbaca",
+   "label": "Dewa United (dipulihkan)",
+   "klub": "Dewa United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": "sumber: currentclub dikosongkan editor",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28756398": {
+   "status": "ada_klub",
+   "label": "Bhayangkara FC",
+   "klub": "Bhayangkara FC",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28802817": {
+   "status": "ada_klub",
+   "label": "Port",
+   "klub": "Port",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "28935940": {
+   "status": "ada_klub",
+   "label": "Bhayangkara Presisi Lampung",
+   "klub": "Bhayangkara Presisi Lampung",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29047706": {
+   "status": "ada_klub",
+   "label": "Dewa United Banten",
+   "klub": "Dewa United Banten",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29108182": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29155637": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29173523": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": null,
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29227652": {
+   "status": "ada_klub",
+   "label": "Dewa United Banten",
+   "klub": "Dewa United Banten",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29227682": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2026–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29233246": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2022–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29256754": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Borneo (2016–2017)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Borneo 2016–2017; kolom currentclub berisi peran non-pemain: \"Borneo FC (COO)\"",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29267560": {
+   "status": "ada_klub",
+   "label": "Borneo Samarinda",
+   "klub": "Borneo Samarinda",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29270812": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29270935": {
+   "status": "ada_klub",
+   "label": "Malut United FC (dipinjamdari Persib Bandung)",
+   "klub": "Malut United FC (dipinjamdari Persib Bandung)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29327086": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2022-Sekarang",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29331559": {
+   "status": "ada_klub",
+   "label": "Ipswich Town",
+   "klub": "Ipswich Town",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29331563": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2018–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29339527": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persipon Pontianak (2012–2013)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir Persipon Pontianak 2012–2013; kolom currentclub berisi peran non-pemain: \"Indonesia U-17 (pelatih kepala)\"",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29350127": {
+   "status": "free_agent",
+   "label": "Tanpa klub (free agent)",
+   "klub": null,
+   "klub_terakhir": "Persik Kediri (2023–2024)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir sudah selesai, klub baru belum tercatat",
+   "perlu_dicek": true,
+   "catatan_cek": "Bisa jadi sudah pensiun; data tidak menyebut"
+  },
+  "29357606": {
+   "status": "ada_klub",
+   "label": "Ajax",
+   "klub": "Ajax",
+   "klub_terakhir": null,
+   "tahun_karier": "2026–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364267": {
+   "status": "ada_klub",
+   "label": "Cremonese(pinjaman dari Como)",
+   "klub": "Cremonese(pinjaman dari Como)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364275": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364283": {
+   "status": "ada_klub",
+   "label": "Lille",
+   "klub": "Lille",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364292": {
+   "status": "ada_klub",
+   "label": "Trenčín(pinjaman dari Oxford United)",
+   "klub": "Trenčín(pinjaman dari Oxford United)",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364295": {
+   "status": "ada_klub",
+   "label": "Malut United",
+   "klub": "Malut United",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364301": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364308": {
+   "status": "ada_klub",
+   "label": "Oxford United",
+   "klub": "Oxford United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364309": {
+   "status": "ada_klub",
+   "label": "Dender",
+   "klub": "Dender",
+   "klub_terakhir": null,
+   "tahun_karier": "2024–2026",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364313": {
+   "status": "ada_klub",
+   "label": "PSIM Yogyakarta",
+   "klub": "PSIM Yogyakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364327": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2025—",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29364342": {
+   "status": "ada_klub",
+   "label": "Sassuolo",
+   "klub": "Sassuolo",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29367920": {
+   "status": "ada_klub",
+   "label": "Bali United",
+   "klub": "Bali United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29369237": {
+   "status": "ada_klub",
+   "label": "Persebaya Surabaya",
+   "klub": "Persebaya Surabaya",
+   "klub_terakhir": null,
+   "tahun_karier": "2026–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29369530": {
+   "status": "ada_klub",
+   "label": "Bhayangkara",
+   "klub": "Bhayangkara",
+   "klub_terakhir": null,
+   "tahun_karier": "2017–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29373799": {
+   "status": "ada_klub",
+   "label": "Willem II",
+   "klub": "Willem II",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29373801": {
+   "status": "ada_klub",
+   "label": "Dewa United Banten",
+   "klub": "Dewa United Banten",
+   "klub_terakhir": null,
+   "tahun_karier": "2026–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29373818": {
+   "status": "ada_klub",
+   "label": "Buriram United",
+   "klub": "Buriram United",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29376951": {
+   "status": "ada_klub",
+   "label": "FC Twente",
+   "klub": "FC Twente",
+   "klub_terakhir": null,
+   "tahun_karier": "2020–2025",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29382882": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29382962": {
+   "status": "ada_klub",
+   "label": "Borussia Mönchengladbach",
+   "klub": "Borussia Mönchengladbach",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29388007": {
+   "status": "ada_klub",
+   "label": "Persita Tangerang",
+   "klub": "Persita Tangerang",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29392316": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "→ PSIM Yogyakarta (pinjaman) (2022)",
+   "tahun_karier": null,
+   "penyebab": "Klub terakhir PSIM Yogyakarta (pinjaman) 2022; data tidak menyebut pensiun",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29395785": {
+   "status": "ada_klub",
+   "label": "Persib Bandung",
+   "klub": "Persib Bandung",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29396958": {
+   "status": "ada_klub",
+   "label": "Persija Jakarta",
+   "klub": "Persija Jakarta",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29403191": {
+   "status": "pensiun",
+   "label": "Pensiun / tidak aktif",
+   "klub": null,
+   "klub_terakhir": "Persija Jakarta (2015–2019)",
+   "tahun_karier": null,
+   "penyebab": "Teks artikel: pensiun 2019",
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29404929": {
+   "status": "ada_klub",
+   "label": "Fortuna Sittard",
+   "klub": "Fortuna Sittard",
+   "klub_terakhir": null,
+   "tahun_karier": "2025–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  },
+  "29404971": {
+   "status": "ada_klub",
+   "label": "Dewa United Banten",
+   "klub": "Dewa United Banten",
+   "klub_terakhir": null,
+   "tahun_karier": "2023–",
+   "penyebab": null,
+   "perlu_dicek": false,
+   "catatan_cek": null
+  }
+ }
+}

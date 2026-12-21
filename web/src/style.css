@@ -82,6 +82,8 @@ nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 .hero-now { grid-column: -2 / -1; padding-bottom: 32px; min-width: 0; }
 .who { font-size: 20px; font-weight: 600; }
 .club { font: 800 clamp(44px, 5vw, 78px)/.88 var(--disp); text-transform: uppercase; color: var(--acc); animation: up .35s cubic-bezier(.2, .8, .2, 1); overflow-wrap: break-word; }
+.club.idle { font-size: clamp(28px, 3.4vw, 52px); line-height: .95; }
+.club .warn { font-size: .6em; vertical-align: .15em; }
 .sub { margin-top: 8px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px 22px; margin-top: 22px; }
 .stats div { border-top: 2px solid var(--acc); padding-top: 8px; }
@@ -102,6 +104,16 @@ nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 .seg span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .seg.on { background: var(--acc); color: var(--dark); }
 .seg.gap { background: repeating-linear-gradient(135deg, #1b2f27 0 6px, #0d1b16 6px 12px); color: var(--ink); }
+.seg.retired { background: color-mix(in srgb, var(--mute) 25%, var(--bg)); color: var(--mute); }
+.seg.nodata { background: var(--bg); color: var(--mute); }
+.seg.check { padding-inline: 4px; }
+.seg.recovered { outline: 2px dashed var(--mute); outline-offset: -3px; }
+.seg.recovered.on { outline-color: var(--dark); }
+.seg.on:is(.gap, .retired, .nodata) { box-shadow: inset 0 -3px var(--acc); }
+.tm-key { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+.tm-key li { display: flex; gap: 10px; margin-bottom: 4px; }
+.tm-key b { color: var(--ink); }
+.tm-key .seg { position: static; flex: none; width: 28px; height: 14px; margin-top: 4px; padding: 0; border: 1px solid var(--line); }
 .tm-range { position: relative; padding-top: 4px; }
 .tm input[type="range"] { appearance: none; display: block; width: calc(100% + 28px); margin: 0 -14px; height: 36px; background: none; cursor: grab; }
 .tm input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--acc) var(--p), #3b5a4e var(--p)) center / calc(100% - 28px) 100% no-repeat; }

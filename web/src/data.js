@@ -60,16 +60,56 @@ export function sameName(a, b) {
   return [...small].every((w) => big.has(w));
 }
 
-/** Gabungkan revisi berurutan dengan klub yang sama menjadi satu periode. */
-export function clubPeriods(subject) {
+/**
+ * Gabungkan revisi berurutan dengan status dan klub yang sama menjadi satu periode.
+ * byRev: isi club_status.json per revisi. Tanpa byRev (belum termuat), periode hanya dibedakan dari nama klub.
+ */
+export function clubPeriods(subject, byRev) {
   const out = [];
+  const first = subject.snaps[0];
+  if (byRev && first?.from > MIN_DATE) {
+    out.push({ status: "tidak_ada_data", label: "Belum ada artikel", name: "", from: MIN_DATE, to: first.from });
+  }
   for (const s of subject.snaps) {
-    const name = clubName(s.club);
+    const info = byRev?.[s.rev];
+    const status = info?.status;
+    const name = !status || status === "ada_klub" ? clubName(s.club) : status === "data_gagal_terbaca" ? clubName(info.klub) : "";
     const last = out.at(-1);
-    if (last && (last.name === name || (name && last.name && sameName(last.name, name)))) last.to = s.to;
-    else out.push({ name, id: s.club_id, from: s.from, to: s.to });
+    if (last && last.status === status && (last.name === name || (name && last.name && sameName(last.name, name)))) {
+      last.to = s.to;
+      if (info?.catatan_cek && !last.catatan_cek.includes(info.catatan_cek)) last.catatan_cek.push(info.catatan_cek);
+    } else {
+      out.push({
+        name, id: s.club_id, from: s.from, to: s.to, status, label: info?.label, klub_terakhir: lastClub(info),
+        tahun_karier: info?.tahun_karier, penyebab: info?.penyebab, perlu_dicek: info?.perlu_dicek,
+        catatan_cek: info?.catatan_cek ? [info.catatan_cek] : [],
+      });
+    }
   }
   return out;
+}
+
+/** Klub terakhir tanpa panah pinjaman dari tabel karier Wikipedia ("→ PSIM"). */
+export const lastClub = (info) => info?.klub_terakhir?.replace(/^→\s*/, "");
+
+/** Teks periode di batang mesin waktu. */
+export function periodText(p) {
+  const text = {
+    free_agent: p.label, pensiun: "Pensiun", tidak_ada_data: "Belum ada artikel", data_gagal_terbaca: `${p.name} (dipulihkan)`,
+  }[p.status] ?? (p.name || "Tidak tercatat");
+  return p.perlu_dicek ? `⚠️ ${text}` : text;
+}
+
+export function periodTitle(p) {
+  if (!p.status) return `${p.name || "Tidak tercatat"}, sejak ${fmtShort(p.from)}`;
+  return [
+    p.label,
+    p.klub_terakhir && `Klub terakhir: ${p.klub_terakhir}`,
+    p.tahun_karier && `Di tabel karier: ${p.tahun_karier}`,
+    p.penyebab,
+    p.to ? `${fmtShort(p.from)} – ${fmtShort(p.to)}` : `Sejak ${fmtShort(p.from)}`,
+    ...(p.perlu_dicek ? (p.catatan_cek ?? []).map((c) => `⚠️ ${c}`) : []),
+  ].filter(Boolean).join("\n");
 }
 
 const plain = (s) => s.toLowerCase().replace(/\(indonesia\)/g, "").replace(/f\.c\./g, "fc").replace(/[.\s]+/g, " ").trim();

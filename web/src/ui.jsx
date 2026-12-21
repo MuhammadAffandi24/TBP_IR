@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
-  MAX_DATE, MIN_DATE, STAGES, clubName, clubPeriods, fmt, fmtShort, shortTitle, snapIndex, toDay, toIso, verdictOf,
+  MAX_DATE, MIN_DATE, STAGES, clubName, clubPeriods, fmt, fmtShort, load, periodText, periodTitle, shortTitle, snapIndex,
+  toDay, toIso, verdictOf,
 } from "./data.js";
 
 const lum = (hex) => {
@@ -65,6 +66,31 @@ const [LO, HI] = [toDay(MIN_DATE), toDay(MAX_DATE)];
 const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
 export const pct = (iso) => ((Math.min(HI, Math.max(LO, toDay(iso))) - LO) / (HI - LO)) * 100;
 
+const SEG = { free_agent: "gap", pensiun: "retired", data_gagal_terbaca: "recovered", tidak_ada_data: "nodata" };
+const LEGEND = [
+  ["tidak_ada_data", "Belum ada artikel", "dataset belum punya artikel Wikipedia pemain ini pada tanggal tersebut."],
+  ["free_agent", "Klub kosong di Wikipedia", "artikelnya ada, tetapi kolom klubnya kosong. Bisa karena pemain sedang pindah, tanpa klub, atau editor belum mengisinya."],
+  ["pensiun", "Pensiun", "tabel karier menunjukkan pemain sudah tidak bermain."],
+  ["data_gagal_terbaca", "(dipulihkan)", "nama klub diambil dari tabel karier atau teks artikel karena kolom klubnya gagal terbaca."],
+];
+
+function Legend({ periods }) {
+  const rows = LEGEND.filter(([status]) => periods.some((p) => p.status === status && pct(p.to ?? MAX_DATE) > pct(p.from)));
+  if (!periods.some((p) => p.status)) return null;
+  return (
+    <div className="tm-key">
+      {rows.length > 0 && (
+        <ul>
+          {rows.map(([status, name, text]) => (
+            <li key={status}><i className={`seg ${SEG[status]}`} aria-hidden="true" /><span><b>{name}</b>: {text}</span></li>
+          ))}
+        </ul>
+      )}
+      <p>Batas periode mengikuti tanggal revisi Wikipedia di dataset, bukan tanggal transfer resmi.</p>
+    </div>
+  );
+}
+
 /** Slider tanggal. onChange saat digeser, onCommit saat dilepas. */
 export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
   const move = (days) => {
@@ -86,9 +112,9 @@ export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
             if (b <= a) return null;
             const on = p.from <= date && (!p.to || date < p.to);
             return (
-              <div key={p.from} className={`seg ${on ? "on" : ""} ${p.name ? "" : "gap"}`} style={{ left: `${a}%`, width: `${b - a}%` }}
-                title={`${p.name || "Tidak tercatat"}, sejak ${fmtShort(p.from)}`}>
-                {b - a > 9 && <span>{p.name || "Tidak tercatat"}</span>}
+              <div key={p.from} className={`seg ${on ? "on" : ""} ${SEG[p.status] ?? (p.name ? "" : "gap")} ${p.perlu_dicek ? "check" : ""}`} style={{ left: `${a}%`, width: `${b - a}%` }}
+                title={periodTitle(p)}>
+                {(b - a > 9 || p.perlu_dicek || SEG[p.status]) && <span>{periodText(p)}</span>}
               </div>
             );
           })}
@@ -105,6 +131,7 @@ export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
           {YEARS.map((y) => <span key={y} style={{ left: `${pct(`${y}-01-01`)}%` }}>{y}</span>)}
         </div>
       </div>
+      {periods && <Legend periods={periods} />}
     </div>
   );
 }
@@ -242,5 +269,18 @@ export function facts(subject, date) {
   return [["Kapasitas stadion", s.capacity?.toLocaleString("id-ID")]].filter((r) => r[1]);
 }
 
-export const usePeriods = (subject) =>
-  useMemo(() => (subject?.type === "pemain" ? clubPeriods(subject) : undefined), [subject]);
+/** Status klub per revisi untuk pemain; null selama belum termuat, gagal dimuat, atau subjek bukan pemain. */
+export function useClubStatus(subject) {
+  const [byRev, set] = useState(null);
+  useEffect(() => {
+    let on = true;
+    load("club_status.json").then((d) => on && set(d.by_rev), () => {});
+    return () => { on = false; };
+  }, []);
+  return subject?.type === "pemain" ? byRev : null;
+}
+
+export function usePeriods(subject) {
+  const byRev = useClubStatus(subject);
+  return useMemo(() => (subject?.type === "pemain" ? clubPeriods(subject, byRev) : undefined), [subject, byRev]);
+}
