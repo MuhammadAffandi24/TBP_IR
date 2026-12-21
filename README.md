@@ -42,7 +42,8 @@ TBP_IR/
 ├── evaluation/       # menjalankan dan menilai eksperimen
 ├── ablation/         # ablasi A1–A7, fairness, privasi, audit halusinasi
 ├── redteam/          # 25 kasus red-team untuk B6
-├── serving/          # API FastAPI + halaman web (Cek Klaim / Bandingkan / Hasil)
+├── serving/          # API FastAPI + hasil build halaman web (static/)
+├── web/              # kode sumber halaman web (React + Vite), datanya, dan skrip pembuat data/foto
 ├── tests/            # unit test
 ├── runs/             # semua hasil run: prediksi, manifest, ringkasan per B dan per ablasi
 ├── docs/             # ADR, dasar teori, fairness, privasi, uji statistik
@@ -144,6 +145,14 @@ HF_HUB_OFFLINE=1 python -m serving.api --port 8000
 
 Buka `http://127.0.0.1:8000/` untuk halaman web atau `/docs` untuk dokumentasi API. Rinciannya ada di [`serving/README.md`](serving/README.md).
 
+Tanpa GPU, mode Demo tetap jalan (jawaban tersimpan untuk 213 klaim):
+
+```bash
+python -m http.server 8000 -d serving/static
+```
+
+Cara mengubah halaman web ada di [`web/README.md`](web/README.md).
+
 ### 6. Tes
 
 ```bash
@@ -197,4 +206,4 @@ Setiap passage punya masa berlaku `valid_from` dan `valid_to`. B2 hanya memakai 
 
 ## Lisensi dan atribusi
 
-Teks artikel berasal dari Wikipedia Bahasa Indonesia dan berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Atribusi per dokumen (judul, revision ID, URL revisi) tercatat di `data/source_register.csv`. Data Wikidata berlisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Lisensi model Qwen2.5-3B-Instruct ada di [`docs/lisensi/`](docs/lisensi/).
+Teks artikel berasal dari Wikipedia Bahasa Indonesia dan berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Atribusi per dokumen (judul, revision ID, URL revisi) tercatat di `data/source_register.csv`. Data Wikidata berlisensi [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Lisensi model Qwen2.5-3B-Instruct ada di [`docs/lisensi/`](docs/lisensi/). Foto di halaman web berasal dari Wikimedia Commons; pembuat dan lisensi tiap foto ada di `web/media_sources.json` dan halaman Kredit.

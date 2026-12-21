@@ -33,6 +33,10 @@ curl -X POST http://127.0.0.1:8000/check -H "Content-Type: application/json" \
   -d '{"claim": "Shin Tae-yong adalah pelatih tim nasional Indonesia.", "as_of": "2024-01-01", "stage": "b1"}'
 ```
 
+## Halaman web
+
+Halaman web ada di `http://127.0.0.1:8000/`. File di `static/` adalah hasil build dari `web/`, jadi jangan diedit langsung (lihat `web/README.md`). Semua alamatnya relatif, sehingga bisa dibuka lewat `/proxy/8000/` di code-server. Mode Live aktif sendiri jika `/health` melaporkan model sudah dimuat.
+
 ## Perilaku
 
 - Model dimuat sekali dan klaim diproses satu per satu. Permintaan lain mengantre paling lama 120 detik.

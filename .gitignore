@@ -6,6 +6,9 @@ __pycache__/
 *.pyc
 .venv/
 
+# UI: hasil npm ci
+node_modules/
+
 # Paper (PDF, hasil parsing, gambar) hanya disimpan lokal
 papers/
 

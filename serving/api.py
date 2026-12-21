@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field, StringConstraints
 
 from pipeline.common import MODEL_ID, MODEL_REVISION, GenConfig, HFModel
@@ -21,7 +21,7 @@ from pipeline.registry import STAGES
 from serving.service import CheckService, ServiceUnavailable, read_results
 
 ROOT = Path(__file__).resolve().parent.parent
-UI = Path(__file__).resolve().parent / "static" / "index.html"
+UI = Path(__file__).resolve().parent / "static"  # hasil build web/ (npm run build)
 FIRST_SNAPSHOT = date(2021, 1, 1)  # corpus tidak punya data sebelum tanggal ini
 
 
@@ -43,7 +43,7 @@ class ClaimInput(BaseModel):
 
 
 class CheckRequest(ClaimInput):
-    stage: Stage = Field(default="b1", examples=["b1"])
+    stage: Stage = Field(default="b5", examples=["b5"])
 
 
 class CompareRequest(ClaimInput):
@@ -92,11 +92,6 @@ def create_app(service: CheckService, runs: Path = ROOT / "runs") -> FastAPI:
         except ServiceUnavailable as error:
             raise HTTPException(503, str(error)) from error
 
-    @app.get("/", include_in_schema=False)
-    def ui() -> FileResponse:
-        """Halaman UI: Cek Klaim, Bandingkan, Hasil Eksperimen."""
-        return FileResponse(UI)
-
     @app.get("/health")
     def health() -> dict:
         """Status API dan model."""
@@ -135,6 +130,8 @@ def create_app(service: CheckService, runs: Path = ROOT / "runs") -> FastAPI:
         note = "Label dev masih draf dari script." if split == "dev" else "Label dari benchmark test-v1.0."
         return {"split": split, "note": note, "stages": read_results(runs, split)}
 
+    # Paling akhir, supaya tidak menutupi endpoint di atas.
+    app.mount("/", StaticFiles(directory=UI, html=True), name="ui")
     return app
 
 
