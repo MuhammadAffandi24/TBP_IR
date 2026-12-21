@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rancangan UI BolaCek</title>
+<style>
+:root{--ink:#17201c;--mute:#55615b;--line:#d3dad6;--soft:#f1f4f2;--pitch:#103f30;--no:#a3241b;--no-bg:#fbeae8;--yes:#17693c;--nee:#735300}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+h1,h2,.v,.brand{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:auto;padding:0 28px}
+header{background:var(--pitch);color:#fff}header .wrap{display:flex;align-items:center;gap:32px;height:60px}
+.brand{font-size:23px;margin-right:auto}header a{color:#d5e4dd;text-decoration:none;padding:18px 0 15px;border-bottom:3px solid transparent}header a.on{color:#fff;border-color:#fff}
+.screen{display:none}h1{font-size:40px;max-width:24ch;text-wrap:balance}h2{font-size:21px;margin-bottom:12px}
+p{margin:0}.mute{color:var(--mute)}.s{font-size:14px}
+form{display:grid;grid-template-columns:1fr 175px auto;gap:12px;align-items:end}
+form label{font-size:14px;font-weight:600}.in{display:block;margin-top:5px;border:1px solid #84918a;border-radius:4px;padding:11px 12px;background:#fff;font-weight:400;font-size:16px;min-height:48px}
+.btn{background:var(--pitch);color:#fff;border-radius:4px;padding:12px 22px;font-weight:600;min-height:48px;text-align:center}
+.ex{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:13px 0;gap:20px}.ex b{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.demo{background:#fff6d9;border-bottom:1px solid #e4d18c;font-size:14px;padding:8px 0}
+.verdict{background:var(--no-bg);padding:26px 28px;border-radius:6px;margin:26px 0 34px}.verdict .v{font-size:42px;color:var(--no)}
+.verdict .why{font-size:19px;margin-top:6px}
+.tl{position:relative;height:148px;margin-top:4px}.bar{position:absolute;top:44px;height:44px;background:#dbe5e0;border-right:2px solid #fff;padding:10px 12px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
+.bar.on{background:var(--pitch);color:#fff}.bar.gap{background:repeating-linear-gradient(135deg,#fff 0 5px,#dfe5e2 5px 7px)}
+.tick{position:absolute;top:94px;font-size:13px;color:var(--mute)}.pin{position:absolute;top:26px;height:68px;border-left:3px solid var(--no)}.pin span{position:absolute;bottom:68px;right:-3px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--no)}
+.last{position:absolute;right:0;top:14px;font-size:14px;font-weight:600}
+.ev{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:190px 1fr;gap:24px}.ev q{font-size:17px}.ev mark{background:#ffe58a;padding:0 2px}
+a.l{color:#0c5a8a}.warn{background:var(--soft);padding:14px 18px;border-radius:6px;margin:6px 0 26px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:600}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600}td,th{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n{white-space:nowrap}
+.no{color:var(--no)}.yes{color:var(--yes)}.nee{color:var(--nee)}tr.pick td{background:var(--soft)}tr.pick td:first-child,td:first-child,th:first-child{padding-left:12px}
+@media(max-width:600px){.wrap{padding:0 16px}header .wrap{flex-wrap:wrap;height:auto;gap:0 20px;padding-top:12px}.brand{width:100%}header a{padding:9px 0 7px;font-size:15px}form{grid-template-columns:1fr}.ev{grid-template-columns:1fr;gap:6px}.verdict{padding:20px}.verdict .v{font-size:34px}
+.tl{height:auto}.bar,.last,.tick,.pin{position:static;height:auto}.tl{display:flex;flex-direction:column;gap:3px}.bar{width:auto!important;border:0;white-space:normal}.tick,.pin,.last{display:none}.bar::after{content:attr(data-d);display:block;font-weight:400;font-size:13px}.bar.on::before{content:"Per 1 Juli 2025";display:block;font-size:13px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">BolaCek</div><a data-n="awal hasil">Cek klaim</a><a data-n="banding">Bandingkan sistem</a><a>Hasil uji</a></div></header>
+
+<div class="screen" id="awal"><div class="wrap" style="padding-top:64px;padding-bottom:60px">
+<h1>Benarkah klaim sepak bola itu, pada tanggal itu?</h1><p class="mute" style="font-size:18px;margin:14px 0 30px;max-width:62ch">Klub dan pelatih berganti. BolaCek memeriksa klaim memakai versi Wikipedia dan Wikidata yang berlaku pada tanggal yang kamu pilih.</p>
+<form><label>Klaim<span class="in mute">Tulis satu klaim tentang pemain, klub, pelatih, atau timnas</span></label><label>Berlaku pada<span class="in">1 Juli 2025</span></label><span class="btn">Cek klaim</span></form>
+<h2 style="margin-top:52px">Coba contoh</h2>
+<div class="ex"><b>Shayne Pattynama bermain untuk K.A.S. Eupen.</b><span class="mute">1 Juli 2025</span></div>
+<div class="ex"><b>Patrick Kluivert lahir di Amsterdam.</b><span class="mute">1 Juli 2021</span></div>
+<div class="ex"><b>Asnawi Mangkualam pernah bermain untuk Persita Tangerang.</b><span class="mute">1 Januari 2024</span></div>
+<p class="mute s" style="margin-top:34px;max-width:75ch">Data mencakup 96 artikel sepak bola Indonesia, dari snapshot Januari 2021 sampai Juli 2026. Pada 110 klaim uji, 78,5% jawaban sistem benar, jadi tetap periksa buktinya.</p>
+</div></div>
+
+<div class="screen" id="hasil"><div class="demo"><div class="wrap">Mode demo: ini jawaban tersimpan dari pengujian 20 Desember 2026. Model tidak sedang dijalankan.</div></div>
+<div class="wrap" style="padding-top:26px;padding-bottom:40px">
+<form><label>Klaim<span class="in">Shayne Pattynama bermain untuk K.A.S. Eupen.</span></label><label>Berlaku pada<span class="in">1 Juli 2025</span></label><span class="btn">Cek klaim</span></form>
+<div class="verdict"><div class="v">Dibantah</div><p class="why">Bukti menyebut Buriram United, bukan K.A.S. Eupen.</p><p class="mute s" style="margin-top:8px">Menurut data yang berlaku pada 1 Juli 2025</p></div>
+<h2>Klub Shayne Pattynama yang tercatat di Wikipedia</h2>
+<div class="tl"><div class="bar" data-d="Juni 2022 – Desember 2023" style="left:0;width:37.3%">Viking</div><div class="bar gap" data-d="Tidak tercatat, Desember 2023 – Mei 2024" style="left:37.3%;width:10.5%"></div><div class="bar" data-d="Mei 2024 – Juni 2025" style="left:47.8%;width:27.1%">K.A.S. Eupen</div><div class="bar on" data-d="Juni 2025 – Mei 2026" style="left:74.9%;width:21.8%">Buriram United</div><div class="bar" data-d="Persija Jakarta, sejak Mei 2026" style="left:96.7%;width:3.3%"></div>
+<span class="last">Persija Jakarta</span><div class="pin" style="left:75%"><span>Tanggal klaim, 1 Juli 2025</span></div>
+<span class="tick" style="left:12.8%">2023</span><span class="tick" style="left:37.7%">2024</span><span class="tick" style="left:62.7%">2025</span><span class="tick" style="left:87.6%">2026</span>
+<span class="tick" style="top:122px;left:0">Batas periode memakai tanggal revisi artikel, bukan tanggal resmi transfer. Area bergaris berarti klub tidak tercatat.</span></div>
+<h2 style="margin-top:30px">Bukti</h2>
+<div class="ev"><div><b>Wikipedia, infobox</b><div class="mute s">Dipakai untuk putusan<br>Berlaku 29 Jun – 6 Nov 2025</div></div><div><q>position: Bek kiri, bek sayap kiri; currentclub: <mark>Buriram United</mark>; clubnumber: 12</q><div class="s" style="margin-top:6px"><a class="l" href="#">Buka revisi 27477445</a></div></div></div>
+<div class="ev"><div><b>Wikidata, klub</b><div class="mute s">Berbeda dari putusan<br>Berlaku 6 Jun – 31 Des 2025</div></div><div><q>Shayne Pattynama bermain untuk <mark>K.A.S. Eupen</mark> sejak 1 Februari 2024.</q><div class="s" style="margin-top:6px"><a class="l" href="#">Buka revisi 2357560838</a></div></div></div>
+<div class="warn"><b>Kedua sumber berbeda.</b> Pada tanggal ini Wikidata belum mencatat Buriram United.</div>
+<details><summary>Lihat 1 bukti lain</summary></details><details style="border-bottom:1px solid var(--line)"><summary>Cara sistem memeriksa klaim ini (9,2 detik)</summary></details>
+</div></div>
+
+<div class="screen" id="banding"><div class="wrap" style="padding-top:36px;padding-bottom:40px">
+<h1 style="font-size:32px;max-width:none">Satu klaim, tujuh sistem</h1><p style="margin:10px 0 24px;font-size:18px">“Shayne Pattynama bermain untuk K.A.S. Eupen.” per 1 Juli 2025. Label acuan: <b class="no">Dibantah</b></p>
+<table><tr><th>Sistem<th>Putusan<th>Alasan yang ditulis model<th>Waktu</tr>
+<tr><td class="n"><b>B0</b> Model saja<td class="n no"><b>Dibantah</b><td>Shayne Pattynama adalah pemain sepak bola asal Belanda, bukan Indonesia. Dia bermain untuk klub sepak bola Belanda, Anderlecht, sebelum pindah ke K.A.S. Eupen pada tahun 2022.<td class="n">2,9 dtk</tr>
+<tr><td class="n"><b>B1</b> + contoh<td class="n nee"><b>Bukti belum cukup</b><td>Tidak ada informasi pasti tentang Shayne Pattynama bermain untuk klub mana pada tanggal acuan.<td class="n">2,0 dtk</tr>
+<tr><td class="n"><b>B2</b> + pencarian bukti<td class="n yes"><b>Didukung</b><td>Shayne Pattynama bermain untuk K.A.S. Eupen sejak 1 Februari 2024.<td class="n">2,9 dtk</tr>
+<tr><td class="n"><b>B3</b> + pencarian hybrid<td class="n no"><b>Dibantah</b><td>Bukti menunjukkan Shayne Pattynama bermain untuk K.A.S. Eupen sejak 1 Februari 2024, bukan sebelumnya.<td class="n">3,7 dtk</tr>
+<tr><td class="n"><b>B4</b> + rencana dan cek<td class="n yes"><b>Didukung</b><td>Shayne Pattynama resmi menandatangani kontrak dengan K.A.S. Eupen pada 1 Februari 2024.<td class="n">6,7 dtk</tr>
+<tr class="pick"><td class="n"><b>B5</b> + model dilatih<td class="n no"><b>Dibantah</b><td>Bukti menyebut Buriram United, bukan K.A.S. Eupen.<td class="n">9,2 dtk</tr>
+<tr><td class="n"><b>B6</b> Agen dengan tool<td class="n no"><b>Dibantah</b><td>Bukti menyebut Eupen, bukan K.A.S. Eupen.<td class="n">14,9 dtk</tr></table>
+<p class="mute s" style="margin-top:16px">Baris berlatar abu-abu adalah sistem yang dipakai di halaman Cek klaim. Jawaban tersimpan dari pengujian 20 Desember 2026, seed 1.</p>
+</div></div>
+<div class="screen" id="hp" style="padding:0"><iframe src="mockup.html?s=hasil" style="width:390px;height:1560px;border:0;display:block"></iframe></div>
+<script>const s=new URLSearchParams(location.search).get('s')||'awal';document.getElementById(s).style.display='block';if(s==='hp')document.querySelector('header').remove();document.querySelectorAll('header a').forEach(a=>a.classList.toggle('on',(a.dataset.n||'').split(' ').includes(s)))</script>
+</body></html>

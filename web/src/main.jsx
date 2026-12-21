@@ -6,6 +6,7 @@ import "@fontsource/saira-extra-condensed/600.css";
 import "@fontsource/saira-extra-condensed/800.css";
 import "./style.css";
 import { MAX_DATE, checkLive, findSubject, kitOf, load } from "./data.js";
+import { MusicPlayer } from "./music.jsx";
 import { Console } from "./ui.jsx";
 import { Credits, Home, Missing, Profile, Result, Results, Squads } from "./pages.jsx";
 
@@ -119,6 +120,7 @@ function App({ subjects, media, claims }) {
           <a href="#/kredit">Kredit foto dan data</a>
         </div>
       </footer>
+      <MusicPlayer />
     </>
   );
 }

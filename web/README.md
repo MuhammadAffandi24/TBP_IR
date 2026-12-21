@@ -19,6 +19,13 @@ npm run build    # menulis ulang serving/static/
 | Jawaban | tersimpan dari `runs/` (seed 1) | model dijalankan di GPU |
 | Slider digeser | data berubah, putusan tetap untuk tanggal klaim | data berubah, klaim diperiksa ulang saat slider dilepas |
 
+## Musik
+
+1. Taruh lagu di `web/public/music/` dengan nama `Artis - Judul.mp3`. Urutan putar mengikuti abjad nama file.
+2. Jalankan `npm run build`. Daftar lagunya (`list.json`) dibuat otomatis.
+
+Folder lagu tidak ikut di-push karena lagunya berhak cipta. Untuk mesin GPU, upload folder `serving/static/music/` (termasuk `list.json`) secara manual. Tanpa folder itu, pemutar musik tidak tampil.
+
 ## Membuat ulang data dan foto
 
 Jalankan dari folder proyek, berurutan, di venv terpisah dari `.venv` proyek. Lakukan hanya jika data, hasil run, atau foto berubah.

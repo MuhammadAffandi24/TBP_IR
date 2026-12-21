@@ -9,6 +9,10 @@ __pycache__/
 # UI: hasil npm ci
 node_modules/
 
+# Lagu berhak cipta, hanya disimpan lokal
+web/public/music/
+serving/static/music/
+
 # Paper (PDF, hasil parsing, gambar) hanya disimpan lokal
 papers/
 
