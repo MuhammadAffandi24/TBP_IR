@@ -473,3 +473,8 @@ INFO:     172.24.0.1:0 - "GET /health HTTP/1.1" 200 OK
 INFO:     172.24.0.1:0 - "GET /music/The%20Temper%20Trap%20-%20Sweet%20Disposition.mp3 HTTP/1.1" 206 Partial Content
 INFO:     172.24.0.1:0 - "GET /health HTTP/1.1" 200 OK
 INFO:     172.24.0.1:0 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.24.0.1:0 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [638405]

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   STAGES, STAGE_NAME, clubName, clubNote, dec, fmt, fmtShort, kitOf, lastClub, load, sameName, shortTitle, snapIndex, stadiumPhoto,
 } from "./data.js";
-import { Crest, Cutout, Pitch, TimeMachine, Verdict, facts, useClubStatus, usePeriods } from "./ui.jsx";
+import { Checking, Crest, Cutout, Pitch, TimeMachine, Verdict, facts, useClubStatus, usePeriods } from "./ui.jsx";
 
 const FEATURED = ["rizky-ridho", "shayne-pattynama", "asnawi-mangkualam", "marselino-ferdinan", "jordi-amat", "witan-sulaeman",
   "yakob-sayuri", "ramadhan-sananta", "marc-klok", "saddil-ramdani"];
@@ -67,7 +67,7 @@ export function Home({ app, subjects, media, claims, go }) {
           </div>
         </div>
         <div className="wrap hero-time">
-          <TimeMachine date={date} onChange={setDate} periods={periods} />
+          <TimeMachine date={date} onChange={setDate} periods={periods} locked={!!app.busy} />
           <ul className="roster">
             {people.map((s) => (
               <li key={s.id}>
@@ -123,7 +123,7 @@ function Fixtures({ claims, subjects, media, app }) {
           const kit = kitOf(subjects, subject, c.as_of);
           return (
             <li key={c.id}>
-              <button onClick={() => app.run({ saved: c })} style={{ "--kit": kit?.body ?? "#4a6b7c" }}>
+              <button disabled={!!app.busy} onClick={() => app.run({ saved: c })} style={{ "--kit": kit?.body ?? "#4a6b7c" }}>
                 <span className="fx-top">{fmt(c.as_of)}</span>
                 <span className="fx-pic">
                   {media[`person-${c.subject}`] ? <Cutout media={media} subject={subject} /> : <Crest subject={subject} kit={kit} size={92} />}
@@ -198,7 +198,7 @@ export function Squads({ id, app, subjects, media, go }) {
           </li>
         ))}
       </ul>
-      <TimeMachine date={app.date} onChange={app.setDate} />
+      <TimeMachine date={app.date} onChange={app.setDate} locked={!!app.busy} />
       <SquadBoard subject={subject} date={app.date} subjects={subjects} media={media} onPlayer={(s) => go(`#/profil/${s.id}`)} />
     </main>
   );
@@ -250,7 +250,7 @@ export function Profile({ id, app, subjects, media, claims }) {
             <Stats subject={subject} date={app.date} />
           </div>
         </div>
-        <div className="wrap hero-time"><TimeMachine date={app.date} onChange={app.setDate} periods={periods} /></div>
+        <div className="wrap hero-time"><TimeMachine date={app.date} onChange={app.setDate} periods={periods} locked={!!app.busy} /></div>
       </section>
       <section className="wrap block two">
         <Career subject={subject} date={app.date} />
@@ -258,7 +258,7 @@ export function Profile({ id, app, subjects, media, claims }) {
           <div>
             <h2>Klaim tentang {subject.title}</h2>
             <ul className="claim-list">
-              {mine.map((c) => <li key={c.id}><button onClick={() => app.run({ saved: c })}>{c.claim}<small>{fmt(c.as_of)}</small></button></li>)}
+              {mine.map((c) => <li key={c.id}><button disabled={!!app.busy} onClick={() => app.run({ saved: c })}>{c.claim}<small>{fmt(c.as_of)}</small></button></li>)}
             </ul>
           </div>
         )}
@@ -313,11 +313,13 @@ export function Result({ id, app, subjects, media }) {
   const subject = subjects.find((s) => s.id === item?.subject);
   const periods = usePeriods(subject);
   if (saved.error) return <Missing />;
-  if (!item) {
+  const job = isLive ? app.busy : null; // pemeriksaan yang sedang berjalan
+  if (!item || (job && job.claim !== item.claim)) {
     return (
       <main className="wrap page">
-        <h1>{isLive && !app.busy ? "Belum ada hasil" : "Memeriksa klaim"}</h1>
-        <p className="lead">{isLive && !app.busy ? "Isi klaim di atas lalu tekan Cek klaim." : "Sistem sedang mencari bukti dan menyusun jawaban."}</p>
+        <h1>{isLive && !job ? "Belum ada hasil" : job?.claim ?? "Memuat klaim"}</h1>
+        {isLive && !job ? <p className="lead">Isi klaim di atas lalu tekan Cek klaim.</p>
+          : <Checking job={job}>{job && `dengan ${job.stage.toUpperCase()} untuk ${fmt(job.date)}. Sistem sedang mencari bukti dan menyusun jawaban.`}</Checking>}
       </main>
     );
   }
@@ -338,24 +340,28 @@ export function Result({ id, app, subjects, media }) {
               ? <Cutout media={media} subject={subject} /> : <Crest subject={subject} kit={kit} size={230} />)}
           </div>
           <div className="match-main">
-            <p className="asof">Putusan untuk {fmt(item.as_of)}</p>
+            <p className="asof">{job ? "Memeriksa" : "Putusan"} untuk {fmt(job?.date ?? item.as_of)}</p>
             <h1>{item.claim}</h1>
-            <div key={`${stage}${answer.label}`} className="stamp"><Verdict label={answer.label} big /></div>
-            {vs ? (
-              <div className="versus">
-                <div><small>Klaim</small><strong>{vs[2]}</strong></div><i>vs</i><div><small>Bukti</small><strong>{vs[1]}</strong></div>
-              </div>
-            ) : <p className="why">{answer.rationale || "Sistem tidak menulis alasan."}</p>}
-            <p className="meta">
-              {stage.toUpperCase()}, {STAGE_NAME[stage]}. {dec(answer.latency_s)} detik. {origin}
-              {item.gold && <> Label acuan: <Verdict label={item.gold} /></>}
-            </p>
+            {job ? <Checking job={job}>ulang dengan {job.stage.toUpperCase()}. Sistem sedang mencari bukti dan menyusun jawaban.</Checking> : (
+              <>
+                <div key={`${stage}${answer.label}`} className="stamp"><Verdict label={answer.label} big /></div>
+                {vs ? (
+                  <div className="versus">
+                    <div><small>Klaim</small><strong>{vs[2]}</strong></div><i>vs</i><div><small>Bukti</small><strong>{vs[1]}</strong></div>
+                  </div>
+                ) : <p className="why">{answer.rationale || "Sistem tidak menulis alasan."}</p>}
+                <p className="meta">
+                  {stage.toUpperCase()}, {STAGE_NAME[stage]}. {dec(answer.latency_s)} detik. {origin}
+                  {item.gold && <> Label acuan: <Verdict label={item.gold} /></>}
+                </p>
+              </>
+            )}
           </div>
         </div>
         {!isLive && (
           <div className="wrap stage-tabs" role="group" aria-label="Pilih sistem">
             {STAGES.map(([s, name]) => (
-              <button key={s} aria-pressed={s === stage} onClick={() => app.setStage(s)}>
+              <button key={s} disabled={!!app.busy} aria-pressed={s === stage} onClick={() => app.setStage(s)}>
                 <b>{s.toUpperCase()}</b><span>{name}</span><Verdict label={item.answers[s].label} />
               </button>
             ))}
@@ -365,17 +371,17 @@ export function Result({ id, app, subjects, media }) {
 
       <section className="wrap block">
         <h2>Mesin waktu{subject ? `: ${shortTitle(subject.title)}` : ""}</h2>
-        <TimeMachine date={date} onChange={setDate} periods={periods} claimDate={item.as_of}
+        <TimeMachine date={date} onChange={setDate} periods={periods} claimDate={item.as_of} locked={!!app.busy}
           onCommit={mode === "live" ? (d) => d !== item.as_of && app.run({ date: d, claim: item.claim }) : undefined} />
         <div className="moved" aria-live="polite">
-          {date !== item.as_of ? (
+          {job ? <p className="busy-note"><i className="spinner" aria-hidden="true" />Memeriksa ulang untuk {fmt(job.date)}. Slider dikunci sampai selesai.</p> : date !== item.as_of ? (
             <>
               <p>
                 <b>Data di bawah untuk {fmt(date)}.</b> Putusan di atas tetap untuk {fmt(item.as_of)}.
                 {mode === "live" ? " Pemeriksaan ulang berjalan setelah slider dilepas."
                   : live ? " Pindah ke Live untuk memeriksa ulang di tanggal ini." : " Memeriksa ulang di tanggal ini butuh mode Live."}
               </p>
-              <button onClick={() => setDate(item.as_of)}>Kembali ke tanggal klaim</button>
+              <button disabled={!!app.busy} onClick={() => setDate(item.as_of)}>Kembali ke tanggal klaim</button>
             </>
           ) : <p>Geser untuk melihat data pada tanggal lain.</p>}
         </div>
@@ -392,7 +398,7 @@ export function Result({ id, app, subjects, media }) {
         {subject?.squad && <SquadBoard subject={subject} date={date} subjects={subjects} media={media} onPlayer={(s) => app.go(`#/profil/${s.id}`)} />}
       </section>
 
-      <section className="wrap block"><h2>Bukti yang dibaca sistem</h2><Evidence answer={answer} passages={item.passages} focus={vs?.[1]} /></section>
+      <section className={`wrap block ${job ? "stale" : ""}`}><h2>Bukti yang dibaca sistem</h2><Evidence answer={answer} passages={item.passages} focus={vs?.[1]} /></section>
       {!isLive && (
         <section className="wrap block">
           <h2>Adu tujuh sistem</h2>

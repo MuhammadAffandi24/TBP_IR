@@ -15,7 +15,7 @@ klaim + as_of
   1. [LLM] planner: 1-3 query
   2. cari query mandiri bersamaan; query yang bergantung menunggu
        ada [Q1]? -> [LLM] baca jawaban Q1 -> isi ke query -> cari
-  3. gabungkan jadi 3 bukti
+  3. gabungkan jadi 3 bukti; dari satu daftar Wikidata (mis. semua klub seorang pemain) hanya satu potongan, supaya infobox tidak tergeser
   4. verifier: cek skor bukti per query (reranker, tanpa LLM)
        skor teratas < 4,0 -> hasil query itu diganti pencarian klaim asli (1x) -> gabungkan lagi
   5. [LLM] LLM penjawab: kutip fakta -> bandingkan -> label + alasan + nomor bukti

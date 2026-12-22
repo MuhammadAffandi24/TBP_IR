@@ -32,7 +32,7 @@ export function MusicPlayer() {
   const box = useRef(null);
 
   useEffect(() => {
-    fetch("./music/list.json").then((r) => (r.ok ? r.json() : [])).then((files) => setSongs(files.map(parse)), () => {});
+    fetch("./music/list.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((files) => setSongs(files.map(parse)), () => {});
   }, []);
   useEffect(() => {
     if (audio.current) audio.current.volume = volume;

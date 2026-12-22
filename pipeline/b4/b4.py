@@ -18,6 +18,7 @@ from pipeline.retrieval import Retriever
 
 HERE = Path(__file__).parent
 MAX_QUERIES = 3
+CANDIDATES = 10  # hasil per query yang disiapkan untuk merge(), sebagai pengganti potongan yang dilewati
 # Skor reranker teratas di bawah ini dianggap "query tidak menemukan apa-apa". Dipilih di dev dari run B3:
 # semua 31 klaim NEE di bawah 4,0. Skor tidak membedakan bukti lengkap dari sebagian (AUC 0,54),
 # jadi dipakai hanya untuk memicu cari ulang, tidak untuk langsung abstain.
@@ -71,19 +72,30 @@ def written_in(quote: str, sources: list[str]) -> bool:
 
 def merge(lists: list[list[dict]], k: int) -> list[dict]:
     """Bergiliran: satu potongan per query per putaran. Potongan atau teks yang sudah diambil
-    diganti urutan berikutnya dari query yang sama, supaya tiap query tetap mendapat jatah."""
-    chosen, seen = [], set()
+    diganti urutan berikutnya dari query yang sama, supaya tiap query tetap mendapat jatah.
+
+    Satu daftar Wikidata (mis. semua klub seorang pemain) bisa terpecah menjadi beberapa potongan.
+    Hanya satu yang diambil, supaya tidak menggeser bukti lain seperti infobox. Potongan sisanya
+    baru dipakai jika kandidat lain habis."""
+    chosen, seen, skipped = [], set(), []
     queues = [list(found) for found in lists]
     while len(chosen) < k and any(queues):
         for queue in queues:
             while queue and len(chosen) < k:
                 passage = queue.pop(0)
                 keys = {passage["passage_id"], normalize(passage["text"])}
-                if not keys & seen:
-                    seen |= keys
-                    chosen.append(passage)
-                    break
-    return chosen
+                if keys & seen:
+                    continue
+                seen |= keys
+                if passage["source"] == "wikidata":
+                    part_of = (passage["doc_id"], passage["section"])
+                    if part_of in seen:
+                        skipped.append(passage)
+                        continue
+                    seen.add(part_of)
+                chosen.append(passage)
+                break
+    return chosen + skipped[:k - len(chosen)]
 
 
 class B4(B3):
@@ -110,7 +122,7 @@ class B4(B3):
         def search(query: str) -> list[dict]:
             nonlocal retrieval_s
             start = time.perf_counter()
-            found = self.retriever.search(query, claim.as_of, self.top_k)
+            found = self.retriever.search(query, claim.as_of, max(CANDIDATES, self.top_k))
             retrieval_s += time.perf_counter() - start
             return found
 
@@ -133,9 +145,10 @@ class B4(B3):
                 continue
             for n in sorted({int(n) for n in REF.findall(query)}):
                 if n not in answers:
+                    top = results[n - 1][:self.top_k]
                     answers[n] = self.read_bridge(ask(self.bridge.messages(
-                        as_of=claim.as_of, question=plan[n - 1], evidence=format_evidence(results[n - 1])),
-                        f"bridge{n}"), results[n - 1])
+                        as_of=claim.as_of, question=plan[n - 1], evidence=format_evidence(top)),
+                        f"bridge{n}"), top)
                     trace["bridge"].append({"query": n, "answer": answers[n]})
             filled = REF.sub(lambda m: answers[int(m[1])], query)
             plan[i] = filled if all(answers[int(n)] for n in REF.findall(query)) else claim.text
@@ -213,8 +226,8 @@ class B4(B3):
 
     def describe(self) -> dict:
         prompts = {p.name: p.sha256 for p in (self.planner, self.bridge, self.plan_examples)}
-        return {**super().describe(), "prompts": prompts, "max_queries": MAX_QUERIES, "min_score": self.min_score,
-                "adaptive": self.adaptive}
+        return {**super().describe(), "prompts": prompts, "max_queries": MAX_QUERIES, "candidates": CANDIDATES,
+                "min_score": self.min_score, "adaptive": self.adaptive}
 
 
 class B4Fixed(B4):

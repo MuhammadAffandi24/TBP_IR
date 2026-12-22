@@ -92,18 +92,18 @@ function Legend({ periods }) {
 }
 
 /** Slider tanggal. onChange saat digeser, onCommit saat dilepas. */
-export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
+export function TimeMachine({ date, onChange, onCommit, periods, claimDate, locked }) {
   const move = (days) => {
     const next = toIso(Math.min(HI, Math.max(LO, toDay(date) + days)));
     onChange(next);
     onCommit?.(next);
   };
   return (
-    <div className="tm">
+    <div className={`tm ${locked ? "locked" : ""}`}>
       <div className="tm-head">
-        <button className="step" onClick={() => move(-182)} aria-label="Mundur setengah tahun">−6 bln</button>
+        <button className="step" disabled={locked} onClick={() => move(-182)} aria-label="Mundur setengah tahun">−6 bln</button>
         <output className="tm-date">{fmt(date)}</output>
-        <button className="step" onClick={() => move(182)} aria-label="Maju setengah tahun">+6 bln</button>
+        <button className="step" disabled={locked} onClick={() => move(182)} aria-label="Maju setengah tahun">+6 bln</button>
       </div>
       {periods && (
         <div className="tm-track" aria-hidden="true">
@@ -122,7 +122,7 @@ export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
       )}
       <div className="tm-range">
         {claimDate && <i className="claim-pin" style={{ left: `${pct(claimDate)}%` }}><b>Tanggal klaim</b></i>}
-        <input type="range" min={LO} max={HI} value={toDay(date)} aria-label="Geser tanggal" aria-valuetext={fmt(date)}
+        <input type="range" disabled={locked} min={LO} max={HI} value={toDay(date)} aria-label="Geser tanggal" aria-valuetext={fmt(date)}
           style={{ "--p": `${pct(date)}%` }}
           onChange={(e) => onChange(toIso(+e.target.value))}
           onPointerUp={(e) => onCommit?.(toIso(+e.target.value))}
@@ -132,6 +132,27 @@ export function TimeMachine({ date, onChange, onCommit, periods, claimDate }) {
         </div>
       </div>
       {periods && <Legend periods={periods} />}
+    </div>
+  );
+}
+
+/** Tanda sedang memeriksa. Detik yang berjalan menunjukkan sistem masih bekerja. */
+export function Checking({ job, children }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    setSeconds(0);
+    if (!job) return undefined;
+    const start = Date.now();
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - start) / 1000)), 500);
+    return () => clearInterval(timer);
+  }, [job]);
+  return (
+    <div className="checking">
+      <i className="spinner" aria-hidden="true" />
+      <div>
+        <p role="status"><b>Memeriksa klaim</b> {children}</p>
+        {job && <p className="secs" aria-hidden="true">{seconds} detik</p>}
+      </div>
     </div>
   );
 }
@@ -153,6 +174,7 @@ export function Console({ app, claims }) {
     return () => removeEventListener("pointerdown", away);
   }, []);
   const demo = mode === "demo";
+  const locked = !!busy;
   const pick = (c) => { setOpen(false); run({ saved: c }); };
   const keys = (e) => {
     if (!demo) return;
@@ -164,16 +186,16 @@ export function Console({ app, claims }) {
     else if (e.key === "Enter" && open && found[active]) { e.preventDefault(); pick(found[active]); }
   };
   return (
-    <form className="console" onSubmit={(e) => { e.preventDefault(); setOpen(false); run({}); }}>
+    <form className={`console ${locked ? "locked" : ""}`} aria-busy={locked} onSubmit={(e) => { e.preventDefault(); setOpen(false); run({}); }}>
       <div className="wrap console-in">
         <div className="field claim" ref={box}>
           <label htmlFor="claim">Klaim</label>
-          <input id="claim" value={claim} autoComplete="off" minLength={5} maxLength={500} required onKeyDown={keys}
+          <input id="claim" disabled={locked} value={claim} autoComplete="off" minLength={5} maxLength={500} required onKeyDown={keys}
             role={demo ? "combobox" : undefined} aria-expanded={demo ? open : undefined} aria-controls={demo ? listId : undefined}
             aria-activedescendant={demo && open && active >= 0 ? `${listId}-${active}` : undefined}
             placeholder={demo ? "Cari di 213 klaim tersimpan, misalnya Persib" : "Tulis satu klaim sepak bola Indonesia"}
             onFocus={() => demo && setOpen(true)} onChange={(e) => { setClaim(e.target.value); setActive(-1); setOpen(true); }} />
-          {demo && open && (
+          {demo && open && !locked && (
             <ul className="options" role="listbox" id={listId}>
               {found.map((c, i) => (
                 <li key={c.id} id={`${listId}-${i}`} role="option" aria-selected={i === active} onClick={() => pick(c)}>
@@ -186,12 +208,12 @@ export function Console({ app, claims }) {
         </div>
         <div className="field date">
           <label htmlFor="asof">Berlaku {fmt(date)}</label>
-          <input id="asof" type="date" min={MIN_DATE} max={MAX_DATE} value={date} required
+          <input id="asof" type="date" disabled={locked} min={MIN_DATE} max={MAX_DATE} value={date} required
             onChange={(e) => e.target.value >= MIN_DATE && e.target.value <= MAX_DATE && setDate(e.target.value)} />
         </div>
         <div className="field stage">
           <label htmlFor="stage">Sistem</label>
-          <select id="stage" value={stage} onChange={(e) => setStage(e.target.value)}>
+          <select id="stage" disabled={locked} value={stage} onChange={(e) => setStage(e.target.value)}>
             {STAGES.map(([id, name]) => <option key={id} value={id}>{id.toUpperCase()} · {name}</option>)}
           </select>
         </div>
@@ -199,14 +221,14 @@ export function Console({ app, claims }) {
           <legend>Mode</legend>
           {[["demo", "Demo"], ["live", "Live"]].map(([id, name]) => (
             <label key={id} className={mode === id ? "on" : ""}>
-              <input type="radio" name="mode" checked={mode === id} disabled={id === "live" && !live} onChange={() => setMode(id)} />{name}
+              <input type="radio" name="mode" checked={mode === id} disabled={locked || (id === "live" && !live)} onChange={() => setMode(id)} />{name}
             </label>
           ))}
         </fieldset>
-        <button className="go" disabled={busy}>{busy ? "Memeriksa" : "Cek klaim"}</button>
+        <button className="go" disabled={locked}>{locked ? <><i className="spinner" aria-hidden="true" />Memeriksa</> : "Cek klaim"}</button>
       </div>
       <p className={`wrap console-note ${error ? "err" : ""}`} role="status">
-        {error || (demo
+        {locked ? "Input dikunci sampai pemeriksaan selesai." : error || (demo
           ? `Demo memutar jawaban tersimpan.${live ? "" : " Live nonaktif karena server model tidak terhubung."}`
           : "Live menjalankan model di GPU. Satu klaim biasanya butuh 2 sampai 15 detik.")}
       </p>

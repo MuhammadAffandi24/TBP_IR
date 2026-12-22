@@ -63,6 +63,19 @@ class HelperTest(unittest.TestCase):
         self.assertEqual([p["passage_id"] for p in merge([[a, b, c], [same_text, d]], 3)], ["a", "d", "b"])
         self.assertEqual([p["passage_id"] for p in merge([[a, b, c, d]], 3)], ["a", "b", "c"])
 
+    def test_merge_takes_one_part_of_a_wikidata_list(self):
+        def part(name, section="anggota klub olahraga", source="wikidata"):
+            return {**hit(name, f"teks {name}"), "source": source, "doc_id": "Q1@1", "section": section}
+
+        c0, c1, born = part("c0"), part("c1"), part("born", "tanggal lahir")
+        lead, infobox = part("f0", "", "wikipedia"), part("infobox", "", "wikipedia")
+        ids = lambda lists, k=3: [p["passage_id"] for p in merge(lists, k)]  # noqa: E731
+        # Kasus Jordi Amat: dua potongan daftar klub Wikidata membuang infobox.
+        self.assertEqual(ids([[c0, c1, lead, infobox], [lead, c1, infobox]]), ["c0", "f0", "infobox"])
+        self.assertEqual(ids([[c0, born, lead]]), ["c0", "born", "f0"])  # properti lain tidak dibatasi
+        self.assertEqual(ids([[c0, c1, lead]]), ["c0", "f0", "c1"])  # sisa jatah diisi potongan yang dilewati
+        self.assertEqual(ids([[c0, c1]], 1), ["c0"])
+
     def test_quote(self):
         self.assertTrue(quote_found("lahir pada 16 Maret 1986.", [hit("a", "Boaz lahir pada 16 Maret 1986.")]))
         self.assertTrue(quote_found("Dewa United FC ... ground: Stadion Internasional Banten", [CLUB, GROUND]))

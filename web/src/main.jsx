@@ -20,12 +20,11 @@ function App({ subjects, media, claims }) {
   const [stage, setStageState] = useState("b5");
   const [mode, setMode] = useState("demo");
   const [live, setLive] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(null); // klaim yang sedang diperiksa: { claim, date, stage }
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
   const [hero, setHero] = useState("rizky-ridho");
   const running = useRef(false);
-  const waiting = useRef(null);
 
   useEffect(() => {
     const change = () => { setRoute(route()); scrollTo(0, 0); };
@@ -46,26 +45,24 @@ function App({ subjects, media, claims }) {
     if (c) { setClaim(c.claim); setDate(c.as_of); setError(""); }
   }, [page, id, claims]);
 
-  // GPU memproses satu klaim pada satu waktu. Selama sibuk, hanya permintaan terakhir yang disimpan.
-  const ask = useCallback(async (first) => {
-    if (running.current) { waiting.current = first; return; }
+  // GPU memproses satu klaim pada satu waktu. Selama sibuk, semua input dikunci.
+  const ask = useCallback(async (job) => {
+    if (running.current) return;
     running.current = true;
-    setBusy(true);
-    for (let job = first; job; job = waiting.current) {
-      waiting.current = null;
-      setError("");
-      try {
-        const answer = await checkLive(job);
-        if (!waiting.current) setResult({ ...job, as_of: job.date, subject: findSubject(subjects, job.claim)?.id, ...answer });
-      } catch (e) {
-        setError(e instanceof TypeError ? "Server model tidak terhubung. Jalankan API lalu coba lagi, atau pakai Demo." : e.message);
-      }
+    setBusy(job);
+    setError("");
+    try {
+      const answer = await checkLive(job);
+      setResult({ ...job, as_of: job.date, subject: findSubject(subjects, job.claim)?.id, ...answer });
+    } catch (e) {
+      setError(e instanceof TypeError ? "Server model tidak terhubung. Jalankan API lalu coba lagi, atau pakai Demo." : e.message);
     }
     running.current = false;
-    setBusy(false);
+    setBusy(null);
   }, [subjects]);
 
   const run = ({ saved, claim: text = claim, date: at = date }) => {
+    if (running.current) return;
     setError("");
     if (mode === "live") {
       if (saved) { text = saved.claim; at = saved.as_of; setClaim(text); setDate(at); }
@@ -81,6 +78,7 @@ function App({ subjects, media, claims }) {
     go(`#/klaim/${hit.id}`);
   };
   const setStage = (s) => {
+    if (running.current) return;
     setStageState(s);
     if (mode === "live" && page === "klaim" && id === "live" && result) ask({ claim: result.claim, date, stage: s });
   };
