@@ -1,5 +1,7 @@
 # B6 – Guarded Agentic LLM
 
+> **Mulai 2026-12-22 `b6` memakai alur baru B4** (tiga artikel teratas dibaca utuh, pertanyaan "Pada tanggal X, apakah benar ...?", label LLM tidak diubah kode), ditambah garis waktu dari tool. Guard tool tetap aktif. Isi dan angka di bawah adalah alur lama (`B6Lama`), yang tetap dipakai ablation dan red-team. Alur baru belum dinilai dengan benchmark.
+
 Induk: **B5** (terkuat di dev dan test). B6 = B5 + agen yang memilih tool sendiri + guard kode + cek temporal.
 Model sama (Qwen2.5-3B-Instruct, revisi terkunci), adapter LoRA B5 hanya aktif di langkah LLM penjawab.
 

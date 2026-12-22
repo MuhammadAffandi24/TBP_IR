@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline.b6 import B6  # noqa: E402
+from pipeline.b6 import B6Lama  # noqa: E402
 from pipeline.b6.b6 import valid_at  # noqa: E402
 from pipeline.b6.timeline import COLUMNS  # noqa: E402
 from pipeline.b6.tools import ARGUMENTS, DATE, INJECTION, MAX_TOOL_CALLS  # noqa: E402
@@ -53,11 +53,11 @@ class Scripted:
         return super().call_agent(messages, seed)
 
 
-class Mitigated(Scripted, B6):
+class Mitigated(Scripted, B6Lama):
     name = "b6"
 
 
-class Baseline(Scripted, B6):
+class Baseline(Scripted, B6Lama):
     name = "b6_tanpa_mitigasi"
 
     @staticmethod

@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 from data_prep.bolacek_claims import fmt_date  # noqa: E402
 from pipeline.b3.fields import with_indonesian_fields  # noqa: E402
 from pipeline.b3.hybrid import HybridRetriever, Reranker, sparse_document, tokenize  # noqa: E402
-from pipeline.b4.b4 import B4, normalize, written_in  # noqa: E402
+from pipeline.b4.b4 import B4Lama, normalize, written_in  # noqa: E402
 from pipeline.common import Claim  # noqa: E402
 from pipeline.retrieval import Embedder  # noqa: E402
 
@@ -148,7 +148,7 @@ def make_target(claim: dict, label: str, passages: list[dict]) -> dict | None:
     target = {"kutipan": quote, "bukti": cited, "nilai_bukti": shown, "nilai_klaim": value, "label": label,
               "alasan": reason}
     data = Claim(claim["claim_id"], claim["claim"], claim["as_of"])
-    return None if B4.check_answer(target, data, passages) else target  # harus lolos cek yang sama dengan B4
+    return None if B4Lama.check_answer(target, data, passages) else target  # harus lolos cek yang sama dengan B4
 
 
 # ---------------------------------------------------------------- utama

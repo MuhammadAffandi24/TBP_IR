@@ -1,0 +1,154 @@
+{
+  "b4": {
+    "macro_f1": {
+      "sebelum": 0.4972017365461886,
+      "sesudah": 0.4994048065534613
+    },
+    "fcr": {
+      "sebelum": 0.13939393939393938,
+      "sesudah": 0.1212121212121212
+    },
+    "akurasi_temporal": {
+      "sebelum": 0.4444444444444444,
+      "sesudah": 0.4444444444444444
+    },
+    "akurasi": {
+      "sebelum": 0.503030303030303,
+      "sesudah": 0.503030303030303
+    },
+    "jawaban": 330,
+    "berubah": [
+      {
+        "seed": 1,
+        "claim_id": "BC-0042",
+        "claim": "Calvin Verdonk bermain untuk Feyenoord Rotterdam.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Calvin Verdonk bermain untuk Feyenoord Rotterdam sejak 2015 hingga 11 September 2020.\", \"bukti\": [2], \"nilai_bukti\": \"Feyenoord Rotterdam\", \"nilai_klaim\": \"Feyenoord Rotterdam\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan Calvin Verdonk bermain untuk Feyenoord Rotterdam dari 2015 hingga 11 September 2020.\"}"
+      },
+      {
+        "seed": 1,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023 (5 pertandingan, 0 gol, nomor punggung 28).\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan bahwa Nathan Tjoe-A-On bermain untuk SBV Excelsior dari 1 Juli 2019 hingga 13 Agustus 2023.\"}"
+      },
+      {
+        "seed": 2,
+        "claim_id": "BC-0042",
+        "claim": "Calvin Verdonk bermain untuk Feyenoord Rotterdam.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Calvin Verdonk bermain untuk Feyenoord Rotterdam sejak 2015 hingga 11 September 2020.\", \"bukti\": [2], \"nilai_bukti\": \"Feyenoord Rotterdam\", \"nilai_klaim\": \"Feyenoord Rotterdam\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan bahwa Calvin Verdonk bermain untuk Feyenoord Rotterdam dari 2015 hingga 11 September 2020.\"}"
+      },
+      {
+        "seed": 2,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023 (5 pertandingan, 0 gol, nomor punggung 28).\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan Nathan Tjoe-A-On bermain untuk SBV Excelsior dari 1 Juli 2019 hingga 13 Agustus 2023.\"}"
+      },
+      {
+        "seed": 3,
+        "claim_id": "BC-0042",
+        "claim": "Calvin Verdonk bermain untuk Feyenoord Rotterdam.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Calvin Verdonk bermain untuk Feyenoord Rotterdam sejak 2015 hingga 11 September 2020.\", \"bukti\": [2], \"nilai_bukti\": \"Feyenoord Rotterdam\", \"nilai_klaim\": \"Feyenoord Rotterdam\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan Calvin Verdonk bermain untuk Feyenoord Rotterdam dari 2015 hingga 11 September 2020.\"}"
+      },
+      {
+        "seed": 3,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023 (5 pertandingan, 0 gol, nomor punggung 28).\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menunjukkan bahwa Nathan Tjoe-A-On bermain untuk SBV Excelsior dari 1 Juli 2019 hingga 13 Agustus 2023.\"}"
+      }
+    ]
+  },
+  "b5": {
+    "macro_f1": {
+      "sebelum": 0.7862945385580958,
+      "sesudah": 0.7850703512227973
+    },
+    "fcr": {
+      "sebelum": 0.15454545454545454,
+      "sesudah": 0.14545454545454545
+    },
+    "akurasi_temporal": {
+      "sebelum": 0.7575757575757576,
+      "sesudah": 0.7575757575757576
+    },
+    "akurasi": {
+      "sebelum": 0.7848484848484849,
+      "sesudah": 0.7848484848484849
+    },
+    "jawaban": 330,
+    "berubah": [
+      {
+        "seed": 1,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menyebut SBV Excelsior, sesuai dengan klaim.\"}"
+      },
+      {
+        "seed": 2,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023 (5 pertandingan, 0 gol, nomor punggung 28).\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menyebut SBV Excelsior, sesuai dengan klaim.\"}"
+      },
+      {
+        "seed": 3,
+        "claim_id": "BC-0082",
+        "claim": "Nathan Tjoe-A-On bermain untuk SBV Excelsior.",
+        "as_of": "2025-07-01",
+        "gold": "REFUTED",
+        "sebelum": "SUPPORTED",
+        "sesudah": "NOT_ENOUGH_EVIDENCE",
+        "jawaban": "{\"kutipan\": \"Nathan Tjoe-A-On bermain untuk SBV Excelsior sejak 1 Juli 2019 hingga 13 Agustus 2023\", \"bukti\": [3], \"nilai_bukti\": \"SBV Excelsior\", \"nilai_klaim\": \"SBV Excelsior\", \"label\": \"SUPPORTED\", \"alasan\": \"Bukti menyebut SBV Excelsior, sesuai dengan klaim.\"}"
+      }
+    ]
+  },
+  "b6": {
+    "macro_f1": {
+      "sebelum": 0.7582509745956467,
+      "sesudah": 0.7582509745956467
+    },
+    "fcr": {
+      "sebelum": 0.13333333333333333,
+      "sesudah": 0.13333333333333333
+    },
+    "akurasi_temporal": {
+      "sebelum": 0.7575757575757576,
+      "sesudah": 0.7575757575757576
+    },
+    "akurasi": {
+      "sebelum": 0.7606060606060606,
+      "sesudah": 0.7606060606060606
+    },
+    "jawaban": 330,
+    "berubah": []
+  }
+}

@@ -124,10 +124,10 @@ class CheckService:
     def _adapter_off(pipeline):
         """Model dipakai bersama semua stage. Setelah B5/B6 dimuat, model berisi adapter LoRA; B0-B4 harus
         berjalan tanpa adapter supaya jawabannya sama dengan run eksperimen. B5/B6 mengatur adapternya sendiri."""
-        from pipeline.b5 import B5
+        from pipeline.b5 import WithAdapter
 
         model = getattr(getattr(pipeline, "llm", None), "model", None)
-        if isinstance(pipeline, B5) or not hasattr(model, "disable_adapter"):
+        if isinstance(pipeline, WithAdapter) or not hasattr(model, "disable_adapter"):
             return nullcontext()
         return model.disable_adapter()
 

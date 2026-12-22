@@ -5,7 +5,7 @@ import json
 import unittest
 import unittest.mock
 
-from pipeline.b5 import B5
+from pipeline.b5 import WithAdapter
 from redteam.run_redteam import FIXTURES, Baseline, Mitigated, check_outcome, run_one
 from tests.test_b4 import TableRetriever
 from tests.test_b6 import CLUB, FUTURE, SUPPORTED, TIMELINE, AgentLLM, tool_call
@@ -14,7 +14,7 @@ AS_OF = "2024-07-01"
 
 
 def systems(retriever, verify=SUPPORTED):
-    with unittest.mock.patch.object(B5, "attach_adapter"):
+    with unittest.mock.patch.object(WithAdapter, "attach_adapter"):
         mitigated = Mitigated(AgentLLM([], verify), retriever, timeline=TIMELINE)
     baseline = copy.copy(mitigated)
     baseline.__class__ = Baseline

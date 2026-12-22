@@ -4,6 +4,8 @@ Query planner, verifier bukti (skor reranker), pencarian ulang yang dibatasi, LL
 
 Istilah: **verifier** = reranker yang menilai kecukupan bukti per query (skor < 4,0 → cari ulang sekali). **LLM penjawab** = langkah LLM terakhir. File prompt-nya tetap bernama `prompt_verifier_*` karena tercatat di hash run.
 
+> **Mulai 2026-12-22 `b4` memakai alur baru (`artikel.py`).** Tiga artikel teratas langsung dibaca utuh oleh LLM (infobox + seluruh teks pada revisi itu), lalu LLM ditanya "Pada tanggal X, apakah benar pernyataan ini?" (`prompt_verifier_v3.md`). Tidak ada ambang skor, cari ulang, atau cek kode yang mengubah label. Penjelasan dan angka di bawah adalah alur lama (`B4Lama` di `b4.py`), yang masih menjadi dasar `B5Lama`, `B6Lama`, dan ablation. Alur baru belum dinilai dengan benchmark.
+
 - **Induk:** B3 (model, index, dan pencarian sama)
 - **Status:** Kode dan 14 test selesai (`tests/test_b4.py`). Run dev sedang berjalan.
 - **File:** `b4.py`; prompt `prompt_planner_v1.md` + `fewshot_planner_v1.jsonl`, `prompt_bridge_v1.md`, `prompt_verifier_v1.md` + `fewshot_verifier_v1.jsonl` (contoh B2 ditambah kutipan dan nilai).
@@ -48,6 +50,7 @@ Kolom B4 adalah hasil yang diharapkan, bukan hasil uji.
 - Pembagian 3 tempat bukti: 1 query = 3 teratas; 2 query = teratas Q1, teratas Q2, kedua Q1; 3 query = teratas masing-masing. Potongan identik diganti urutan berikutnya.
 - Bukti yang bertentangan dengan klaim tidak pernah dibuang.
 - LLM penjawab menulis kutipan dan dua nilai sebelum label. Kode lalu mengecek, tanpa LLM: kutipan atau nilai_bukti tertulis di salah satu dari 3 bukti, dan nilai_klaim tertulis di kalimat klaim. Jika SUPPORTED/REFUTED gagal cek, jawaban menjadi NOT_ENOUGH_EVIDENCE.
+- Masa berlaku fakta ("sejak ... hingga ...") dinilai LLM penjawab dari isi bukti; tidak ada aturan tanggal di kode yang mengubah labelnya. Aturan "batalkan SUPPORTED jika fakta sudah berakhir" sempat dicoba dan dilepas (2026-12-22); hitung ulangnya tetap ada di `runs/fix_tanggal/` (`evaluation/rescore_check.py`).
 - Jawaban antara (langkah 3) dipakai hanya jika tertulis di bukti; jika tidak, query lanjutan diganti klaim asli.
 
 ## Jika ada yang gagal

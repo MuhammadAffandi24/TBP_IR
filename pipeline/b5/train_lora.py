@@ -22,7 +22,7 @@ from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
-from pipeline.b4 import B4  # noqa: E402
+from pipeline.b4 import B4Lama  # noqa: E402
 from pipeline.common import MODEL_ID, MODEL_REVISION, Claim  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,7 +39,7 @@ class NoSearch:
         return {}
 
 
-def encode(tokenizer, verifier: B4, row: dict) -> dict:
+def encode(tokenizer, verifier: B4Lama, row: dict) -> dict:
     """Token prompt (tanpa loss) dan token jawaban (dengan loss)."""
     claim = Claim(row["claim_id"], row["claim"], row["as_of"])
     messages = verifier.build_messages(claim, row["evidence"])
@@ -76,7 +76,7 @@ def main() -> None:
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
-    verifier = B4(None, NoSearch())
+    verifier = B4Lama(None, NoSearch())
     rows = [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines() if line.strip()]
     train = [encode(tokenizer, verifier, r) for r in rows if r["split"] == "train"]
     val = [encode(tokenizer, verifier, r) for r in rows if r["split"] == "val"]

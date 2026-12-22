@@ -2,6 +2,8 @@
 
 Model dasar yang sama (Qwen2.5-3B-Instruct, revisi terkunci) dipasangi adapter LoRA. Pencarian, index, prompt, dan contoh sama dengan B4.
 
+> **Mulai 2026-12-22 `b5` memakai alur baru B4** (tiga artikel teratas dibaca utuh, pertanyaan "Pada tanggal X, apakah benar ...?", label LLM tidak diubah kode), dengan adapter LoRA yang sama. Adapter itu dilatih dengan prompt lama. Isi dan angka di bawah adalah alur lama (`B5Lama`), yang tetap dipakai ablation. Alur baru belum dinilai dengan benchmark.
+
 - **Induk:** B4 (setelan v2 yang dikunci)
 - **Status:** Adapter dilatih (`runs/lora/b5_v1`). Dev dan test: lihat Hasil.
 

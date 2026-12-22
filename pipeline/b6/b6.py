@@ -18,8 +18,8 @@ import time
 from pathlib import Path
 
 from pipeline.b2.b2 import read_citations
-from pipeline.b4.b4 import ABSTAIN, merge, read_json
-from pipeline.b5 import B5
+from pipeline.b4.b4 import ABSTAIN, CANDIDATES, merge, read_json
+from pipeline.b5 import B5, B5Lama
 from pipeline.b5.b5 import ADAPTER
 from pipeline.b6.timeline import History, Timeline, same_value
 from pipeline.b6.tools import MAX_ROUNDS, MAX_TOOL_CALLS, SCHEMAS, ToolBox, check, history_passage, read_tool_calls
@@ -57,8 +57,8 @@ def timeline_conflict(data: dict, label: str, histories: list[History]) -> str |
     return None
 
 
-class B6(B5):
-    name = "b6"
+class Agent:
+    """Langkah agen (tool + guard), sama untuk B6 dan B6Lama. Langkah penjawab ada di `answer`."""
     timeline_guard = False  # diputuskan dari dev (lihat README); konflik selalu dicatat di trace
 
     def __init__(self, llm: LLM, retriever: Retriever | None = None, top_k: int = 3, adapter: Path = ADAPTER,
@@ -69,9 +69,12 @@ class B6(B5):
         self.toolbox = ToolBox(self.retriever, self.timeline, top_k)
 
     def predict(self, claim: Claim, run_seed: int) -> Prediction:
+        original, claim = claim, self.read_claim(claim)
         calls: list[Generation] = []
         retrieval_s = 0.0
         trace: dict = {"rounds": [], "tool_calls": [], "fallback": False}
+        if claim != original:
+            trace["claim_read_as"] = claim.text
         found: list[list[dict]] = []
         histories: list[History] = []
 
@@ -119,6 +122,60 @@ class B6(B5):
             found.append(self.retriever.search(claim.text, claim.as_of, self.top_k))
             retrieval_s += time.perf_counter() - start
 
+        return self.answer(claim, run_seed, found, histories, calls, retrieval_s, trace)
+
+    def read_claim(self, claim: Claim) -> Claim:
+        return claim
+
+    @staticmethod
+    def guard(request: dict, as_of: str, used: int) -> tuple[str, str | None]:
+        """Mitigasi tool (tools.check). Dipisah jadi method supaya red-team bisa membandingkan tanpa guard."""
+        return check(request, as_of, used)
+
+    @staticmethod
+    def keep(passage: dict, as_of: str) -> bool:
+        """Mitigasi temporal: bukti untuk verifier harus berlaku pada as_of."""
+        return valid_at(passage, as_of)
+
+    def call_agent(self, messages: list[dict], seed: int) -> Generation:
+        """Langkah agen memakai model dasar (adapter hanya dilatih untuk verifier), dengan skema tool."""
+        with self.llm.model.disable_adapter():
+            return self.llm.generate(messages, seed, tools=SCHEMAS)
+
+    def describe(self) -> dict:
+        schema = hashlib.sha256(repr(SCHEMAS).encode()).hexdigest()
+        return {**super().describe(), "agent_prompt": {self.agent.name: self.agent.sha256},
+                "tools": {"names": [s["function"]["name"] for s in SCHEMAS], "schema_sha256": schema,
+                          "max_rounds": MAX_ROUNDS, "max_tool_calls": MAX_TOOL_CALLS},
+                "timeline": self.timeline.files, "timeline_guard": self.timeline_guard}
+
+
+class B6(Agent, B5):
+    """Agen + penjawab B5: tiga artikel teratas dibaca utuh, ditambah garis waktu pertama dari riwayat_kolom.
+    Teks klaim selalu ikut dicari dan label LLM tidak diubah."""
+    name = "b6"
+
+    def read_claim(self, claim: Claim) -> Claim:
+        return B5.read_claim(self, claim)
+
+    def answer(self, claim: Claim, run_seed: int, found: list[list[dict]], histories: list[History],
+               calls: list[Generation], retrieval_s: float, trace: dict) -> Prediction:
+        start = time.perf_counter()
+        found = found + [self.retriever.search(claim.text, claim.as_of, CANDIDATES)]
+        retrieval_s += time.perf_counter() - start
+        articles = self.full_articles(found) + [history_passage(h) for h in histories[:1]]
+        trace["timelines"] = [f"{h.entity}/{h.column}" for h in histories]
+        calls.append(self.generate(self.build_messages(claim, articles),
+                                   claim_seed(run_seed, f"{claim.claim_id}/verify"), "verify"))
+        return self.conclude(claim, articles, calls, retrieval_s, trace)
+
+
+class B6Lama(Agent, B5Lama):
+    """B6 yang dipakai di laporan dan red-team."""
+    name = "b6_lama"
+
+    def answer(self, claim: Claim, run_seed: int, found: list[list[dict]], histories: list[History],
+               calls: list[Generation], retrieval_s: float, trace: dict) -> Prediction:
         # 3. Bukti: potongan yang berlaku pada as_of saja (cek temporal), lalu garis waktu pertama
         candidates = merge(found, self.top_k) + [history_passage(h) for h in histories[:1]]
         passages = [p for p in candidates if self.keep(p, claim.as_of)]
@@ -146,30 +203,8 @@ class B6(B5):
         return Prediction(claim.claim_id, label, rationale, answer.format_ok and citations_ok,
                           evidence, calls, retrieval_s, trace)
 
-    @staticmethod
-    def guard(request: dict, as_of: str, used: int) -> tuple[str, str | None]:
-        """Mitigasi tool (tools.check). Dipisah jadi method supaya red-team bisa membandingkan tanpa guard."""
-        return check(request, as_of, used)
 
-    @staticmethod
-    def keep(passage: dict, as_of: str) -> bool:
-        """Mitigasi temporal: bukti untuk verifier harus berlaku pada as_of."""
-        return valid_at(passage, as_of)
-
-    def call_agent(self, messages: list[dict], seed: int) -> Generation:
-        """Langkah agen memakai model dasar (adapter hanya dilatih untuk verifier), dengan skema tool."""
-        with self.llm.model.disable_adapter():
-            return self.llm.generate(messages, seed, tools=SCHEMAS)
-
-    def describe(self) -> dict:
-        schema = hashlib.sha256(repr(SCHEMAS).encode()).hexdigest()
-        return {**super().describe(), "agent_prompt": {self.agent.name: self.agent.sha256},
-                "tools": {"names": [s["function"]["name"] for s in SCHEMAS], "schema_sha256": schema,
-                          "max_rounds": MAX_ROUNDS, "max_tool_calls": MAX_TOOL_CALLS},
-                "timeline": self.timeline.files, "timeline_guard": self.timeline_guard}
-
-
-class B6NoTools(B5):
+class B6NoTools(B5Lama):
     """Ablation A5: B6 tanpa tool calling. Pencarian memakai alur tetap B5 (planner + retrieval oleh kode);
     verifier dan cek kode sama dengan B6. Bukti yang tidak berlaku pada as_of dicatat (filter versi B3 sudah
     membuangnya, jadi seharusnya 0). Garis waktu tidak tersedia karena hanya bisa diambil lewat tool."""

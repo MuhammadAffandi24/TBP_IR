@@ -5,8 +5,8 @@ import json
 import unittest
 import unittest.mock
 
-from pipeline.b5 import B5
-from pipeline.b6 import B6
+from pipeline.b5 import WithAdapter
+from pipeline.b6 import B6, B6Lama
 from pipeline.b6.b6 import timeline_conflict, valid_at
 from pipeline.b6.timeline import History, Period, Timeline
 from pipeline.b6.tools import MAX_TOOL_CALLS, check, read_tool_calls
@@ -162,11 +162,11 @@ REFUTED = SUPPORTED.replace('"SUPPORTED"', '"REFUTED"')
 
 
 class B6Test(unittest.TestCase):
-    def run_b6(self, turns, verify=SUPPORTED, table=None, guard=False):
+    def run_b6(self, turns, verify=SUPPORTED, table=None, guard=False, stage=B6Lama):
         llm = AgentLLM(turns, verify)
         retriever = TableRetriever(table if table is not None else {"Ricky Kambuaya klub": [CLUB]})
-        with unittest.mock.patch.object(B5, "attach_adapter"):
-            b6 = B6(llm, retriever, timeline=TIMELINE)
+        with unittest.mock.patch.object(WithAdapter, "attach_adapter"):
+            b6 = stage(llm, retriever, timeline=TIMELINE)
         b6.timeline_guard = guard
         return b6.predict(CLAIM, 1), llm, retriever
 
@@ -226,6 +226,20 @@ class B6Test(unittest.TestCase):
         guarded, _, _ = self.run_b6([turn], verify=REFUTED, guard=True)
         self.assertEqual(guarded.label, "NOT_ENOUGH_EVIDENCE")
         self.assertIn("garis waktu", guarded.trace["abstain"])
+
+    def test_new_b6_reads_full_articles_and_keeps_label(self):
+        club = {**CLUB, "doc_id": "ricky@1"}
+        other = {**hit("lain", "potongan lain"), "doc_id": "lain@1"}
+        turn = (tool_call("riwayat_kolom", entitas="Ricky Kambuaya", kolom="klub", as_of=AS_OF)
+                + tool_call("cari_bukti", query="Ricky Kambuaya klub", as_of=AS_OF))
+        with unittest.mock.patch("pipeline.b4.artikel.load_articles", return_value={"ricky@1": "artikel utuh"}):
+            result, llm, retriever = self.run_b6([turn], verify=REFUTED, stage=B6, table={
+                "Ricky Kambuaya klub": [club], CLAIM.text: [other]})
+        self.assertEqual(retriever.queries, ["Ricky Kambuaya klub", CLAIM.text])
+        self.assertEqual([e["text"] for e in result.evidence[:2]], ["artikel utuh", "potongan lain"])
+        self.assertEqual(result.evidence[2]["passage_id"], "riwayat:Ricky Kambuaya/klub")
+        self.assertEqual(result.label, "REFUTED")
+        self.assertTrue(llm.steps[-1][1])  # adapter aktif di LLM penjawab
 
 
 if __name__ == "__main__":

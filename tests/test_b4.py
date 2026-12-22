@@ -1,9 +1,10 @@
 """Test B4 tanpa GPU: LLM dan pencarian tiruan."""
 
+import json
 import unittest
 import unittest.mock
 
-from pipeline.b4 import B4, B4Fixed, B4NoRetry
+from pipeline.b4 import B4, B4Fixed, B4Lama, B4NoRetry
 from pipeline.b4.b4 import merge, quote_found, read_plan
 from pipeline.common import Claim, Generation
 from tests.test_b2 import passage
@@ -87,7 +88,7 @@ class HelperTest(unittest.TestCase):
 class B4Test(unittest.TestCase):
     def run_b4(self, plan, verify, table, bridge='{"jawaban": ""}'):
         llm, retriever = ScriptedLLM(plan, verify, bridge), TableRetriever(table)
-        return B4(llm, retriever).predict(CLAIM, 1), llm, retriever
+        return B4Lama(llm, retriever).predict(CLAIM, 1), llm, retriever
 
     def test_sequential_query_uses_answer_of_first(self):
         result, llm, retriever = self.run_b4(
@@ -158,6 +159,99 @@ class B4Test(unittest.TestCase):
         self.assertEqual(result.label, "NOT_ENOUGH_EVIDENCE")
         self.assertIn("nilai_klaim", result.trace["abstain"])
 
+    def check(self, claim, as_of, quote, value, passages, label="SUPPORTED"):
+        data = {"kutipan": quote, "nilai_bukti": value, "nilai_klaim": value, "label": label}
+        return B4Lama.check_answer(data, Claim("X-2", claim, as_of), passages, date_rule=True)
+
+    COACH = {**hit("pelatih", "Tim nasional sepak bola Indonesia (Wikidata) - kepala pelatih\n"
+                   "Pelatih kepala Tim nasional sepak bola Indonesia adalah Shin Tae-yong sejak 1 Januari 2020 hingga "
+                   "6 Januari 2025. Pelatih kepala Tim nasional sepak bola Indonesia adalah Patrick Kluivert sejak "
+                   "8 Januari 2025 hingga 16 Oktober 2025. Pelatih kepala Tim nasional sepak bola Indonesia "
+                   "adalah John Herdman sejak Januari 2026 [nilai utama]."), "title": "Tim nasional sepak bola Indonesia"}
+    ERA = hit("era", "Tim nasional sepak bola Indonesia\n2020–2024: Era Shin Tae-yong. PSSI memperkenalkan Shin Tae-yong sebagai pelatih baru.")
+    STY = "Pelatih kepala tim nasional Indonesia adalah Shin Tae-yong"
+    STY_QUOTE = ("Pelatih kepala Tim nasional sepak bola Indonesia adalah Shin Tae-yong sejak 1 Januari 2020 "
+                 "hingga 6 Januari 2025.")
+
+    def test_ended_fact_does_not_support_claim(self):
+        reason = self.check(self.STY, "2026-07-01", self.STY_QUOTE, "Shin Tae-yong", [self.COACH, self.ERA])
+        self.assertEqual(reason, "fakta sudah berakhir sebelum as_of")
+        # Kutipan dua kalimat sekaligus, keduanya sudah berakhir.
+        both = " ".join(self.COACH["text"].split("\n")[1].split(". ")[:2]) + "."
+        self.assertIsNotNone(self.check(self.STY, "2026-07-01", both, "Shin Tae-yong", [self.COACH, self.ERA]))
+        # Kutipan tidak persis: kalimat dicari lewat nilai_bukti.
+        self.assertIsNotNone(self.check(self.STY, "2026-07-01", "Pelatihnya Shin", "Shin Tae-yong", [self.COACH]))
+        # Tanggal akhir sama dengan as_of dihitung sudah berakhir.
+        self.assertIsNotNone(self.check(self.STY, "2025-01-06", self.STY_QUOTE, "Shin Tae-yong", [self.COACH]))
+
+        verify = json.dumps({"kutipan": self.STY_QUOTE, "bukti": [1], "nilai_bukti": "Shin Tae-yong",
+                             "nilai_klaim": "Shin Tae-yong", "label": "SUPPORTED", "alasan": "Sesuai."})
+        claim = Claim("X-2", self.STY, "2026-07-01")
+        # Pipeline tidak memakai aturan tanggal: label LLM dipakai apa adanya.
+        result = B4Lama(ScriptedLLM('{"query": ["pelatih"]}', verify), TableRetriever({"pelatih": [self.COACH]})
+                    ).predict(claim, 1)
+        self.assertEqual(result.label, "SUPPORTED")
+        self.assertNotIn("abstain", result.trace)
+
+    def test_final_llm_receives_every_passage_in_full(self):
+        long = hit("panjang", " ".join(f"kata{i}" for i in range(2000)) + " AKHIR.")
+        passages = [self.COACH, long, GROUND]
+        prompt = B4Lama(ScriptedLLM("", ""), TableRetriever({})).build_messages(CLAIM, passages)[-1]["content"]
+        for passage in passages:
+            self.assertIn(passage["text"], prompt)
+
+    def test_fact_still_valid_at_as_of_is_kept(self):
+        self.assertIsNone(self.check(self.STY, "2024-07-01", self.STY_QUOTE, "Shin Tae-yong", [self.COACH]))
+        # Hanya tahun: dianggap berlaku sampai akhir tahun itu.
+        club = hit("klub", "Ricky bermain untuk Persib sejak 2023 hingga 2025.")
+        self.assertIsNone(self.check("Ricky bermain untuk Persib", "2025-07-01", club["text"], "Persib", [club]))
+        self.assertIsNotNone(self.check("Ricky bermain untuk Persib", "2026-01-01", club["text"], "Persib", [club]))
+
+    def test_sentence_without_end_date_is_unchanged(self):
+        # Riwayat Shin di potongan yang sama tidak membatalkan Kluivert.
+        quote = "Pelatih kepala Tim nasional sepak bola Indonesia adalah Patrick Kluivert sejak 8 Januari 2025"
+        self.assertIsNone(self.check("Pelatih kepala tim nasional Indonesia adalah Patrick Kluivert", "2025-07-01",
+                                     quote, "Patrick Kluivert", [self.COACH]))
+        self.assertIsNone(self.check("Ricky bermain untuk Dewa United FC", "2026-07-01", CLUB["text"],
+                                     "Dewa United FC", [CLUB]))
+        # Pernah pergi lalu kembali ke klub yang sama.
+        back = hit("klub", "Ricky bermain untuk Persib sejak 2019 hingga 2021. Ricky bermain untuk Persib sejak 2024.")
+        self.assertIsNone(self.check("Ricky bermain untuk Persib", "2026-07-01", "Ricky bermain untuk Persib",
+                                     "Persib", [back]))
+
+    def test_end_date_only_matters_for_present_supported_claims(self):
+        self.assertIsNone(self.check("Shin Tae-yong pernah melatih tim nasional Indonesia", "2026-07-01",
+                                     self.STY_QUOTE, "Shin Tae-yong", [self.COACH]))
+        self.assertIsNone(self.check(self.STY, "2026-07-01", self.STY_QUOTE, "Shin Tae-yong", [self.COACH], "REFUTED"))
+
+    def test_b4_reads_top_three_full_articles_and_keeps_llm_label(self):
+        def doc(name, score=1.0):  # skor rendah: tetap masuk, tanpa cari ulang
+            return {**hit(f"{name}#f1", f"potongan {name}", score), "doc_id": name}
+
+        reply = json.dumps({"kutipan": "tidak ada", "bukti": [1], "keadaan": "-", "label": "SUPPORTED", "alasan": "Ya."})
+        retriever = TableRetriever({"pelatih": [doc("a"), {**doc("a"), "passage_id": "a#f2"}, doc("b"), doc("c")],
+                                    self.STY: [doc("d")]})
+        llm = ScriptedLLM('{"query": ["pelatih"]}', reply, reply)
+        result = B4(llm, retriever, articles={n: f"artikel utuh {n}" for n in "abcd"}
+                    ).predict(Claim("X-3", self.STY, "2026-07-01"), 1)
+        question = llm.steps[-1][1]
+        self.assertEqual(retriever.queries, ["pelatih", self.STY])
+        self.assertEqual([e["text"] for e in result.evidence], ["artikel utuh a", "artikel utuh d", "artikel utuh b"])
+        for e in result.evidence:
+            self.assertIn(e["text"], question)
+        self.assertIn(f'Pada tanggal 1 Juli 2026, apakah benar pernyataan ini: "{self.STY}"', question)
+        self.assertEqual((result.label, result.trace["check"]), ("SUPPORTED", "kutipan tidak ada di bukti"))
+
+    def test_names_are_matched_to_article_titles(self):
+        from pipeline.b4.artikel import fix_names
+
+        titles = ["Shin Tae-yong", "Rizky Ridho", "Yakob Sayuri", "Yance Sayuri", "Tim nasional sepak bola Indonesia"]
+        self.assertEqual(fix_names("shintayong pelatih timnas indonesia", titles),
+                         "Shin Tae-yong pelatih tim nasional sepak bola indonesia")
+        self.assertEqual(fix_names("Rizki Ridho lahir di Surabaya.", titles), "Rizky Ridho lahir di Surabaya.")
+        self.assertEqual(fix_names("Yance Sayuri bermain untuk Malut.", titles), "Yance Sayuri bermain untuk Malut.")
+        self.assertEqual(fix_names("Patrick Kluivert pelatih.", titles), "Patrick Kluivert pelatih.")
+
     def test_broken_plan_searches_claim(self):
         result, _, retriever = self.run_b4("bukan JSON", VERIFY, {CLAIM.text: [CLUB, GROUND]})
         self.assertEqual(retriever.queries, [CLAIM.text])
@@ -185,18 +279,26 @@ class FakeAdapterModel:
 
 class B5Test(unittest.TestCase):
     def test_adapter_only_in_verifier(self):
-        from pipeline.b5 import B5
+        from pipeline.b5 import B5, B5Lama, WithAdapter
 
         llm = ScriptedLLM('{"query": ["klub Ricky", "markas [Q1]"]}', VERIFY, '{"jawaban": "Dewa United FC"}')
         llm.model = FakeAdapterModel()
         used = []
         original = llm.generate
         llm.generate = lambda messages, seed: (used.append(llm.model.disabled), original(messages, seed))[1]
-        with unittest.mock.patch.object(B5, "attach_adapter"):
-            stage = B5(llm, TableRetriever({"klub Ricky": [CLUB], "markas Dewa United FC": [GROUND]}))
+        with unittest.mock.patch.object(WithAdapter, "attach_adapter"):
+            stage = B5Lama(llm, TableRetriever({"klub Ricky": [CLUB], "markas Dewa United FC": [GROUND]}))
         result = stage.predict(CLAIM, 1)
         self.assertEqual(used, [True, True, False])  # plan dan bridge tanpa adapter, verify dengan adapter
         self.assertEqual(result.label, "REFUTED")
+
+        used.clear()
+        club, ground = ({**p, "doc_id": p["passage_id"]} for p in (CLUB, GROUND))
+        with unittest.mock.patch.object(WithAdapter, "attach_adapter"):
+            stage = B5(llm, TableRetriever({"klub Ricky": [club], "markas Dewa United FC": [ground]}), articles={})
+        result = stage.predict(CLAIM, 1)
+        self.assertEqual(used, [True, True, False])
+        self.assertEqual([e["passage_id"] for e in result.evidence], ["pemain", "klub"])
 
 
 if __name__ == "__main__":

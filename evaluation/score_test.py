@@ -33,9 +33,9 @@ def blind() -> None:
     print(f"{len(rows)} klaim tanpa label -> {BLIND.relative_to(ROOT).as_posix()}")
 
 
-def score() -> None:
+def score(runs: Path = ROOT / "runs") -> None:
     golds = read_jsonl(GOLD)
-    for run_dir in sorted((ROOT / "runs").glob("*/test/*")):
+    for run_dir in sorted(runs.glob("*/test/*")):
         # manifest ditulis terakhir, jadi run tanpa manifest berarti belum selesai
         if (run_dir / "metrics.json").exists() or not (run_dir / "manifest.json").exists():
             continue
@@ -57,4 +57,6 @@ def score() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("blind", "score"))
-    {"blind": blind, "score": score}[parser.parse_args().command]()
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs", help="folder run lain, mis. runs/fix_tanggal")
+    args = parser.parse_args()
+    blind() if args.command == "blind" else score(args.runs.resolve())

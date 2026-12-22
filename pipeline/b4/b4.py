@@ -14,6 +14,7 @@ from pathlib import Path
 from pipeline.b2.b2 import format_evidence, read_citations
 from pipeline.b3 import B3
 from pipeline.common import LLM, Claim, FewShot, Generation, Prediction, Prompt, claim_seed, read_json_answer
+from pipeline.dates import DATE, to_date
 from pipeline.retrieval import Retriever
 
 HERE = Path(__file__).parent
@@ -25,6 +26,8 @@ CANDIDATES = 10  # hasil per query yang disiapkan untuk merge(), sebagai penggan
 MIN_SCORE = 4.0
 REF = re.compile(r"\[Q([1-9])\]")
 ABSTAIN = "NOT_ENOUGH_EVIDENCE"
+UNTIL = re.compile(rf"\bhingga ({DATE})(?![\d–-])")  # bukan "1990-an" atau "2007–08"
+ENDED = "fakta sudah berakhir sebelum as_of"
 
 
 def read_json(text: str) -> dict | None:
@@ -70,6 +73,34 @@ def written_in(quote: str, sources: list[str]) -> bool:
     return bool(parts) and all(any(part in text for text in texts) for part in parts)
 
 
+def sentences(passage: dict) -> list[str]:
+    """Kalimat satu bukti. Setiap pernyataan Wikidata diawali judulnya, jadi "... Port F.C. <judul> ..." juga
+    terpisah; di tempat lain titik setelah satu huruf besar ("F.C. Kopenhagen") bukan akhir kalimat."""
+    title = passage.get("title")
+    start = rf"(?<=\.)\s+(?={re.escape(title)})|" if title else ""
+    split = re.compile(start + r"(?<=\.)(?<!\b[A-Z]\.)\s+(?=[A-Z])")
+    return [s for line in passage["text"].split("\n") for s in split.split(line) if s.strip()]
+
+
+def fact_ended(quote: str, value: str, as_of: str, passages: list[dict]) -> bool:
+    """Fakta yang dikutip sudah berakhir ("hingga <tanggal>", tanggal <= as_of)?
+
+    Yang dibaca hanya kalimat yang memuat kutipan (per bagian, dipisah " ... "). `value` dipakai hanya jika
+    kutipan tidak ada di bukti, karena nama yang sama sering muncul di kalimat riwayat lain. Satu kalimat
+    tanpa tanggal akhir sudah cukup untuk menganggap fakta masih berlaku."""
+    texts = [(s, f" {normalize(s)} ") for p in passages for s in sentences(p)]
+
+    def ended(part: str) -> bool:
+        found = [s for s, plain in texts if f" {part} " in plain]
+        if not found:  # kutipan memuat beberapa kalimat sekaligus; baris judul (tanpa titik) bukan kalimat
+            found = [s for s, plain in texts if s.rstrip().endswith(".") and plain in f" {part} "]
+        ends = [UNTIL.findall(s) for s in found]
+        return bool(ends) and all(e and max(to_date(d, end=True) for d in e) <= as_of for e in ends)
+
+    source = quote if written_in(quote, [p["text"] for p in passages]) else value
+    return any(ended(part) for part in map(normalize, source.split("...")) if part)
+
+
 def merge(lists: list[list[dict]], k: int) -> list[dict]:
     """Bergiliran: satu potongan per query per putaran. Potongan atau teks yang sudah diambil
     diganti urutan berikutnya dari query yang sama, supaya tiap query tetap mendapat jatah.
@@ -98,8 +129,9 @@ def merge(lists: list[list[dict]], k: int) -> list[dict]:
     return chosen + skipped[:k - len(chosen)]
 
 
-class B4(B3):
-    name = "b4"
+class B4Lama(B3):
+    """Alur B4 yang dipakai di laporan. Tetap menjadi dasar B5Lama, B6Lama, dan ablation supaya angkanya bisa diulang."""
+    name = "b4_lama"
     prompt_path = HERE / "prompt_verifier_v2.md"
     fewshot_path = HERE / "fewshot_verifier_v1.jsonl"
     adaptive = True  # planner + bridge + retry; False untuk ablation A6
@@ -185,8 +217,11 @@ class B4(B3):
         return self.llm.generate(messages, seed)
 
     @staticmethod
-    def check_answer(data: dict, claim: Claim, passages: list[dict]) -> str | None:
-        """Cek tanpa LLM: nilai dari bukti harus tertulis di bukti, nilai dari klaim harus tertulis di klaim."""
+    def check_answer(data: dict, claim: Claim, passages: list[dict], date_rule: bool = False) -> str | None:
+        """Cek tanpa LLM: nilai dari bukti harus tertulis di bukti, nilai dari klaim harus tertulis di klaim.
+        Masa berlaku fakta dinilai LLM dari isi bukti. `date_rule` (hanya untuk evaluation/rescore_check.py)
+        menambah cek lama: SUPPORTED ditolak jika fakta yang dikutip sudah berakhir pada as_of, kecuali klaim
+        "pernah ..."."""
         fields = {key: data.get(key) if isinstance(data.get(key), str) else "" for key in
                   ("kutipan", "nilai_bukti", "nilai_klaim")}
         texts = [p["text"] for p in passages]
@@ -195,6 +230,9 @@ class B4(B3):
         if not set(normalize(fields["nilai_klaim"]).split()) <= set(normalize(claim.text).split()) \
                 or not normalize(fields["nilai_klaim"]):
             return "nilai_klaim tidak ada di klaim"
+        if date_rule and data.get("label") == "SUPPORTED" and "pernah" not in normalize(claim.text).split() \
+                and fact_ended(fields["kutipan"], fields["nilai_bukti"], claim.as_of, passages):
+            return ENDED
         return None
 
     def plan_messages(self, claim: Claim) -> list[dict[str, str]]:
@@ -230,14 +268,14 @@ class B4(B3):
                 "min_score": self.min_score, "adaptive": self.adaptive}
 
 
-class B4Fixed(B4):
+class B4Fixed(B4Lama):
     """Ablation A6: B4 dengan pencarian tetap (satu kali, pakai teks klaim seperti B3).
     Verifier, prompt, few-shot, dan cek kode sama dengan B4, jadi B4 - B4Fixed = efek pencarian adaptif."""
     name = "b4_fixed"
     adaptive = False
 
 
-class B4NoRetry(B4):
+class B4NoRetry(B4Lama):
     """Ablation A3: B4 tanpa verifier bukti. Skor reranker tetap dicatat, tetapi hasil query yang lemah
     tidak pernah diganti pencarian ulang. Planner, prompt, few-shot, dan cek kode sama dengan B4,
     jadi B4 - B4NoRetry = efek verifier bukti (reranker) + cari ulang terbatas."""

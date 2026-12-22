@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pipeline.b4.b4 import normalize
+from pipeline.dates import DATE, to_date
 
 CHUNKS = Path(__file__).resolve().parents[2] / "data/processed/chunking"
 INFOBOX = CHUNKS / "wikipedia_infobox.jsonl"
@@ -33,9 +34,6 @@ COLUMNS = {
     "pemilik": (("owner",), "P127"),
     "ketua": (("chairman",), "P488"),
 }
-BULAN = {b: i for i, b in enumerate(("januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus",
-                                     "september", "oktober", "november", "desember"), 1)}
-DATE = r"(?:\d{1,2} [A-Za-z]+ )?\d{4}"
 # "<subjek> bermain untuk <nilai> sejak <tanggal>[ hingga <tanggal>][ (statistik)]."
 # Nilai boleh memuat titik ("Port F.C.") tetapi tidak boleh melewati batas kalimat atau kata kerja berikutnya.
 DATED = re.compile(rf"(?:untuk|adalah|di|oleh)\s+(?P<value>(?:(?!\. [A-Z]|\s(?:untuk|adalah|oleh)\s)[^()])+?)"
@@ -88,15 +86,6 @@ def same_value(a: str, b: str) -> bool:
     """Nilai sama jika token salah satunya termasuk di yang lain ("Persib" = "Persib Bandung")."""
     ta, tb = set(normalize(a).split()), set(normalize(b).split())
     return bool(ta and tb) and (ta <= tb or tb <= ta)
-
-
-def to_date(text: str, end: bool = False) -> str:
-    """"6 Juli 2023" -> 2023-07-06; "2013" -> 2013-01-01 (atau 2013-12-31 untuk akhir periode)."""
-    parts = text.split()
-    if len(parts) == 3 and parts[1].lower() in BULAN:
-        return f"{int(parts[2]):04d}-{BULAN[parts[1].lower()]:02d}-{int(parts[0]):02d}"
-    year = int(parts[-1])
-    return f"{year:04d}-12-31" if end else f"{year:04d}-01-01"
 
 
 PERSON_COLUMNS = {"pelatih", "pemilik", "ketua"}

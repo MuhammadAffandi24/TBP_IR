@@ -25,10 +25,10 @@ RUNS = Path(__file__).resolve().parents[1] / "runs"
 METRICS = ("macro_f1", "accuracy", "false_confident_rate", "invalid_rate", "format_error_rate", "latency_mean_s")
 
 
-def load_runs(stage: str, split: str) -> dict[int, dict]:
+def load_runs(stage: str, split: str, root: Path = RUNS) -> dict[int, dict]:
     """Run terbaru per seed: {seed: {"metrics": ..., "rows": ...}}."""
     runs = {}
-    for folder in sorted((RUNS / stage / split).glob("*_seed*")):
+    for folder in sorted((root / stage / split).glob("*_seed*")):
         if not (folder / "metrics.json").exists():
             continue
         rows = [json.loads(line) for line in (folder / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
